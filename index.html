@@ -1,0 +1,1687 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>¿Qué estudio? · Test de carreras para la era de la IA</title>
+<meta name="description" content="Test de carreras para estudiantes de Puerto Rico: lo que te gusta, lo que paga bien y lo que la inteligencia artificial no te va a quitar fácilmente.">
+<meta property="og:title" content="¿Qué estudio? 🎓 Test de carreras">
+<meta property="og:description" content="~100 respuestas rápidas · 10–12 minutos. Carreras que te gusten, paguen bien y resistan la IA, con universidades del área metro de Puerto Rico.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#2952cc">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+<style>
+*{box-sizing:border-box}
+:root{--rk5:#15803d;--rk4:#4d7c0f;--rk3:#b45309;--rk2:#c2410c;--rk1:#b91c1c;--bg:#f3f5fb;--card:#fff;--ink:#161b2e;--muted:#5a6377;--line:#e1e6f0;--brand:#2952cc;--brand-ink:#fff;--soft:#eef2ff;--accent:#0b8a60;--warn-bg:#fff4e5;--warn:#8a3a0c;--shadow:0 2px 10px rgba(20,30,60,.07)}
+@media (prefers-color-scheme:dark){:root{--rk5:#4ade80;--rk4:#a3e635;--rk3:#fbbf24;--rk2:#fb923c;--rk1:#f87171;--bg:#0e1220;--card:#181e30;--ink:#e8ebf4;--muted:#a7afc2;--line:#2a3350;--brand:#7b98ff;--brand-ink:#0b1020;--soft:#222b47;--accent:#34d399;--warn-bg:#2d1f12;--warn:#fdba74;--shadow:none}}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+.wrap{max-width:560px;margin:0 auto;padding:14px 16px 56px}
+h1{font-size:1.95rem;line-height:1.15;margin:.15em 0 .35em}
+h2{font-size:1.35rem;line-height:1.25;margin:1.5em 0 .5em}
+h3{font-size:1.12rem;line-height:1.25;margin:0}
+p{margin:.5em 0}
+a{color:var(--brand);font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:12px 0;box-shadow:var(--shadow)}
+.hero{background:linear-gradient(140deg,#2952cc 0%,#1f6fb8 55%,#0b8a60 100%);color:#fff;border:0}
+.hero .muted{color:#dfe7ff}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:16px 18px;font:inherit;font-weight:700;background:var(--brand);color:var(--brand-ink);cursor:pointer;text-align:center;text-decoration:none;margin:10px 0;-webkit-tap-highlight-color:transparent}
+.btn.light{background:#fff;color:#1d3a99}
+.btn.secondary{background:var(--soft);color:var(--ink)}
+.btn.wa{background:#25d366;color:#05320f}
+.btn:disabled{opacity:.4;cursor:default}
+.muted{color:var(--muted)}
+.small{font-size:.88rem}
+.tiny{font-size:.78rem}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:14px;padding:12px 14px;margin:9px 0;font:inherit;font-size:1rem;line-height:1.35;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:border-color .15s,background .15s}
+.opt .em{font-size:1.55rem;line-height:1;flex:0 0 34px;text-align:center}
+.opt.sel{border-color:var(--brand);background:var(--soft)}
+.opt .chk{margin-left:auto;font-weight:800;color:var(--brand);opacity:0;flex:0 0 auto}
+.opt.sel .chk{opacity:1}
+.progress{height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.progress>div{height:100%;background:linear-gradient(90deg,var(--brand),var(--accent));transition:width .3s}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 0 10px}
+.link{background:none;border:0;color:var(--brand);font:inherit;font-weight:700;padding:8px 0;cursor:pointer}
+.sec{font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-top:14px}
+.q{font-size:1.32rem;font-weight:750;line-height:1.3;margin:.25em 0 .15em}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{background:var(--soft);border-radius:99px;padding:4px 10px;font-size:.85rem;font-weight:600}
+.bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar>div{height:100%;background:linear-gradient(90deg,var(--brand),var(--accent));border-radius:99px}
+.dimrow{display:grid;grid-template-columns:138px 1fr;gap:10px;align-items:center;margin:7px 0;font-size:.92rem}
+.career-head{display:flex;gap:12px;align-items:flex-start}
+.career-head .em{font-size:2.1rem;line-height:1}
+.rank{margin-left:auto;background:var(--brand);color:var(--brand-ink);border-radius:99px;padding:2px 10px;font-weight:800;font-size:.85rem;white-space:nowrap}
+.meters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 6px}
+.meter{background:var(--soft);border-radius:12px;padding:8px 10px;font-size:.8rem;line-height:1.3}
+.meter b{display:block;font-size:.98rem;margin-top:2px}
+.meter.full{grid-column:1/-1}
+.shield{display:flex;gap:3px;margin-top:5px}
+.shield i{flex:1;height:8px;border-radius:3px;background:var(--line)}
+details{border-top:1px solid var(--line);padding:11px 0}
+details:last-child{padding-bottom:0}
+summary{cursor:pointer;font-weight:700;list-style:none;-webkit-tap-highlight-color:transparent}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";float:right;color:var(--muted);font-weight:800;font-size:1.1rem;line-height:1.2}
+details[open]>summary::after{content:"–"}
+details>div{margin-top:8px}
+.warn{background:var(--warn-bg);color:var(--warn);border-radius:12px;padding:9px 12px;font-size:.9rem;margin:8px 0;line-height:1.4}
+.school{padding:8px 0;border-bottom:1px dashed var(--line);font-size:.95rem}
+.school:last-child{border:0}
+.zone{font-size:.76rem;font-weight:800;color:var(--accent);margin-top:12px;text-transform:uppercase;letter-spacing:.04em}
+ul,ol{padding-left:1.25em;margin:.4em 0}
+li{margin:.35em 0}
+.money{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.money div{background:var(--soft);border-radius:12px;padding:10px;text-align:center;font-size:.85rem}
+.money span{display:block;font-size:1.25rem;font-weight:800}
+.rule{display:flex;gap:12px;align-items:flex-start;margin:10px 0}
+.rule .em{font-size:1.6rem;line-height:1.1;flex:0 0 32px;text-align:center}
+.fade{animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+select{font:inherit;padding:11px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:100%}
+.foot{font-size:.8rem;color:var(--muted);margin-top:26px;line-height:1.45}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 16px;border-radius:99px;font-size:.9rem;z-index:9;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+.mini{display:flex;gap:10px;align-items:center}
+.mini .em{font-size:1.5rem}
+.count{font-size:2.3rem;font-weight:800;line-height:1}
+.lik{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0;transition:border-color .15s}
+.lik.done{border-color:var(--brand)}
+.lik-t{display:flex;gap:10px;align-items:flex-start;font-size:1rem;line-height:1.35}
+.lik-e{font-size:1.4rem;line-height:1}
+.scale{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
+.scale button{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:6px 2px;font:inherit;font-size:.8rem;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;-webkit-tap-highlight-color:transparent}
+.scale button span{font-size:1.3rem;line-height:1.1}
+.scale button.sel{border-color:var(--brand);background:var(--soft);font-weight:800}
+.hrow{margin:8px 0}
+.hrow .bar{height:8px;margin-top:4px}
+.tag-new{display:inline-block;background:var(--accent);color:#fff;border-radius:6px;padding:0 6px;font-size:.72rem;font-weight:800;vertical-align:middle}
+</style>
+</head>
+<body>
+<noscript>
+  <div style="max-width:520px;margin:30px auto;padding:20px;font-family:sans-serif;line-height:1.5">
+    <h2>⚠️ Este test necesita abrirse en un navegador</h2>
+    <p>Si lo abriste desde WhatsApp y ves este mensaje, ábrelo con <b>Chrome</b> o <b>Safari</b> (en Android: toca los tres puntitos → "Abrir con" → Chrome). Si no funciona, pídele a tu hermano el enlace (link) del test.</p>
+  </div>
+</noscript>
+<div id="app" class="wrap"></div>
+<div id="toast" class="toast"></div>
+
+<script id="logic">
+/* =====================================================================
+   ¿QUÉ ESTUDIO? — Test de carreras (todo funciona en el teléfono, sin servidor)
+   Datos verificados en diciembre de 2026. Fuentes al final del archivo y en la app.
+   ===================================================================== */
+
+/* ---------- Personalización (opcional) ----------
+   También puedes usar el enlace: que-estudio.html?para=Nombre&de=TuNombre&tel=17875551234  */
+const CONFIG = {
+  para: "",      // nombre de tu hermano, ej: "Carlos"
+  de: "",        // tu nombre, ej: "Jan"
+  telefono: ""   // tu WhatsApp con código de país, solo números, ej: "17875551234" (si lo pones, los resultados te llegan directo a ti)
+};
+
+const DIMS = ["R","I","A","S","E","C","TEC","SAL","VIS","FIS"];
+
+const PROFILE = {
+  R:{e:"🔧", n:"Constructor",  d:"Te gusta trabajar con las manos, arreglar y construir cosas reales."},
+  I:{e:"🔬", n:"Investigador", d:"Te gusta entender cómo funcionan las cosas y resolver problemas difíciles."},
+  A:{e:"🎨", n:"Creativo",     d:"Piensas en imágenes e ideas nuevas; te gusta crear cosas que se vean bien."},
+  S:{e:"🤝", n:"Servicial",     d:"Te importa la gente y te sientes bien cuando ayudas a otros."},
+  E:{e:"🚀", n:"Líder",        d:"Te gusta convencer, liderar y buscar oportunidades para ganar."},
+  C:{e:"🗂️", n:"Organizador",  d:"Te gusta el orden, los detalles y que las cosas se hagan bien."}
+};
+const INTEREST_CHIPS = {TEC:"💻 Tecnología", SAL:"🩺 Salud", VIS:"👁️ Visual", FIS:"🏃 Activo / en la calle"};
+
+const REASONS = {
+  R:"Te gusta trabajar con las manos y ver resultados reales",
+  I:"Te gusta resolver problemas y entender cómo funcionan las cosas",
+  A:"Tienes un lado creativo que esta carrera aprovecha",
+  S:"Te gusta ayudar y trabajar con gente",
+  E:"Te gusta liderar, convencer y buscar oportunidades",
+  C:"Eres organizado y te fijas en los detalles",
+  TEC:"Te gusta la tecnología",
+  SAL:"Te interesa la salud y el cuerpo humano",
+  VIS:"Piensas de forma visual",
+  FIS:"No quieres estar sentado todo el día"
+};
+
+/* ---------- Universidades (área metro y cercanas) ----------
+   z: 1 = en tu área · 2 = cerca (≈30–45 min) · 3 = más lejos */
+const SCHOOLS = {
+  uprb:        {n:"UPR Bayamón", t:"Bayamón", z:1, u:"https://www.uprb.edu"},
+  uprrp:       {n:"UPR Río Piedras", t:"San Juan (Río Piedras)", z:1, u:"https://www.uprrp.edu", x:"🚆 Tren Urbano: estación Universidad"},
+  uprrcm:      {n:"UPR Recinto de Ciencias Médicas", t:"San Juan (Centro Médico)", z:1, u:"https://rcm1.rcm.upr.edu", x:"🚆 Tren Urbano: estación Centro Médico"},
+  pupr:        {n:"Universidad Politécnica de PR", t:"San Juan (Hato Rey)", z:1, u:"https://www.pupr.edu"},
+  interbay:    {n:"Inter Bayamón", t:"Bayamón", z:1, u:"https://bayamon.inter.edu"},
+  interopto:   {n:"Escuela de Optometría de la Inter", t:"Bayamón", z:1, u:"https://optonet.inter.edu"},
+  interaero:   {n:"Escuela de Aeronáutica de la Inter (Recinto de Bayamón)", t:"San Juan (aeropuerto de Isla Grande)", z:1, u:"https://bayamon.inter.edu"},
+  intermetro:  {n:"Inter Metro", t:"San Juan (Cupey)", z:1, u:"https://metro.inter.edu"},
+  interderecho:{n:"Facultad de Derecho de la Inter", t:"San Juan (Hato Rey)", z:1, u:"https://derecho.inter.edu"},
+  caribbean:   {n:"Caribbean University", t:"Bayamón", z:1, u:"https://caribbean.edu"},
+  sagrado:     {n:"Universidad del Sagrado Corazón", t:"San Juan (Santurce)", z:1, u:"https://www.sagrado.edu", x:"🚆 Tren Urbano: estación Sagrado Corazón"},
+  eapd:        {n:"Escuela de Artes Plásticas y Diseño (EAPD)", t:"Viejo San Juan", z:1, u:"https://www.eap.edu", x:"Institución pública (corporación del Gobierno de PR)."},
+  atlantic:    {n:"Atlantic University", t:"Guaynabo", z:1, u:"https://atlanticu.edu"},
+  edp:         {n:"EDP University", t:"San Juan (Hato Rey)", z:1, u:"https://edpuniversity.edu"},
+  uagmcupey:   {n:"Universidad Ana G. Méndez – Cupey", t:"San Juan (Cupey)", z:1, u:"https://uagm.edu"},
+  uagm:        {n:"Universidad Ana G. Méndez (varios recintos)", t:"Bayamón, Cupey y otros", z:1, u:"https://uagm.edu"},
+  ucc:         {n:"Universidad Central del Caribe", t:"Bayamón", z:1, u:"https://www.uccaribe.edu"},
+  albizu:      {n:"Universidad Albizu", t:"San Juan", z:1, u:"https://www.albizu.edu"},
+  nova:        {n:"Nova Southeastern University (recinto de PR)", t:"San Juan", z:1, u:"https://pharmacy.nova.edu"},
+  ete:         {n:"Escuela Técnica de Electricidad (ETE)", t:"San Juan", z:1, u:"https://etepr.edu"},
+  pti:         {n:"Professional Technical Institution (PTI)", t:"Bayamón", z:1, u:"https://www.ptipr.edu"},
+  northbridge: {n:"Northbridge University (antes NUC University)", t:"Bayamón", z:1, u:"https://northbridge.edu", x:"⚠️ En probatoria con su acreditadora (Middle States) desde junio 2026: pregunta cómo te afecta antes de matricularte."},
+  itpr:        {n:"Instituto Tecnológico de Puerto Rico", t:"San Juan", z:1, u:"https://estudiaconnosotros.com", x:"Institución pública (Departamento de Educación)."},
+  uagmg:       {n:"Universidad Ana G. Méndez – Gurabo", t:"Gurabo", z:2, u:"https://uagm.edu"},
+  uagmc:       {n:"Universidad Ana G. Méndez – Carolina", t:"Carolina", z:2, u:"https://uagm.edu"},
+  lumacollege: {n:"LUMA College for Technical Training", t:"Canóvanas", z:2, u:"https://lumapr.com", x:"Escuela de LUMA, la compañía que opera la red eléctrica (en transición a un nuevo operador por orden del Tribunal Supremo, nov. 2026). Abre convocatorias de aprendices en ciertas fechas."},
+  sjbautista:  {n:"San Juan Bautista School of Medicine", t:"Caguas", z:2, u:"https://www.sanjuanbautista.edu"},
+  phsu:        {n:"Ponce Health Sciences University", t:"Ponce", z:3, u:"https://phsu.edu", x:"≈1.5 horas desde Bayamón."},
+  uprm:        {n:"UPR Mayagüez (RUM)", t:"Mayagüez", z:3, u:"https://www.uprm.edu", x:"≈2–2.5 horas. La escuela de ingeniería más reconocida de PR. Puedes empezar en UPR Bayamón y trasladarte (traslado articulado)."},
+  prami:       {n:"Puerto Rico Aviation Maintenance Institute", t:"Fajardo", z:3, u:"https://estudiaconnosotros.com/prami", x:"Del Departamento de Educación. Única escuela de mecánica de aviación certificada por la FAA en PR."}
+};
+const ZONES = {
+  1:"📍 En tu área (Bayamón · Guaynabo · San Juan)",
+  2:"🚗 Cerca (≈30–45 min sin tapón)",
+  3:"🗺️ Más lejos, pero vale la pena saberlo"
+};
+
+/* ---------- Carreras ----------
+   v: perfil (0–3) · ai: protección contra la IA (1–5) · pay: salarios medianos anuales (BLS OEWS, mayo 2025)
+   years: años de estudio para empezar a trabajar · math/eng: nivel de matemáticas / inglés que exige (1–3)
+   cl: grupo · blood: contacto con sangre/agujas/enfermos (2 mucho, 1 algo, 0 poco) */
+const CAREERS = [
+{
+  id:"electrica", e:"⚡", n:"Ingeniería Eléctrica", cl:"ing",
+  tag:"Diseña y mantiene sistemas de electricidad: la red, placas solares, baterías, hospitales y fábricas.",
+  dia:"Revisas los planos del sistema solar de un hospital, visitas la obra y firmas que todo cumple con el código.",
+  v:{R:2,I:3,A:0,S:0,E:1,C:1,TEC:3,SAL:0,VIS:1,FIS:1},
+  ai:4,
+  aiDo:"Hará cálculos, simulaciones y borradores de diseños en minutos.",
+  aiHuman:"Un ingeniero con licencia tiene que firmar y responder legalmente si algo falla, y hay que estar en el campo: subestaciones, plantas, edificios. Además, la IA misma consume muchísima electricidad: en EE.UU., los centros de datos están aumentando la demanda de energía y de ingenieros eléctricos.",
+  aiUse:"Deja que la IA haga los cálculos y documentos rápido; tú pones el criterio, la seguridad y la experiencia de campo.",
+  pay:{occ:"Ingenieros eléctricos", pr:74250, us:120630, p90:122300, grow:9.9},
+  payNote:"Con experiencia puedes llegar a gerente de ingeniería (mediana en PR: $130,560).",
+  years:5, yearsTxt:"5 años (bachillerato en ingeniería)", math:3, eng:2.5,
+  lic:"Ingeniero Licenciado: examen FE (ingeniero en entrenamiento), ~4 años de experiencia y examen PE; colegiación en el CIAPR (Colegio de Ingenieros y Agrimensores de PR).",
+  pr:"Puerto Rico tiene que modernizar su red eléctrica. Más de 190,000 clientes ya tienen placas solares (finales de 2025, según LUMA) y se están instalando baterías gigantes con fondos de FEMA.",
+  paso:"Busca en YouTube cómo funciona la red eléctrica y cómo se diseña un sistema solar con baterías. Si te emociona, esta es tu zona.",
+  schools:[
+    {s:"pupr", p:"B.S. en Ingeniería Eléctrica"},
+    {s:"interbay", p:"B.S. en Ingeniería Eléctrica (acreditado por ABET)"},
+    {s:"caribbean", p:"B.S. en Ingeniería Eléctrica (ABET). Ojo: la página oficial (2026) lo lista solo en el recinto de Ponce; confirma con admisiones."},
+    {s:"uprb", p:"Empiezas 2 años en Bayamón y te trasladas a Ingeniería Eléctrica en UPR Mayagüez (traslado articulado). También: Bachillerato en Tecnología de Ingeniería Electrónica, completo en Bayamón."},
+    {s:"uagmg", p:"B.S. en Ingeniería Eléctrica (ABET)"},
+    {s:"uprm", p:"B.S. en Ingeniería Eléctrica"}
+  ]
+},
+{
+  id:"mecanica", e:"⚙️", n:"Ingeniería Mecánica", cl:"ing",
+  tag:"Diseña máquinas, motores, aire acondicionado, equipos médicos, robots y piezas de aviones.",
+  dia:"Investigas por qué una máquina de la planta se sigue rompiendo, diseñas una pieza mejor y la pruebas con el equipo de mantenimiento.",
+  v:{R:3,I:2,A:1,S:0,E:0,C:1,TEC:2,SAL:0,VIS:2,FIS:1},
+  ai:4,
+  aiDo:"Generará diseños en 3D, simulaciones y cálculos automáticamente.",
+  aiHuman:"Las máquinas reales fallan de maneras que no salen en la pantalla. Alguien tiene que tocar, medir, probar y firmar. Y alguien tiene que diseñar y mantener los robots que vienen.",
+  aiUse:"Aprende CAD, simulación y robótica, y usa la IA para probar diseños más rápido que nadie.",
+  pay:{occ:"Ingenieros mecánicos", pr:72240, us:104110, p90:131550, grow:11.2},
+  years:5, yearsTxt:"5 años (bachillerato en ingeniería)", math:3, eng:2.5,
+  lic:"Ingeniero Licenciado: examen FE (ingeniero en entrenamiento), ~4 años de experiencia y examen PE; colegiación en el CIAPR (Colegio de Ingenieros y Agrimensores de PR).",
+  pr:"Las farmacéuticas y fábricas de equipos médicos en PR necesitan ingenieros mecánicos. En 2026, Johnson & Johnson anunció ~$750 millones y Amgen ~$300 millones más para expandir sus plantas aquí.",
+  paso:"Desarma algo viejo (un abanico, una impresora) y trata de entender cómo funciona. Busca videos de proyectos de ingeniería mecánica.",
+  schools:[
+    {s:"pupr", p:"B.S. en Ingeniería Mecánica"},
+    {s:"interbay", p:"B.S. en Ingeniería Mecánica (ABET)"},
+    {s:"uprb", p:"Empiezas en Bayamón y te trasladas a Ingeniería Mecánica en UPR Mayagüez (traslado articulado)"},
+    {s:"uagmg", p:"B.S. en Ingeniería Mecánica (ABET)"},
+    {s:"uprm", p:"B.S. en Ingeniería Mecánica"}
+  ]
+},
+{
+  id:"industrial", e:"🏭", n:"Ingeniería Industrial (manufactura de medicinas y equipos médicos)", cl:"ing",
+  tag:"Hace que las fábricas funcionen mejor: más rápido, más seguro y con mejor calidad. PR es uno de los centros de manufactura de medicinas más grandes del mundo.",
+  dia:"Analizas la línea de producción de una farmacéutica, encuentras dónde se pierde tiempo y lideras al equipo para mejorarla.",
+  v:{R:1,I:2,A:0,S:1,E:2,C:2,TEC:2,SAL:1,VIS:0,FIS:1},
+  ai:4,
+  aiDo:"Analizará datos de producción y sugerirá mejoras automáticamente.",
+  aiHuman:"Hay que estar en la planta, liderar personas, cumplir con la FDA y tomar decisiones con responsabilidad. Este rol mezcla técnica con liderazgo, y esa combinación es difícil de reemplazar.",
+  aiUse:"Usa la IA para analizar datos; tu valor es lograr que los cambios pasen de verdad con la gente en la planta.",
+  pay:{occ:"Ingenieros industriales", pr:81820, us:102440, p90:127860, grow:12.4},
+  payNote:"Es de las ingenierías mejor pagadas en PR, y hay ~2,750 ingenieros industriales trabajando aquí (BLS).",
+  years:5, yearsTxt:"5 años (bachillerato en ingeniería)", math:2.5, eng:2.5,
+  lic:"Ingeniero Licenciado: examen FE (ingeniero en entrenamiento), ~4 años de experiencia y examen PE; colegiación en el CIAPR (Colegio de Ingenieros y Agrimensores de PR).",
+  pr:"Entre 2025 y 2026, Amgen, Johnson & Johnson, Abbott, Terumo y otras anunciaron expansiones en PR. Más plantas = más ingenieros industriales.",
+  paso:"Busca en YouTube qué es \"Lean manufacturing\". Si alguien en la familia trabaja en una farmacéutica, pídele que te cuente cómo es.",
+  schools:[
+    {s:"pupr", p:"B.S. en Ingeniería Industrial"},
+    {s:"interbay", p:"B.S. en Ingeniería Industrial (ABET)"},
+    {s:"caribbean", p:"B.S. en Ingeniería Industrial. Ojo: la página oficial (2026) lo lista solo en el recinto de Ponce; confirma con admisiones."},
+    {s:"uprb", p:"Traslado articulado a Ingeniería Industrial en UPR Mayagüez. Alternativa sin ingeniería: Bachillerato en Gerencia de Materiales, Logística y Cadena de Suministros."},
+    {s:"uagmg", p:"B.S. en Ingeniería Industrial y Gerencial (ABET)"},
+    {s:"uprm", p:"B.S. en Ingeniería Industrial"}
+  ]
+},
+{
+  id:"quimica", e:"⚗️", n:"Ingeniería Química (medicinas y procesos)", cl:"ing",
+  tag:"Diseña y controla los procesos que convierten químicos en medicinas, alimentos, combustibles y materiales.",
+  dia:"Supervisas la manufactura de una medicina biológica, investigas por qué un lote salió fuera de especificación y lo corriges con el equipo de calidad.",
+  v:{R:1,I:3,A:0,S:0,E:1,C:2,TEC:2,SAL:1,VIS:0,FIS:1},
+  ai:4,
+  aiDo:"Simulará procesos químicos y analizará datos de producción.",
+  aiHuman:"Las plantas químicas y farmacéuticas son peligrosas y muy reguladas (FDA, EPA): alguien tiene que estar presente, investigar problemas reales y responder por la seguridad y la calidad.",
+  aiUse:"Usa la IA para simular y analizar datos; tu valor está en la planta y en las decisiones de seguridad y calidad.",
+  pay:{occ:"Ingenieros químicos", pr:null, us:125040, grow:4.7},
+  payNote:"El BLS no publica la mediana de PR.",
+  years:5, yearsTxt:"5 años (bachillerato en ingeniería)", math:3, eng:2.5,
+  lic:"Ingeniero Licenciado: examen FE (ingeniero en entrenamiento), ~4 años de experiencia y examen PE; colegiación en el CIAPR (Colegio de Ingenieros y Agrimensores de PR).",
+  pr:"Las farmacéuticas y biotecnológicas de PR (Amgen, AbbVie, Lilly, J&J y más) contratan ingenieros químicos para producción, calidad y validación.",
+  paso:"Si te gustan la química y las matemáticas, busca videos de \"chemical engineering explained\" y pregunta por programas de verano de ciencias en la UPR.",
+  schools:[
+    {s:"pupr", p:"B.S. en Ingeniería Química"},
+    {s:"uprb", p:"Empiezas en Bayamón y te trasladas a Ingeniería Química en UPR Mayagüez (traslado articulado)"},
+    {s:"interbay", p:"Alternativa en ciencias (no ingeniería): Bachillerato en Química Industrial"},
+    {s:"uprm", p:"B.S. en Ingeniería Química"}
+  ]
+},
+{
+  id:"civil", e:"🏗️", n:"Ingeniería Civil y Construcción", cl:"ing",
+  tag:"Diseña y construye carreteras, puentes, edificios y sistemas de agua que aguanten huracanes y terremotos.",
+  dia:"Por la mañana estás en la obra verificando el concreto; por la tarde, en la oficina revisando planos y presupuestos.",
+  v:{R:3,I:2,A:1,S:0,E:1,C:1,TEC:1,SAL:0,VIS:2,FIS:3},
+  ai:4,
+  aiDo:"Hará cálculos estructurales, planos y presupuestos más rápido.",
+  aiHuman:"Las obras están en el mundo real: suelo, lluvia, contratistas, permisos e inspecciones. Un ingeniero con licencia firma y responde para que nada se caiga.",
+  aiUse:"Usa IA y drones para inspeccionar y planificar; tú manejas la obra y tomas las decisiones.",
+  pay:{occ:"Ingenieros civiles", pr:61060, us:100840, p90:100010, grow:6.4},
+  payNote:"Gerentes de construcción en PR: mediana de $77,380.",
+  years:5, yearsTxt:"5 años (bachillerato en ingeniería)", math:3, eng:2,
+  lic:"Ingeniero Licenciado: examen FE (ingeniero en entrenamiento), ~4 años de experiencia y examen PE; colegiación en el CIAPR (Colegio de Ingenieros y Agrimensores de PR). Otra opción relacionada: Agrimensor licenciado.",
+  pr:"PR tiene miles de millones en fondos federales (FEMA) para reconstruir después de María y los terremotos: carreteras, escuelas, agua y vivienda por muchos años.",
+  paso:"Fíjate en una construcción cerca de tu casa y pregunta qué hace cada persona. Busca videos de \"Practical Engineering\" (tienen subtítulos).",
+  schools:[
+    {s:"pupr", p:"B.S. en Ingeniería Civil (ABET); también Agrimensura y Cartografía (ABET)"},
+    {s:"caribbean", p:"B.S. en Ingeniería Civil (ABET). Ojo: la página oficial (2026) lo lista solo en el recinto de Ponce; confirma con admisiones."},
+    {s:"uprb", p:"Traslado articulado a Ingeniería Civil o Agrimensura en UPR Mayagüez. También: Grado Asociado en Tecnología de la Ingeniería (opción Civil)."},
+    {s:"uagmg", p:"B.S. en Ingeniería Civil (ABET)"},
+    {s:"uprm", p:"B.S. en Ingeniería Civil"}
+  ]
+},
+{
+  id:"compu_ciber", e:"🔐", n:"Ciberseguridad e Ingeniería en Computadoras", cl:"tec",
+  tag:"Proteger sistemas, redes y datos contra hackers. Mezcla hardware, software y redes.",
+  dia:"Vigilas ataques contra la red de un hospital, investigas un incidente y cierras la puerta antes de que roben datos.",
+  v:{R:1,I:3,A:0,S:0,E:1,C:2,TEC:3,SAL:0,VIS:0,FIS:0},
+  ai:3.5,
+  aiDo:"Revisará alertas, escribirá código y detectará patrones de ataque automáticamente. Los trabajos de principiante (revisar alertas todo el día) probablemente se reduzcan.",
+  aiHuman:"Los atacantes también usan IA, así que siempre hace falta gente que piense como el enemigo y que responda cuando algo sale mal. Muchos empleos del gobierno federal requieren ciudadanía americana y autorización de seguridad (clearance), algo que una IA no puede tener.",
+  aiUse:"Aprende a usar la IA para defender. Saca certificaciones (como Security+) mientras estudias.",
+  pay:{occ:"Analistas de seguridad de la información", pr:63740, us:129180, p90:100900, grow:21.0},
+  payNote:"De los empleos de tecnología que más rápido crecen en EE.UU. (+21% proyectado).",
+  years:5, yearsTxt:"4–5 años (bachillerato)", math:2.5, eng:3,
+  lic:"No hay licencia, pero cuentan mucho las certificaciones (Security+, CISSP) y, para el gobierno federal, la autorización de seguridad (clearance).",
+  pr:"La Politécnica (Hato Rey) está designada por la NSA y el DHS como Centro Nacional de Excelencia Académica en ciberdefensa. Muchos empleos federales de ciberseguridad requieren ciudadanía americana; si naciste en PR, la tienes.",
+  paso:"Prueba picoCTF (gratis, hecho para estudiantes de escuela superior): son retos de hacking ético. Si te engancha, es buena señal.",
+  schools:[
+    {s:"pupr", p:"B.S. en Ingeniería en Computadoras con especialidad en ciberseguridad; también Computer Science"},
+    {s:"interbay", p:"B.S. en Ingeniería en Computadoras (ABET)"},
+    {s:"uprb", p:"B.S. en Tecnología de la Ingeniería de la Información (redes, telecomunicaciones y seguridad de la información). También traslado a Ingeniería en Computadoras en UPR Mayagüez."},
+    {s:"uprrp", p:"Bachillerato en Ciencia de Cómputos + concentración menor en Seguridad Cibernética"},
+    {s:"intermetro", p:"Bachillerato en Ciencias de Computadoras (y Maestría en Seguridad de la Información)"},
+    {s:"atlantic", p:"Bachillerato en Sistemas de Información con concentración en Ciberseguridad"},
+    {s:"uagmg", p:"B.S. en Ingeniería en Computadoras (ABET)"}
+  ]
+},
+{
+  id:"software", e:"💻", n:"Ciencias de Computadoras (programación e IA)", cl:"tec",
+  tag:"Crear software, apps y sistemas de inteligencia artificial.",
+  dia:"Te reúnes con el equipo para entender qué necesita el usuario, diseñas cómo va a funcionar el sistema, programas y pruebas que todo funcione.",
+  v:{R:0,I:3,A:1,S:0,E:0,C:2,TEC:3,SAL:0,VIS:1,FIS:0},
+  ai:2.5,
+  aiDo:"La IA ya escribe gran parte del código. Un estudio de Stanford (2025) encontró que el empleo de desarrolladores de 22 a 25 años bajó casi 20% desde finales de 2022. El BLS proyecta que los empleos de \"programador\" bajen 7%, pero que los de desarrollador de software crezcan 10% (2025–2035), y el Foro Económico Mundial lo pone entre los de más rápido crecimiento.",
+  aiHuman:"Entender el problema completo, diseñar sistemas, cuidar la seguridad y construir y supervisar la IA misma sigue siendo trabajo humano.",
+  aiUse:"Aprende a construir con IA y combínala con un área que conozcas bien (salud, energía, finanzas).",
+  pay:{occ:"Desarrolladores de software", pr:79380, us:135980, p90:107680, grow:10.2},
+  payNote:"De los salarios más altos de esta lista. Los empleos de principiante se han vuelto más competitivos desde 2023.",
+  years:4, yearsTxt:"4 años (bachillerato)", math:3, eng:3,
+  lic:"No requiere licencia; cuentan tu portafolio de proyectos y tu experiencia.",
+  pr:"En PR hay ~2,000 desarrolladores de software empleados (BLS), en bancos, gobierno, salud y empresas de tecnología. También se puede trabajar remoto para empresas de EE.UU. (en inglés).",
+  paso:"Prueba CS50 de Harvard (gratis, con subtítulos en español) y haz un proyecto pequeño, como una página web o un juego sencillo.",
+  schools:[
+    {s:"uprrp", p:"Bachillerato en Ciencia de Cómputos"},
+    {s:"uprb", p:"Bachillerato en Ciencias de Computadoras"},
+    {s:"pupr", p:"B.S. en Computer Science"},
+    {s:"intermetro", p:"Bachillerato en Ciencias de Computadoras"},
+    {s:"atlantic", p:"Arte y Diseño del Videojuego con concentración en Programación"}
+  ]
+},
+{
+  id:"perito", e:"🔌", n:"Perito Electricista y Energía Solar", cl:"oficio",
+  tag:"Instala y repara sistemas eléctricos, placas solares y baterías. Puedes tener tu propio negocio.",
+  dia:"Llegas a una casa en Toa Baja, instalas un sistema de baterías, revisas el panel eléctrico y certificas que todo está seguro.",
+  v:{R:3,I:1,A:0,S:1,E:2,C:1,TEC:2,SAL:0,VIS:1,FIS:3},
+  ai:5,
+  aiDo:"Ayudará a diseñar sistemas, hacer cotizaciones y llevar el negocio.",
+  aiHuman:"Ningún robot va a subirse a un techo en Bayamón, abrir un panel viejo y arreglarlo pronto. Según varios estudios, es de los trabajos menos expuestos a la IA. Además, por ley, un perito electricista o un ingeniero licenciado tiene que certificar las instalaciones.",
+  aiUse:"Usa la IA para cotizar, diseñar sistemas solares y manejar tu negocio (facturas, clientes, redes sociales).",
+  pay:{occ:"Electricistas", pr:37440, us:63190, p90:58870, grow:9.2},
+  payNote:"En PR la mediana de electricistas es ~$18 por hora y el 10% mejor pagado gana más de ~$28 por hora (BLS). En EE.UU., los empleos de instalador solar crecerán 36.5% (2025–2035).",
+  years:2, yearsTxt:"1–2 años de escuela técnica + 1 año como ayudante", math:2, eng:1,
+  lic:"Perito Electricista: programa de electricidad de al menos 1,000 horas + 1 año como ayudante de un perito colegiado + examen de la Junta Examinadora.",
+  pr:"Más de 190,000 clientes en PR ya tienen placas solares (finales de 2025, según LUMA) y se conectan miles nuevos cada mes. En 2023, el Colegio de Peritos Electricistas dijo que \"no dan abasto\" con la demanda.",
+  paso:"Pídele a un electricista o instalador solar que te deje acompañarlo un sábado. Vas a saber rápido si te gusta.",
+  schools:[
+    {s:"ete", p:"Técnico Electricista + seminarios de preparación para el examen de Perito; también Refrigeración y Aire Acondicionado"},
+    {s:"pti", p:"Electricidad; Refrigeración y Aire Acondicionado"},
+    {s:"northbridge", p:"Escuela Técnica (antes NUC-IBC): Diploma en Refrigeración y Aire Acondicionado con Inverter y otros oficios"},
+    {s:"itpr", p:"Grado asociado en Refrigeración y Aire Acondicionado"},
+    {s:"uprb", p:"Para subir de nivel: Bachillerato en Tecnología de Ingeniería Electrónica"}
+  ]
+},
+{
+  id:"liniero", e:"🗼", n:"Celador de Líneas Eléctricas (liniero)", cl:"oficio", blood:0,
+  tag:"Instala y repara las líneas eléctricas que llevan la luz a las casas, incluso después de un huracán.",
+  dia:"Subes en la canasta de un camión a reparar una línea dañada por la lluvia, trabajas en equipo con reglas de seguridad estrictas y le devuelves la luz a un barrio.",
+  v:{R:3,I:0,A:0,S:1,E:0,C:1,TEC:1,SAL:0,VIS:1,FIS:3},
+  ai:5,
+  aiDo:"Ayudará a detectar averías y a planificar el trabajo.",
+  aiHuman:"Subir a un poste, trabajar con líneas energizadas y reparar daños después de una tormenta es trabajo físico en lugares impredecibles; según varios estudios, es de lo menos expuesto a la IA.",
+  aiUse:"Usa las herramientas digitales para reportar averías, leer planos y estudiar para tus certificaciones.",
+  pay:{occ:"Instaladores y reparadores de líneas eléctricas", pr:77050, us:95320, p90:86810, grow:10.3},
+  payNote:"En PR su mediana es más alta que la de varias ingenierías, sin necesitar bachillerato. Es trabajo exigente y a veces peligroso, con turnos de emergencia.",
+  years:1, yearsTxt:"13 semanas de curso intensivo + ~3.5 años de aprendizaje pagado (7,000 horas) hasta certificarte", math:1.5, eng:1,
+  lic:"Aprendizaje registrado y certificado por el Departamento del Trabajo de EE.UU. (nivel \"journey\": celador completamente certificado).",
+  pr:"LUMA entrena a sus celadores en su propia escuela (LUMA College) en Canóvanas. Los aprendices no pagan matrícula porque LUMA los emplea mientras aprenden; a principios de 2026 tenía ~247 aprendices activos. Ojo: en noviembre de 2026 el Tribunal Supremo de PR anuló la extensión del contrato de LUMA y ordenó una transición de un año a un nuevo operador; pregunta si el programa sigue con LUMA o con el nuevo operador.",
+  paso:"Busca videos de \"lineman day in the life\" y pregunta a LUMA (o al nuevo operador) cuándo abre la próxima convocatoria de aprendices. Ponte en forma: el trabajo es muy físico.",
+  schools:[
+    {s:"lumacollege", p:"Programa de Celadores de Línea: 13 semanas + aprendizaje pagado"},
+    {s:"ete", p:"Técnico Electricista (una base útil antes de solicitar)"}
+  ]
+},
+{
+  id:"automatizacion", e:"🤖", n:"Técnico de Automatización e Instrumentación", cl:"oficio",
+  tag:"Mantiene y programa las máquinas automáticas y robots de las fábricas de medicinas y equipos médicos.",
+  dia:"Una máquina de llenado se detiene en la planta. Encuentras el sensor dañado, lo calibras y reprogramas el controlador (PLC).",
+  v:{R:3,I:2,A:0,S:0,E:0,C:2,TEC:3,SAL:0,VIS:1,FIS:2},
+  ai:4,
+  aiDo:"Ayudará a diagnosticar fallas y a escribir programas de control.",
+  aiHuman:"Mientras más automatizadas estén las fábricas, más gente hace falta para instalar, calibrar y arreglar esas máquinas. Tú eres quien mantiene funcionando a los robots.",
+  aiUse:"Usa la IA para diagnosticar fallas y entender manuales técnicos en inglés rápidamente.",
+  pay:{occ:"Técnicos de ingeniería eléctrica y electrónica", pr:44590, us:78190, grow:2.4},
+  payNote:"Técnicos de ingeniería industrial en PR: $46,470. Con experiencia y un bachillerato puedes subir a ingeniero o supervisor.",
+  years:2, yearsTxt:"2 años (grado asociado), y puedes seguir a bachillerato", math:2, eng:2,
+  lic:"No requiere licencia del Estado; ayudan las certificaciones de la industria (PLC, instrumentación).",
+  pr:"PR fabrica muchas de las medicinas y equipos médicos de EE.UU. Esas plantas trabajan 24/7 y necesitan técnicos que mantengan las máquinas funcionando.",
+  paso:"Busca en YouTube \"PLC programming for beginners\" y \"instrumentation technician day in the life\".",
+  schools:[
+    {s:"uprb", p:"Grado Asociado en Tecnología de Automatización, Instrumentación y Sistemas de Control (2 años). Para seguir: Bachillerato en Tecnología de Ingeniería Electrónica."},
+    {s:"caribbean", p:"Grado Asociado en Ciencias en Tecnología de Ingeniería Electrónica"},
+    {s:"pupr", p:"B.S. en Ingeniería Mecánica con Robótica y Automatización Industrial (si quieres llegar a ingeniero)"}
+  ]
+},
+{
+  id:"aviacion", e:"✈️", n:"Aviación (piloto)", cl:"oficio",
+  tag:"Volar aviones comerciales o de carga. Relacionado: control de tráfico aéreo, gerencia de aviación y mecánica de aviones.",
+  dia:"Revisas el clima y el avión, despegas de San Juan con 150 pasajeros y aterrizas en Orlando 2.5 horas después.",
+  v:{R:2,I:1,A:0,S:1,E:1,C:2,TEC:2,SAL:0,VIS:2,FIS:2},
+  ai:4,
+  aiDo:"Los aviones ya vuelan gran parte del tiempo en piloto automático, y la IA va a ayudar más.",
+  aiHuman:"Las reglas de la FAA exigen pilotos humanos, y la gente no se va a montar en un avión sin piloto en muchos años. Cambiar eso requeriría años de nuevas regulaciones; en 2025 el regulador europeo pausó sus planes de reducir pilotos en cabina.",
+  aiUse:"Usa simuladores e IA para estudiar meteorología, reglas y procedimientos.",
+  pay:{occ:"Pilotos de aerolínea", pr:167050, us:232140, grow:8.3},
+  payNote:"Al principio se gana bastante menos mientras acumulas horas de vuelo (pilotos comerciales en PR: $81,070). Mecánico de aviones (licencia A&P de la FAA): PR $45,100 · EE.UU. $79,870.",
+  years:4, yearsTxt:"Licencias en ~2 años; bachillerato en 4. Luego acumulas horas de vuelo.", math:2, eng:3,
+  lic:"Licencias de la FAA: piloto privado → habilitación por instrumentos → comercial (y multimotor) → instructor → ATP para aerolíneas (1,500 horas, o 1,000 si te gradúas de la concentración de Piloto Profesional de la Inter, autorizada por la FAA). El inglés es obligatorio: toda la comunicación por radio es en inglés.",
+  pr:"La Inter (Recinto de Bayamón) tiene una Escuela de Aeronáutica en el aeropuerto de Isla Grande, con un bachillerato en Ciencias de Aviación de dos concentraciones. Ojo: entrenarse de piloto es caro (las horas de vuelo pueden costar decenas de miles de dólares). Pregunta por becas y préstamos.",
+  paso:"Busca un \"vuelo de descubrimiento\" (discovery flight) en una escuela de aviación: es una clase corta donde tú mismo agarras los controles.",
+  schools:[
+    {s:"interaero", p:"Asociado en Piloto Comercial; Bachillerato en Ciencias de Aviación con concentración en Administración de Sistemas de Aviones (Piloto Profesional) o en Gerencia de Aviación; concentración menor en Control de Tráfico Aéreo"},
+    {s:"uagmc", p:"B.S. en Tecnología de Ingeniería Electrónica con concentración en Aviónica"},
+    {s:"prami", p:"Mecánico de aviones (General, Airframe y Powerplant — licencia A&P de la FAA)"}
+  ]
+},
+{
+  id:"arquitectura", e:"🏛️", n:"Arquitectura", cl:"dis",
+  tag:"Diseñar edificios, casas y espacios. Mezcla arte, tecnología y construcción.",
+  dia:"Te reúnes con un cliente, entiendes cómo quiere vivir, haces bocetos y modelos en 3D, y visitas la obra para ver tu diseño hacerse real.",
+  v:{R:1,I:1,A:3,S:1,E:1,C:1,TEC:1,SAL:0,VIS:3,FIS:1},
+  ai:3.5,
+  aiDo:"Generará ideas, imágenes y planos preliminares en segundos.",
+  aiHuman:"Un edificio real tiene que cumplir con códigos, huracanes, terremotos, presupuesto y permisos, y un arquitecto licenciado firma y responde. Escuchar al cliente y coordinar la obra es trabajo humano.",
+  aiUse:"Usa la IA para generar muchas ideas rápido; tu valor está en escoger la buena y hacerla realidad.",
+  pay:{occ:"Arquitectos", pr:60120, us:99280, p90:123640, grow:4.3},
+  years:5, yearsTxt:"5 años (B.Arch en la Politécnica) o 4 + 2 de maestría (UPR)", math:2, eng:2,
+  lic:"Arquitecto Licenciado: práctica supervisada (AXP), examen ARE, licencia de la Junta Examinadora y colegiación en el Colegio de Arquitectos y Arquitectos Paisajistas de PR.",
+  pr:"En PR hay ~790 arquitectos empleados (BLS). Hay demanda por reconstrucción y por diseño resistente a huracanes y terremotos.",
+  paso:"Dibuja tu cuarto o tu casa ideal en SketchUp (gratis). Busca videos de \"a day in the life of an architect\".",
+  schools:[
+    {s:"pupr", p:"Bachillerato en Arquitectura (5 años, acreditado por NAAB: es el título profesional). También Bachillerato en Diseño de Interiores."},
+    {s:"uprrp", p:"Bachillerato en Diseño Ambiental (4 años) + Maestría en Arquitectura (acreditada por NAAB)"}
+  ]
+},
+{
+  id:"diseno_industrial", e:"🪑", n:"Diseño Industrial (diseño de productos)", cl:"dis",
+  tag:"Diseñar objetos que se fabrican: muebles, aparatos, equipos médicos, tenis, empaques.",
+  dia:"Diseñas en 3D un inhalador más fácil de usar, imprimes un prototipo, lo pruebas con pacientes y lo mejoras.",
+  v:{R:2,I:1,A:3,S:0,E:1,C:0,TEC:2,SAL:1,VIS:3,FIS:1},
+  ai:3,
+  aiDo:"Generará ideas e imágenes de productos muy rápido.",
+  aiHuman:"Un producto real tiene que funcionar en las manos de una persona, fabricarse a buen precio y cumplir normas. Prototipar, probar y entender materiales es trabajo físico.",
+  aiUse:"Usa la IA para explorar ideas; aprende modelado 3D (CAD) e impresión 3D.",
+  pay:{occ:"Diseñadores comerciales e industriales", pr:null, us:83910, grow:2.4},
+  payNote:"El BLS no publica el salario de PR porque hay pocos empleos aquí. Muchos trabajan en EE.UU. o en compañías de equipos médicos.",
+  years:4, yearsTxt:"4 años (bachillerato)", math:2, eng:2,
+  lic:"No requiere licencia; lo más importante es tu portafolio.",
+  pr:"PR tiene mucha manufactura de equipos médicos, donde el diseño de productos es importante; muchos diseñadores industriales trabajan en EE.UU.",
+  paso:"Aprende un programa 3D gratis (Tinkercad, Fusion 360 para estudiantes o Blender) y rediseña algo que usas todos los días.",
+  schools:[
+    {s:"eapd", p:"Bachillerato en Bellas Artes (BFA) con concentración en Diseño Industrial (acreditado por NASAD)"},
+    {s:"sagrado", p:"Bachillerato en Diseño Industrial"},
+    {s:"uagmg", p:"Bachillerato en Diseño con concentración en Diseño Industrial"}
+  ]
+},
+{
+  id:"ux", e:"📱", n:"Diseño UX/UI (experiencia de usuario y diseño de pantallas)", cl:"dis",
+  tag:"Diseñar cómo funcionan y se sienten las apps y páginas web. Es parte diseño, parte psicología y parte tecnología.",
+  dia:"Entrevistas a personas que se confunden con una app de banco, descubres por qué y rediseñas la pantalla para que sea fácil.",
+  v:{R:0,I:2,A:2,S:2,E:1,C:1,TEC:2,SAL:0,VIS:2,FIS:0},
+  ai:2.5,
+  aiDo:"Ya genera pantallas y prototipos completos a partir de una descripción.",
+  aiHuman:"Entender a las personas sigue siendo humano: investigar qué necesitan, probar con usuarios reales y decidir qué se construye. El Foro Económico Mundial lo pone entre los trabajos que más crecen, aunque se espera que haya menos puestos de principiante.",
+  aiUse:"Sé quien dirige a la IA: tú investigas y decides, la IA produce las pantallas.",
+  pay:{occ:"Diseñadores web y de interfaces digitales", pr:48700, us:104000, p90:98740, grow:6.0},
+  payNote:"Los empleos bien pagados casi siempre son con empresas de EE.UU. (muchas veces remoto) y piden inglés.",
+  years:4, yearsTxt:"4 años (bachillerato) + portafolio", math:1.5, eng:3,
+  lic:"No requiere licencia; lo más importante es tu portafolio.",
+  pr:"En PR hay pocos empleos de UX (~230). La mayoría de las oportunidades son remotas para empresas de EE.UU., por eso el inglés es clave. No hay un bachillerato de UX \"puro\" en el área metro: la ruta típica es diseño + tecnología o psicología.",
+  paso:"Escoge una app que odies usar y rediseña una pantalla en Figma (gratis). Ese es el comienzo de tu portafolio.",
+  schools:[
+    {s:"sagrado", p:"Grado Asociado en Diseño Creativo: UI/UX y certificados en UI/UX y Diseño y Desarrollo Web"},
+    {s:"atlantic", p:"Bachillerato en Diseño Gráfico Digital con concentración en Desarrollo Web"},
+    {s:"uprrp", p:"Ruta combinada: Psicología o Ciencia de Cómputos + cursos de diseño"},
+    {s:"eapd", p:"Bachillerato en Bellas Artes (BFA) en Diseño Gráfico (incluye cursos de multimedios y web)"}
+  ]
+},
+{
+  id:"grafico", e:"🖌️", n:"Diseño Gráfico", cl:"dis",
+  tag:"Crear logos, afiches, contenido para redes, empaques e identidad de marcas.",
+  dia:"Recibes el pedido de un cliente, haces varias propuestas de logo y posts para Instagram, y ajustas según sus comentarios.",
+  v:{R:0,I:0,A:3,S:0,E:1,C:1,TEC:1,SAL:0,VIS:3,FIS:0},
+  ai:2,
+  aiDo:"Las herramientas de IA ya generan logos, posts y anuncios en segundos. En el Foro Económico Mundial (2025), los empleadores lo pusieron entre los trabajos que esperan que más disminuyan (2025–2030), y el BLS proyecta una baja de ~2% en EE.UU. (2025–2035).",
+  aiHuman:"Decidir qué comunica una marca, entender al cliente, dirigir proyectos y tener buen criterio visual sigue siendo humano. Los puestos de dirección creativa suelen resistir mejor que los de producción.",
+  aiUse:"Usa la IA para producir más rápido y dedica tu tiempo a la idea, la estrategia y la relación con tus clientes.",
+  pay:{occ:"Diseñadores gráficos", pr:34180, us:62960, p90:65920, grow:-1.7},
+  payNote:"En PR los salarios son bajos comparados con EE.UU.; con experiencia, dirección creativa o clientes propios se gana más.",
+  years:4, yearsTxt:"4 años (bachillerato) + portafolio", math:1, eng:1.5,
+  lic:"No requiere licencia.",
+  pr:"En PR hay ~1,280 diseñadores gráficos empleados (BLS), además de muchos que trabajan por su cuenta para negocios locales, agencias y clientes remotos.",
+  paso:"Crea 3 piezas para un negocio real (un logo, un post y un flyer) y empieza tu portafolio en Behance o Instagram.",
+  schools:[
+    {s:"eapd", p:"Bachillerato en Bellas Artes (BFA) con concentración en Diseño Gráfico (acreditado por NASAD)"},
+    {s:"sagrado", p:"Bachillerato en Artes en Diseño Gráfico"},
+    {s:"atlantic", p:"Bachillerato en Diseño Gráfico Digital (concentraciones en animación, fotografía o desarrollo web)"},
+    {s:"edp", p:"Bachillerato en Diseño Digital con concentración en Multimedios"},
+    {s:"uagmg", p:"Bachillerato en Diseño con concentración en Diseño Gráfico"}
+  ]
+},
+{
+  id:"animacion", e:"🎮", n:"Animación 3D y Videojuegos", cl:"dis",
+  tag:"Crear personajes, mundos, animaciones y videojuegos.",
+  dia:"Modelas un personaje en 3D, le das movimiento y lo integras al motor del juego con el equipo de programación.",
+  v:{R:0,I:1,A:3,S:0,E:0,C:0,TEC:3,SAL:0,VIS:3,FIS:0},
+  ai:2,
+  aiDo:"La IA ya genera imágenes, modelos 3D, texturas y hasta video. La industria de videojuegos ha tenido muchos despidos desde 2023 (encuesta GDC 2026).",
+  aiHuman:"Los proyectos grandes necesitan artistas técnicos que integren todo y den dirección. Pero es una industria muy competitiva y casi no existe en PR.",
+  aiUse:"Aprende la parte técnica (Unreal o Unity, programación). Los artistas que también programan son más difíciles de reemplazar.",
+  pay:{occ:"Artistas de efectos especiales y animadores", pr:null, us:102030, grow:-0.3},
+  payNote:"El BLS no publica el salario de PR (casi no hay empleos aquí). Casi todo el trabajo está en EE.UU. o es remoto, en inglés.",
+  years:4, yearsTxt:"4 años (bachillerato) + portafolio", math:2, eng:3,
+  lic:"No requiere licencia; tu portafolio lo es todo.",
+  pr:"Hay pocos estudios de animación y videojuegos en PR; la mayoría de los empleos están en EE.UU. o son remotos, en inglés.",
+  paso:"Descarga Blender (gratis) y haz el famoso tutorial de la \"dona\" (donut). Si lo terminas y quieres más, tienes algo de verdad.",
+  schools:[
+    {s:"atlantic", p:"Bachillerato en Ciencias de Animación Digital; Arte y Diseño del Videojuego; Cinematografía Digital"},
+    {s:"eapd", p:"Bachillerato en Bellas Artes (BFA) con concentración en Imagen y Movimiento"},
+    {s:"sagrado", p:"Bachillerato en Animación y Producción 3D"},
+    {s:"uagm", p:"Certificado Técnico en Animación 3D"}
+  ]
+},
+{
+  id:"comunicacion", e:"📣", n:"Mercadeo Digital y Comunicación", cl:"neg",
+  tag:"Crear campañas, manejar marcas y redes sociales, producir video y contenido que vende.",
+  dia:"Planificas la campaña de una marca, analizas qué contenido funcionó la semana pasada y le presentas la estrategia al cliente.",
+  v:{R:0,I:1,A:2,S:2,E:3,C:0,TEC:1,SAL:0,VIS:1,FIS:0},
+  ai:2,
+  aiDo:"Ya escribe textos, crea imágenes y videos, y analiza resultados. Según varios estudios, las tareas de mercadeo y de crear contenido están entre las más expuestas a la IA.",
+  aiHuman:"La estrategia, entender al cliente, las relaciones y responder por los resultados. El gerente de mercadeo que dirige todo sigue siendo humano (en EE.UU. su mediana es de $166,790).",
+  aiUse:"Sé quien maneja 10 herramientas de IA y produce lo que antes hacía un equipo entero.",
+  pay:{occ:"Analistas de mercado y especialistas en mercadeo", pr:39330, us:78760, p90:76230, grow:7.0},
+  payNote:"En PR los salarios de entrada son bajos; mejora si llegas a gerencia o montas tu propia agencia.",
+  years:4, yearsTxt:"4 años (bachillerato)", math:1, eng:2,
+  lic:"No requiere licencia.",
+  pr:"En PR hay ~2,400 especialistas en mercadeo empleados (BLS), en agencias, empresas, medios y por cuenta propia.",
+  paso:"Ayuda a un negocio pequeño de tu familia o del barrio con sus redes sociales por un mes y mide si les trajo clientes.",
+  schools:[
+    {s:"sagrado", p:"Escuela de Comunicación Ferré Rangel: Comunicación Estratégica, Producción Audiovisual y Cine, Periodismo"},
+    {s:"uprrp", p:"Facultad de Comunicación e Información: Relaciones Públicas y Publicidad, Comunicación Audiovisual, Información y Periodismo. También Administración de Empresas: Gerencia de Mercadeo"},
+    {s:"uprb", p:"Administración de Empresas con concentración en Mercadeo"},
+    {s:"uagmcupey", p:"Bachillerato en Comunicación con concentración en Producción Digital"}
+  ]
+},
+{
+  id:"ventas", e:"🤝", n:"Ventas Técnicas (equipos médicos, farmacéuticas, tecnología)", cl:"neg",
+  tag:"Vender productos complejos (equipos médicos, medicinas, tecnología) a hospitales, médicos y empresas.",
+  dia:"Estás en un quirófano explicándole a un cirujano cómo usar un equipo nuevo, y después cierras un contrato con el hospital.",
+  v:{R:0,I:1,A:0,S:2,E:3,C:1,TEC:1,SAL:1,VIS:0,FIS:1},
+  ai:3,
+  aiDo:"Encontrará clientes, escribirá correos y preparará presentaciones.",
+  aiHuman:"La gente le compra a personas en las que confía, sobre todo productos caros o de salud. Las relaciones cara a cara son más difíciles de automatizar, aunque muchas tareas de ventas (correos, propuestas, búsqueda de clientes) sí están muy expuestas a la IA.",
+  aiUse:"Usa la IA para prepararte, investigar a tus clientes y dar seguimiento; tú construyes la confianza.",
+  pay:{occ:"Representantes de ventas técnicas y científicas", pr:62160, us:104920, p90:132230, grow:1.2},
+  payNote:"Con comisiones, el 10% mejor pagado en PR gana más de $132,230.",
+  years:4, yearsTxt:"4 años (bachillerato en ciencias, ingeniería o negocios)", math:1.5, eng:2.5,
+  lic:"No requiere licencia; algunas compañías piden certificaciones.",
+  pr:"PR tiene muchísimas compañías de equipos médicos y farmacéuticas. Un bachillerato en biología o ingeniería + buenas destrezas con la gente es una combinación muy bien pagada.",
+  paso:"Vende algo (aunque sea pequeño) y fíjate si disfrutas convencer a la gente. Busca videos de \"medical device sales day in the life\".",
+  schools:[
+    {s:"uprrp", p:"Biología o Administración de Empresas (Gerencia de Mercadeo)"},
+    {s:"uprb", p:"Biología o Administración de Empresas con concentración en Mercadeo"},
+    {s:"interbay", p:"Biología, Biotecnología o Química Industrial"},
+    {s:"pupr", p:"Ingeniería o Administración de Empresas"}
+  ]
+},
+{
+  id:"finanzas", e:"📊", n:"Finanzas y Contabilidad (CPA)", cl:"neg",
+  tag:"Manejar el dinero de empresas y personas: contabilidad, impuestos, inversiones y auditoría.",
+  dia:"Revisas los números de una empresa, encuentras un error que costaba miles de dólares y le explicas al dueño qué hacer.",
+  v:{R:0,I:2,A:0,S:0,E:2,C:3,TEC:1,SAL:0,VIS:0,FIS:0},
+  ai:2.5,
+  aiDo:"Ya hace la contabilidad básica, planillas e informes. Los empleos de oficinista de contabilidad están disminuyendo (BLS y Foro Económico Mundial).",
+  aiHuman:"El CPA (contador licenciado) firma auditorías y responde legalmente. Asesorar a clientes y entender las leyes de impuestos de PR (que son complicadas) sigue necesitando personas.",
+  aiUse:"Sé el contador que usa IA para hacer en una hora lo que antes tomaba una semana, y dedica tu tiempo a asesorar.",
+  pay:{occ:"Contadores y auditores", pr:43530, us:83680, p90:77860, grow:5.0},
+  payNote:"Analistas financieros en PR: mediana de $63,000.",
+  years:4, yearsTxt:"4 años (bachillerato); el CPA viene después", math:2, eng:2.5,
+  lic:"CPA (Contador Público Autorizado): examen nacional, en inglés. En PR, la Ley 174-2025 permite cualificar con bachillerato + 2 años de experiencia supervisada (o con 150 créditos).",
+  pr:"Hay más de 12,000 contadores en PR: es estable, pero la IA está cambiando mucho los trabajos de principiante.",
+  paso:"Aprende sobre finanzas personales e inversiones (te sirve sí o sí). Si te encanta, esta puede ser tu carrera.",
+  schools:[
+    {s:"uprrp", p:"Administración de Empresas: Contabilidad, Finanzas, Estadística Aplicada"},
+    {s:"uprb", p:"Administración de Empresas con concentración en Contabilidad o Finanzas"},
+    {s:"pupr", p:"Administración de Empresas"}
+  ]
+},
+{
+  id:"derecho", e:"⚖️", n:"Derecho (abogado)", cl:"neg",
+  tag:"Defender, negociar y asesorar a personas y empresas sobre las leyes.",
+  dia:"Te reúnes con un cliente, preparas su caso y lo defiendes en el tribunal o negocias un acuerdo.",
+  v:{R:0,I:2,A:0,S:2,E:3,C:2,TEC:0,SAL:0,VIS:0,FIS:0},
+  ai:3,
+  aiDo:"Investiga leyes, revisa contratos y redacta documentos legales en minutos. Las tareas de investigación legal de principiante probablemente se reduzcan; en 2025 bajaron los empleos para abogados nuevos en bufetes grandes (NALP), por varias razones.",
+  aiHuman:"Un abogado licenciado representa al cliente en corte, negocia y responde. La confianza y la argumentación cara a cara siguen siendo humanas.",
+  aiUse:"Los abogados que dominen la IA van a poder atender muchos más clientes.",
+  pay:{occ:"Abogados", pr:null, us:159670, grow:4.7},
+  payNote:"El BLS no publica la mediana de PR. Aquí varía muchísimo (gobierno, bufetes grandes o práctica propia).",
+  years:7, yearsTxt:"4 años de bachillerato + 3 de Escuela de Derecho", math:1, eng:1.5,
+  lic:"Reválida del Tribunal Supremo de Puerto Rico.",
+  pr:"El Derecho en PR se practica en español, así que tu inglés pesa menos aquí. Hay más de 4,000 abogados en PR.",
+  paso:"Ve a ver un juicio público en el tribunal de Bayamón o San Juan. ¿Te emociona o te aburre?",
+  schools:[
+    {s:"uprrp", p:"Cualquier bachillerato (por ejemplo, Ciencias Políticas o Estudios Pre-Jurídicos) → Escuela de Derecho de la UPR"},
+    {s:"interderecho", p:"Juris Doctor (después del bachillerato)"}
+  ]
+},
+{
+  id:"enfermeria", e:"🩺", n:"Enfermería (y luego Enfermero Practicante o Anestesista)", cl:"sal", blood:2,
+  tag:"Cuidar pacientes en hospitales, clínicas y hogares. Con más estudios puedes diagnosticar y recetar (NP) o dar anestesia (CRNA).",
+  dia:"Recibes a tus pacientes del turno, administras medicamentos, notas que alguien empeora y actúas rápido con el médico.",
+  v:{R:1,I:1,A:0,S:3,E:0,C:1,TEC:1,SAL:3,VIS:0,FIS:2},
+  ai:5,
+  aiDo:"Ayudará con la documentación y las alertas.",
+  aiHuman:"Cuidar a un paciente, tocarlo, calmarlo y reaccionar en una emergencia es profundamente humano y físico. El BLS proyecta que los Enfermeros Practicantes (NP) crezcan 41% (2025–2035), de lo que más crece en EE.UU.",
+  aiUse:"Usa la IA para estudiar y para la documentación, y así tienes más tiempo para tus pacientes.",
+  pay:{occ:"Enfermeros registrados", pr:39880, us:97550, p90:60180, grow:5.6},
+  payNote:"En EE.UU.: Enfermero Practicante (NP) $132,300 · Enfermero Anestesista (CRNA) $236,590. En PR el salario de enfermería es bajo; por eso muchos se van a EE.UU.",
+  years:4, yearsTxt:"4 años (bachillerato BSN). NP: 2–3 años más. CRNA: ~1 año de experiencia en cuidado intensivo + 3 años de doctorado.", math:1.5, eng:2,
+  lic:"Reválida de enfermería de PR (Junta Examinadora de Enfermería) y colegiación. Para trabajar en un estado de EE.UU.: examen NCLEX (en inglés). NP o CRNA: licencia de práctica avanzada.",
+  pr:"Hay más de 21,000 enfermeros en PR. Si estás dispuesto a trabajar en EE.UU., el salario mediano es más del doble. La UPR ofrece un Doctorado en Práctica de Enfermería con especialidad en Anestesia.",
+  paso:"Haz voluntariado en un hospital o en un centro de envejecientes. Fíjate si te sientes bien ayudando a gente enferma.",
+  schools:[
+    {s:"uprrcm", p:"Bachillerato en Ciencias en Enfermería + Doctorado en Práctica de Enfermería con especialidad en Anestesia"},
+    {s:"uprb", p:"Empiezas en Bayamón y te trasladas a Enfermería en Ciencias Médicas (traslado articulado)"},
+    {s:"intermetro", p:"Escuela de Enfermería: Bachillerato en Ciencias en Enfermería"},
+    {s:"interbay", p:"Bachillerato en Ciencias en Enfermería"},
+    {s:"sagrado", p:"Bachillerato en Ciencias de Enfermería"},
+    {s:"northbridge", p:"Bachillerato en Ciencias de Enfermería (acreditado por ACEN)"}
+  ]
+},
+{
+  id:"medicina", e:"⚕️", n:"Medicina", cl:"sal", blood:2,
+  tag:"Diagnosticar y tratar enfermedades. Puedes especializarte: emergencias, cirugía, pediatría y más.",
+  dia:"Ves 20 pacientes, interpretas pruebas, tomas decisiones difíciles y les explicas a las familias lo que está pasando.",
+  v:{R:1,I:3,A:0,S:3,E:1,C:1,TEC:1,SAL:3,VIS:0,FIS:1},
+  ai:4.5,
+  aiDo:"Ayudará a diagnosticar, leer imágenes y escribir notas. Algunas especialidades (como radiología) van a cambiar mucho.",
+  aiHuman:"Examinar, operar, decidir con responsabilidad legal y acompañar a los pacientes. Las especialidades con procedimientos y contacto (cirugía, emergencias, pediatría) son las más protegidas.",
+  aiUse:"Los médicos que usen bien la IA van a ver más pacientes y con más precisión.",
+  pay:{occ:"Médicos de familia", pr:112990, us:244180, p90:158750, grow:3.3},
+  years:8, yearsTxt:"4 de bachillerato + 4 de medicina + 3–7 de residencia", math:2, eng:3,
+  lic:"Exámenes USMLE (en inglés) + al menos 1 año de internado o residencia + licencia de PR (la especialidad requiere residencia completa).",
+  pr:"PR perdió miles de médicos en la última década y muchos se van a EE.UU., así que hay mucha necesidad. Es un camino largo y exigente.",
+  paso:"Busca un programa de verano o voluntariado en un hospital, y habla con un médico sobre cómo fue su camino.",
+  schools:[
+    {s:"uprrp", p:"Bachillerato en Biología (preparación para Medicina)"},
+    {s:"uprb", p:"Bachillerato en Biología (Enfoque Humano)"},
+    {s:"interbay", p:"Biología, Microbiología o Biotecnología"},
+    {s:"uprrcm", p:"Escuela de Medicina (después del bachillerato)"},
+    {s:"ucc", p:"Escuela de Medicina (después del bachillerato)"},
+    {s:"sjbautista", p:"Escuela de Medicina (después del bachillerato; acreditación LCME en probatoria)"},
+    {s:"phsu", p:"Escuela de Medicina (después del bachillerato)"}
+  ]
+},
+{
+  id:"farmacia", e:"💊", n:"Farmacia (Doctor en Farmacia)", cl:"sal", blood:1,
+  tag:"Experto en medicamentos: en farmacias, hospitales y en la industria farmacéutica.",
+  dia:"En el hospital revisas los medicamentos de los pacientes, encuentras una combinación peligrosa y le recomiendas un cambio al médico.",
+  v:{R:0,I:3,A:0,S:2,E:1,C:2,TEC:1,SAL:3,VIS:0,FIS:0},
+  ai:3.5,
+  aiDo:"Las máquinas y la IA ya despachan recetas y revisan interacciones.",
+  aiHuman:"El farmacéutico clínico de hospital y el que trabaja en la industria (calidad, regulaciones) tienen responsabilidad legal. Aconsejar al paciente sigue siendo humano.",
+  aiUse:"Enfócate en farmacia clínica o en la industria, no solo en despachar.",
+  pay:{occ:"Farmacéuticos", pr:111270, us:140910, p90:127290, grow:5.2},
+  payNote:"De los salarios más altos de PR sin tener que irte.",
+  years:6, yearsTxt:"2–3 años de pre-farmacia + 4 de Doctorado en Farmacia", math:2, eng:2.5,
+  lic:"Reválida de PR: examen NAPLEX + examen de leyes de farmacia de PR, horas de internado y colegiación.",
+  pr:"PR tiene una industria farmacéutica enorme. Aquí un farmacéutico gana cerca del 80% de lo que gana en EE.UU., de las proporciones más altas de esta lista (junto con optometría, celador de líneas e ingeniería industrial).",
+  paso:"Si te gustan la química y la biología, habla con el farmacéutico de tu farmacia de comunidad sobre su trabajo.",
+  schools:[
+    {s:"uprrcm", p:"Escuela de Farmacia: Doctorado en Farmacia (Pharm.D.)"},
+    {s:"nova", p:"Doctorado en Farmacia (Pharm.D.)"},
+    {s:"uprrp", p:"Química o Biología (pre-farmacia)"},
+    {s:"uprb", p:"Biología (pre-farmacia)"},
+    {s:"interbay", p:"Química Industrial o Biología"}
+  ]
+},
+{
+  id:"terapias", e:"🦵", n:"Terapia Física, Ocupacional o del Habla", cl:"sal", blood:1,
+  tag:"Ayudar a personas a recuperarse de lesiones, moverse, hablar o ser independientes.",
+  dia:"Trabajas con un atleta que se operó la rodilla y con un niño que está aprendiendo a hablar, y ves su progreso cada semana.",
+  v:{R:1,I:1,A:1,S:3,E:0,C:0,TEC:0,SAL:3,VIS:0,FIS:2},
+  ai:5,
+  aiDo:"Ayudará a planificar terapias y a documentar.",
+  aiHuman:"El trabajo es con tus manos y en persona, con pacientes reales. El BLS proyecta un crecimiento rápido: patología del habla +16.6%, terapia ocupacional +14.8%, terapia física +11.9% (2025–2035).",
+  aiUse:"Usa tecnología e IA para medir el progreso de tus pacientes.",
+  pay:{occ:"Terapistas físicos", pr:60250, us:102760, p90:91790, grow:11.9},
+  payNote:"Terapistas ocupacionales en PR: $51,850 · Patólogos del habla: $49,800. En EE.UU. los tres ganan ~$98,000–$103,000. Puedes tener tu propia oficina.",
+  years:6, yearsTxt:"4 de bachillerato + 2–3 de maestría o doctorado", math:1.5, eng:2,
+  lic:"Licencia de la junta examinadora de cada profesión en PR; para trabajar en un estado de EE.UU., examen nacional.",
+  pr:"En PR hay mucha demanda de terapias para niños (Educación Especial) y para la población mayor.",
+  paso:"Pide observar una sesión en un centro de terapias y fíjate cuál de las tres te llama más.",
+  schools:[
+    {s:"uprrcm", p:"Doctorado en Terapia Física; Maestría en Terapia Ocupacional; Maestría en Patología del Habla-Lenguaje"},
+    {s:"albizu", p:"Maestría en Patología del Habla-Lenguaje (acreditada por CAA/ASHA, actualmente en probatoria) y Bachillerato Interdisciplinario con concentración en Terapia del Habla y Lenguaje"},
+    {s:"caribbean", p:"Bachillerato en Ciencias con concentración en Terapia del Habla y Lenguaje"},
+    {s:"uprrp", p:"Bachillerato en Biología o Psicología (preparación)"},
+    {s:"uprb", p:"Biología (preparación)"}
+  ]
+},
+{
+  id:"odontologia", e:"🦷", n:"Odontología (dentista)", cl:"sal", blood:2,
+  tag:"Cuidar la salud de la boca: tratar, operar y diseñar sonrisas. Muchos tienen su propia oficina.",
+  dia:"Haces una corona, una extracción y revisas a tus pacientes; manejas tu oficina con tu equipo.",
+  v:{R:2,I:2,A:1,S:2,E:1,C:1,TEC:1,SAL:3,VIS:2,FIS:1},
+  ai:5,
+  aiDo:"Ayudará a leer radiografías y a diseñar coronas en 3D.",
+  aiHuman:"Es trabajo de precisión con las manos dentro de la boca de una persona. Ningún robot hace eso pronto, y el paciente quiere confiar en una persona.",
+  aiUse:"Usa escáneres 3D, impresión 3D e IA para trabajar más rápido.",
+  pay:{occ:"Dentistas", pr:107560, us:170950, p90:195000, grow:5.7},
+  years:8, yearsTxt:"4 de bachillerato + 4 de Medicina Dental", math:2, eng:2.5,
+  lic:"Exámenes nacionales y licencia de PR.",
+  pr:"Mezcla ciencia, trabajo con las manos y algo de arte (estética). Buena opción para quien quiere negocio propio.",
+  paso:"Pídele a tu dentista que te cuente cómo fue su camino o que te deje observar un día.",
+  schools:[
+    {s:"uprrcm", p:"Escuela de Medicina Dental (la única pública de PR)"},
+    {s:"phsu", p:"Escuela de Medicina Dental (abrió en 2024)"},
+    {s:"uagmg", p:"Escuela de Medicina Dental (abrió en 2024)"},
+    {s:"uprrp", p:"Biología (pre-dental)"},
+    {s:"uprb", p:"Biología (pre-dental)"},
+    {s:"interbay", p:"Biología (pre-dental)"}
+  ]
+},
+{
+  id:"optometria", e:"👓", n:"Optometría (Doctor en Optometría)", cl:"sal", blood:1,
+  tag:"Examinar la vista, detectar enfermedades de los ojos y recetar espejuelos, lentes de contacto y tratamientos.",
+  dia:"Examinas a un niño que no ve bien la pizarra, detectas señales de diabetes en los ojos de un paciente y lo refieres al médico.",
+  v:{R:1,I:2,A:0,S:2,E:1,C:2,TEC:2,SAL:3,VIS:1,FIS:0},
+  ai:4,
+  aiDo:"La IA ya ayuda a analizar imágenes de la retina y a detectar enfermedades de los ojos.",
+  aiHuman:"El examen se hace en persona con equipos especializados, y un optómetra licenciado decide el diagnóstico y el tratamiento. Muchos tienen su propia oficina.",
+  aiUse:"Usa las herramientas de IA para detectar problemas más temprano y atender más pacientes.",
+  pay:{occ:"Optómetras", pr:132790, us:136570, p90:300250, grow:9.5},
+  payNote:"De las medianas más altas de PR en esta lista, y casi igual a la de EE.UU.",
+  years:8, yearsTxt:"~3–4 años de universidad (90+ créditos) + 4 años de Doctorado en Optometría", math:2, eng:2.5,
+  lic:"Exámenes nacionales (NBEO) y licencia de PR.",
+  pr:"La Escuela de Optometría de la Inter, en Bayamón, es la única de PR. Hay ~280 optómetras empleados en PR (BLS).",
+  paso:"Pide en una óptica u oficina de optometría que te dejen observar un examen de la vista.",
+  schools:[
+    {s:"interopto", p:"Doctorado en Optometría (4 años, después de ~90 créditos universitarios)"},
+    {s:"uprb", p:"Biología (preparación)"},
+    {s:"uprrp", p:"Biología (preparación)"},
+    {s:"interbay", p:"Biología o Microbiología (preparación)"}
+  ]
+},
+{
+  id:"imagenes", e:"🩻", n:"Imágenes Médicas (rayos X, CT, MRI, sonografía)", cl:"sal", blood:1,
+  tag:"Operar los equipos que ven dentro del cuerpo: rayos X, CT, MRI y sonografía.",
+  dia:"Preparas a un paciente nervioso, lo posicionas en el MRI, ajustas el equipo y te aseguras de que las imágenes salgan perfectas para el radiólogo.",
+  v:{R:1,I:1,A:0,S:2,E:0,C:1,TEC:2,SAL:3,VIS:1,FIS:1},
+  ai:4.5,
+  aiDo:"La IA está mejorando mucho en LEER imágenes (eso afecta más a los radiólogos que a los tecnólogos).",
+  aiHuman:"El tecnólogo trabaja en persona con el paciente y el equipo: posicionar, calmar, cuidar la seguridad. Eso es físico y humano.",
+  aiUse:"Especialízate en equipos avanzados (CT, MRI, sonografía), donde se gana más.",
+  pay:{occ:"Tecnólogos radiológicos", pr:35280, us:80110, p90:68890, grow:5.0},
+  payNote:"Sonógrafos: PR $38,090 · EE.UU. $96,590 (crecimiento de 13.9%).",
+  years:3, yearsTxt:"2–4 años (grado asociado o bachillerato) + certificados de especialidad (CT, MRI)", math:1.5, eng:2,
+  lic:"Licencia de tecnólogo radiológico (en EE.UU., examen ARRT).",
+  pr:"Es una forma rápida de entrar a la salud. En PR se gana poco al principio, pero en EE.UU. se gana mucho más.",
+  paso:"Busca videos de \"radiologic technologist\" y \"sonographer day in the life\" para ver cómo es el trabajo.",
+  schools:[
+    {s:"uprrcm", p:"Bachillerato Multidisciplinario en Ciencias Radiológicas (entras después de 30 créditos universitarios); Bachillerato en Tecnología en Medicina Nuclear"},
+    {s:"ucc", p:"Grado Asociado en Tecnología Radiológica + Bachillerato en Ciencias en Imágenes de Diagnóstico + certificados de CT, MRI y mamografía"}
+  ]
+},
+{
+  id:"psicologia", e:"🧠", n:"Psicología y Consejería", cl:"sal",
+  tag:"Ayudar a las personas con su salud mental, sus emociones y su conducta.",
+  dia:"Ves pacientes en tu oficina, escuchas, evalúas y diseñas con ellos un plan de tratamiento.",
+  v:{R:0,I:2,A:1,S:3,E:0,C:0,TEC:0,SAL:2,VIS:0,FIS:0},
+  ai:4,
+  aiDo:"Ya existen apps y chatbots de apoyo emocional, y la IA va a ayudar con evaluaciones.",
+  aiHuman:"Un psicólogo licenciado diagnostica, trata casos serios y responde legalmente. La confianza humana en los momentos difíciles es muy difícil de reemplazar.",
+  aiUse:"Usa la IA para el papeleo y para dar seguimiento entre sesiones.",
+  pay:{occ:"Psicólogos clínicos y de consejería", pr:67660, us:100580, p90:90410, grow:11.7},
+  payNote:"Con solo un bachillerato en psicología los salarios suelen ser bajos; los más altos requieren maestría o doctorado.",
+  years:7, yearsTxt:"4 de bachillerato + maestría o doctorado (según la especialidad)", math:1.5, eng:1.5,
+  lic:"Psicólogo: maestría o doctorado según la especialidad (psicología clínica requiere doctorado) + licencia de la Junta Examinadora de Psicólogos de PR. Consejero profesional: maestría + licencia.",
+  pr:"PR tiene mucha necesidad de servicios de salud mental.",
+  paso:"Busca contenido de psicología en serio (libros, videos o podcasts) y fíjate si te interesa estudiar a la gente a fondo.",
+  schools:[
+    {s:"uprrp", p:"Bachillerato en Psicología (y doctorados)"},
+    {s:"uprb", p:"Empiezas en Bayamón y te trasladas a Psicología en Río Piedras o Cayey"},
+    {s:"albizu", p:"Bachillerato Interdisciplinario con concentración en Psicología; maestrías y doctorados (Psy.D., Ph.D. en Psicología Clínica, acreditados por APA)"}
+  ]
+}
+];
+const CAREER_BY_ID = Object.fromEntries(CAREERS.map(c=>[c.id,c]));
+
+/* ---------- Preguntas ----------
+   p: puntos al perfil · c: puntos directos a carreras · f: datos (matemáticas, años, inglés, etc.) */
+/* ---------- Evaluación ----------
+   Parte 1: 60 actividades (6 por cada rasgo) + 3 preguntas de control de consistencia.
+   Parte 2: 11 áreas. Ambas con la misma escala (Mucho / Algo / Poco / Nada).
+   Parte 3: 7 preguntas sobre tu situación (matemáticas, sangre, dinero, años, inglés, mudarte, IA).
+   Cada rasgo se mide con varias preguntas y se promedia: así una respuesta suelta no cambia todo
+   y, si repites el test con los mismos intereses, el resultado sale igual o muy parecido. */
+const SECTIONS = {1:"Parte 1 · Actividades", 2:"Parte 2 · Áreas", 3:"Parte 3 · Tu situación", 4:"Parte 4 · Confirma"};
+const PAGE_PROMPT = {1:"¿Qué tanto te gustaría hacer esto?", 2:"¿Qué tanto te interesa esto?", 4:"Estas son las carreras que más van contigo hasta ahora (en orden alfabético). ¿Qué tanto te ves estudiando cada una?"};
+const SCALE = [{e:"😍",t:"Mucho"},{e:"🙂",t:"Algo"},{e:"😐",t:"Poco"},{e:"🙁",t:"Nada"}]; // valor = 3 − posición
+
+/* 6 actividades por rasgo (mezcladas). d = rasgo que mide. dup = repite otra (solo para revisar consistencia, no cuenta para el resultado). */
+const ITEMS = [
+  {id:"r1", d:"R",   t:"Arreglar algo que se dañó (una bici, un abanico, un carro)"},
+  {id:"i1", d:"I",   t:"Investigar por qué pasa algo hasta entenderlo"},
+  {id:"a1", d:"A",   t:"Dibujar, pintar o diseñar algo"},
+  {id:"s1", d:"S",   t:"Ayudar a alguien que está pasando por un mal momento"},
+  {id:"e1", d:"E",   t:"Convencer a otros de una idea"},
+  {id:"c1", d:"C",   t:"Organizar información en listas o tablas"},
+  {id:"t1", d:"TEC", t:"Aprender a usar programas o aplicaciones nuevas"},
+  {id:"h1", d:"SAL", t:"Aprender cómo funciona el cuerpo humano"},
+  {id:"v1", d:"VIS", t:"Imaginar cómo se va a ver algo antes de hacerlo"},
+  {id:"f1", d:"FIS", t:"Trabajar al aire libre, aunque haga calor o llueva"},
+  {id:"r2", d:"R",   t:"Construir algo con tus manos (un mueble, una maqueta)"},
+  {id:"i2", d:"I",   t:"Resolver acertijos o problemas de lógica difíciles"},
+  {id:"a2", d:"A",   t:"Crear videos, fotos, música o contenido"},
+  {id:"s2", d:"S",   t:"Enseñarle a alguien algo que tú sabes"},
+  {id:"e2", d:"E",   t:"Dirigir un grupo o un proyecto"},
+  {id:"c2", d:"C",   t:"Llevar las cuentas del dinero (presupuesto, gastos)"},
+  {id:"t2", d:"TEC", t:"Entender cómo funciona por dentro una computadora o un celular"},
+  {id:"h2", d:"SAL", t:"Ayudar a alguien a recuperarse de una lesión o enfermedad"},
+  {id:"v2", d:"VIS", t:"Leer mapas, planos o diagramas"},
+  {id:"f2", d:"FIS", t:"Moverte y estar activo en vez de estar sentado"},
+  {id:"x1", dup:"r1", t:"Reparar cosas que están rotas"},
+  {id:"r3", d:"R",   t:"Usar herramientas eléctricas o mecánicas"},
+  {id:"i3", d:"I",   t:"Hacer experimentos para ver qué pasa"},
+  {id:"a3", d:"A",   t:"Inventar ideas nuevas y originales para un proyecto"},
+  {id:"s3", d:"S",   t:"Escuchar los problemas de otros y darles consejo"},
+  {id:"e3", d:"E",   t:"Vender algo o negociar un buen precio"},
+  {id:"c3", d:"C",   t:"Seguir reglas y procedimientos con mucho cuidado"},
+  {id:"t3", d:"TEC", t:"Configurar equipos electrónicos, redes o aparatos"},
+  {id:"h3", d:"SAL", t:"Leer sobre enfermedades, medicinas o tratamientos"},
+  {id:"v3", d:"VIS", t:"Fijarte en colores, formas y detalles que otros no ven"},
+  {id:"f3", d:"FIS", t:"Trabajar en lugares fuera de lo común (techos, obras, aviones, barcos)"},
+  {id:"x2", dup:"s2", t:"Explicarle a un compañero algo que no entiende"},
+  {id:"r4", d:"R",   t:"Armar algo complicado siguiendo instrucciones"},
+  {id:"i4", d:"I",   t:"Analizar datos o números para descubrir algo"},
+  {id:"a4", d:"A",   t:"Escribir historias o crear personajes"},
+  {id:"s4", d:"S",   t:"Trabajar en equipo para ayudar a tu comunidad"},
+  {id:"e4", d:"E",   t:"Empezar un negocio o un proyecto propio"},
+  {id:"c4", d:"C",   t:"Revisar un trabajo para encontrar errores"},
+  {id:"t4", d:"TEC", t:"Crear algo con tecnología (una página web, un juego, un robot)"},
+  {id:"h4", d:"SAL", t:"Trabajar en un hospital o una clínica"},
+  {id:"v4", d:"VIS", t:"Armar rompecabezas o figuras en 3D"},
+  {id:"f4", d:"FIS", t:"Ir de un lugar a otro durante el día, sin estar en una oficina"},
+  {id:"x3", dup:"c1", t:"Poner en orden información (listas, tablas, archivos)"},
+  {id:"r5", d:"R",   t:"Cambiarle una pieza a un carro o a una máquina"},
+  {id:"i5", d:"I",   t:"Ver documentales para aprender cómo funcionan las cosas"},
+  {id:"a5", d:"A",   t:"Tocar un instrumento, cantar o actuar"},
+  {id:"s5", d:"S",   t:"Cuidar a niños o a personas mayores"},
+  {id:"e5", d:"E",   t:"Representar a tu grupo o hablar en público"},
+  {id:"c5", d:"C",   t:"Llenar formularios o documentos con cuidado y sin errores"},
+  {id:"t5", d:"TEC", t:"Resolver los problemas de computadoras o celulares de tu familia"},
+  {id:"h5", d:"SAL", t:"Aprender primeros auxilios (como dar RCP)"},
+  {id:"v5", d:"VIS", t:"Calcular a ojo tamaños, distancias o si algo cabe en un espacio"},
+  {id:"f5", d:"FIS", t:"Hacer un trabajo que requiera fuerza o resistencia física"},
+  {id:"r6", d:"R",   t:"Trabajar con madera, metal u otros materiales"},
+  {id:"i6", d:"I",   t:"Buscar la causa de un problema paso a paso, como un detective"},
+  {id:"a6", d:"A",   t:"Darle tu estilo a un cuarto, a tu ropa o a un objeto"},
+  {id:"s6", d:"S",   t:"Ser voluntario en un grupo que ayuda a la gente"},
+  {id:"e6", d:"E",   t:"Buscar oportunidades para ganar dinero"},
+  {id:"c6", d:"C",   t:"Planificar tu semana y cumplir un horario"},
+  {id:"t6", d:"TEC", t:"Aprender sobre inteligencia artificial, robots o programación"},
+  {id:"h6", d:"SAL", t:"Ver videos o programas sobre medicina y hospitales"},
+  {id:"v6", d:"VIS", t:"Recordar bien caminos y lugares después de verlos una vez"},
+  {id:"f6", d:"FIS", t:"Hacer deporte o actividades físicas en tu tiempo libre"}
+];
+
+/* 11 áreas. Cada carrera recibe la nota MÁS ALTA de sus áreas (nunca suma doble). */
+const AREAS = [
+  {id:"salud",   e:"🩺", t:"Salud y medicina", t2:"Cuidar la salud de las personas", c:["medicina","enfermeria","farmacia","terapias","odontologia","imagenes","optometria"]},
+  {id:"ciencia", e:"🔬", t:"Ciencias (química, biología, física)", t2:"Trabajar en un laboratorio de ciencias", c:["quimica","farmacia","medicina"]},
+  {id:"ing",     e:"⚙️", t:"Ingeniería y construcción", t2:"Diseñar y construir máquinas, edificios o sistemas", c:["electrica","mecanica","industrial","quimica","civil","arquitectura"]},
+  {id:"tec",     e:"💻", t:"Computadoras y tecnología", t2:"Trabajar con computadoras, programas y redes", c:["software","compu_ciber","ux","automatizacion"]},
+  {id:"arte",    e:"🎨", t:"Arte y diseño", t2:"Crear cosas que se vean bien (imágenes, espacios, productos)", c:["grafico","ux","diseno_industrial","arquitectura","animacion"]},
+  {id:"medios",  e:"📣", t:"Medios, comunicación y redes sociales", t2:"Crear mensajes y contenido para el público", c:["comunicacion","animacion","grafico"]},
+  {id:"negocio", e:"💼", t:"Negocios, dinero y ventas", t2:"Manejar dinero, clientes o un negocio", c:["ventas","finanzas","comunicacion"]},
+  {id:"leyes",   e:"⚖️", t:"Leyes y justicia", t2:"Defender los derechos de las personas", c:["derecho"]},
+  {id:"mente",   e:"🧠", t:"Psicología y la mente humana", t2:"Entender por qué la gente piensa y actúa como lo hace", c:["psicologia"]},
+  {id:"oficios", e:"🔧", t:"Oficios técnicos (electricidad, mecánica, máquinas)", t2:"Instalar y reparar sistemas eléctricos o mecánicos", c:["perito","automatizacion","liniero"]},
+  {id:"aviacion",e:"✈️", t:"Aviación", t2:"Trabajar con aviones y aeropuertos", c:["aviacion"]}
+];
+const AREA_BY_ID = Object.fromEntries(AREAS.map(a=>[a.id,a]));
+const CAREER_AREAS = {};
+AREAS.forEach(a=>a.c.forEach(id=>{ (CAREER_AREAS[id] = CAREER_AREAS[id] || []).push(a.id); }));
+
+const SITUATION = [
+{id:"mate", t:"Sé honesto: ¿cómo te va con las matemáticas?", opts:[
+  {e:"😎", t:"Me salen fácil y hasta me gustan", f:{math:3}},
+  {e:"🙂", t:"Las entiendo si estudio", f:{math:2.5}},
+  {e:"😬", t:"Me cuestan bastante", f:{math:1.5}},
+  {e:"😩", t:"Las odio", f:{math:1}}
+]},
+{id:"sangre", t:"¿Cómo te sientes con sangre, agujas o gente enferma?", opts:[
+  {e:"😌", t:"No me molesta para nada", f:{blood:"ok"}},
+  {e:"😬", t:"Me incomoda un poco, pero lo puedo manejar", f:{blood:"meh"}},
+  {e:"🤢", t:"No puedo con eso", f:{blood:"no"}}
+]},
+{id:"dinero", t:"¿Qué tan importante es para ti ganar mucho dinero?", opts:[
+  {e:"💰", t:"Es de lo más importante", f:{money:3}},
+  {e:"💵", t:"Importante, pero también quiero disfrutar lo que hago", f:{money:2}},
+  {e:"🙂", t:"Con vivir cómodo estoy bien", f:{money:1}}
+]},
+{id:"anos", t:"¿Cuántos años estás dispuesto a estudiar después de graduarte de escuela superior?", opts:[
+  {e:"⚡", t:"1–2 años: quiero trabajar rápido", f:{years:2}},
+  {e:"🎓", t:"4–5 años (bachillerato)", f:{years:5}},
+  {e:"📚", t:"6–8 años o más, si vale la pena", f:{years:9}},
+  {e:"🤷", t:"No sé todavía", f:{years:6}}
+]},
+{id:"ingles", t:"¿Cómo te sientes con el inglés?", opts:[
+  {e:"😎", t:"Lo hablo y lo entiendo bien", f:{eng:3}},
+  {e:"🙂", t:"Lo entiendo leyendo, pero me da nervios hablarlo", f:{eng:2}},
+  {e:"😬", t:"Me cuesta bastante", f:{eng:1}}
+]},
+{id:"mudarse", t:"¿Te irías a vivir a Estados Unidos por un buen trabajo?", opts:[
+  {e:"✈️", t:"Sí, sin problema", f:{reloc:2}},
+  {e:"🤔", t:"Tal vez, por unos años", f:{reloc:1}},
+  {e:"🏝️", t:"No, me quiero quedar en Puerto Rico", f:{reloc:0}}
+]},
+{id:"ia", t:"Imagina que una IA puede hacer el 80% de un trabajo. ¿Qué prefieres?", opts:[
+  {e:"🧑‍✈️", t:"Ser quien maneja la IA y revisa lo que hace", f:{ai:"manage"}},
+  {e:"🖐️", t:"Un trabajo donde la IA no me pueda reemplazar (con las manos o con personas)", f:{ai:"protect"}},
+  {e:"🤷", t:"Me da igual, me adapto", f:{ai:"adapt"}}
+]}
+];
+
+const PAGE_SIZE = 6;
+const QUESTIONS = [];
+ITEMS.forEach((it,i)=>QUESTIONS.push({id:"i_"+it.id, sec:1, pg:"p1_"+Math.floor(i/PAGE_SIZE), likert:true, t:it.t, d:it.d||null, dup:it.dup?"i_"+it.dup:null, opts:SCALE}));
+// Cada área se mide con 2 preguntas distintas (una por bloque) y se promedia
+AREAS.forEach((a,i)=>QUESTIONS.push({id:"a_"+a.id, sec:2, pg:"p2_"+Math.floor(i/PAGE_SIZE), likert:true, e:a.e, t:a.t, area:a.id, opts:SCALE}));
+AREAS.forEach((a,i)=>QUESTIONS.push({id:"b_"+a.id, sec:2, pg:"p2b_"+Math.floor(i/PAGE_SIZE), likert:true, e:a.e, t:a.t2, area:a.id, opts:SCALE}));
+SITUATION.forEach(q=>QUESTIONS.push(Object.assign({sec:3, pg:"p3_"+q.id}, q)));
+const BASE_QUESTIONS = QUESTIONS.slice();
+/* Parte 4 (confirmación): tus ~8 mejores candidatas, en orden alfabético para no revelar el orden,
+   y tú dices qué tanto te ves estudiando cada una. */
+const N_CANDIDATES = 8;
+CAREERS.slice().sort((a,b)=>a.n.localeCompare(b.n,"es")).forEach(c=>QUESTIONS.push({id:"k_"+c.id, sec:4, pg:"p4", likert:true, confirm:c.id, e:c.e, t:c.n, sub:c.tag, opts:SCALE,
+  show: ans => candidatesOf(ans).includes(c.id)}));
+const Q_BY_ID = Object.fromEntries(QUESTIONS.map(q=>[q.id,q]));
+const DEFAULT_FLAGS = {math:2, years:6, eng:2, reloc:1, money:2, ai:"adapt", blood:"ok"};
+
+/* ---------- Motor de resultados ---------- */
+function clamp(x,a,b){ return Math.max(a, Math.min(b, x)); }
+function visibleQuestions(ans){ return QUESTIONS.filter(q => !q.show || q.show(ans||{})); }
+function pagesOf(ans){
+  const out = []; let cur = null;
+  for (const q of visibleQuestions(ans)){
+    if (!cur || cur.pg !== q.pg){ cur = {pg:q.pg, sec:q.sec, qs:[]}; out.push(cur); }
+    cur.qs.push(q);
+  }
+  return out;
+}
+/* Correlación (forma del perfil, no tamaño): evita que carreras "de todo un poco" salgan siempre */
+function similarity(u, c){
+  const a = DIMS.map(d=>u[d]||0), b = DIMS.map(d=>c[d]||0);
+  const ma = a.reduce((x,y)=>x+y,0)/a.length, mb = b.reduce((x,y)=>x+y,0)/b.length;
+  let dot=0, na=0, nb=0;
+  for (let i=0;i<a.length;i++){ const x=a[i]-ma, y=b[i]-mb; dot+=x*y; na+=x*x; nb+=y*y; }
+  return (na && nb) ? dot/Math.sqrt(na*nb) : 0;
+}
+/* Si el BLS no publica el salario de PR,
+   se estima con la misma regla conservadora para todas: salario de EE.UU. × la razón PR/EE.UU.
+   MÁS BAJA de las carreras que sí tienen dato. La tarjeta muestra este estimado. */
+const PR_US_RATIO = Math.min(...CAREERS.filter(c=>c.pay.pr!=null).map(c=>c.pay.pr/c.pay.us));
+function prPay(c){ return c.pay.pr != null ? c.pay.pr : c.pay.us * PR_US_RATIO; }
+function moneyScore(c, reloc){
+  const pr = prPay(c), us = c.pay.us;
+  const eff = reloc===2 ? .35*pr+.65*us : reloc===1 ? .6*pr+.4*us : pr;
+  const base = (Math.log(eff)-Math.log(30000))/(Math.log(180000)-Math.log(30000));
+  return clamp(base, 0, 1);
+}
+/* Demanda futura en EE.UU. (BLS 2025–35): −2% → 0 · promedio 3.5% → ~0.3 · 15% o más → 1 */
+function growthScore(c){ const g = c.pay.grow; return g == null ? .32 : clamp((g + 2)/17, 0, 1); }
+function aiLabel(ai){
+  if (ai >= 4.5) return {t:"Riesgo muy bajo", col:"var(--rk5)"};
+  if (ai >= 3.5) return {t:"Riesgo bajo", col:"var(--rk4)"};
+  if (ai >= 3)   return {t:"Riesgo medio", col:"var(--rk3)"};
+  if (ai >= 2)   return {t:"Riesgo alto", col:"var(--rk2)"};
+  return {t:"Riesgo muy alto", col:"var(--rk1)"};
+}
+function fitLabel(x){
+  if (x >= .75) return "Muy alta";
+  if (x >= .55) return "Alta";
+  if (x >= .35) return "Media";
+  return "Baja";
+}
+const W_FIT = .5, W_AREA = .5;   // interés = mitad tu perfil de actividades + mitad las áreas que escogiste
+
+const _candCache = new Map();
+function candidatesOf(ans){
+  const key = JSON.stringify(BASE_QUESTIONS.map(q=>(ans||{})[q.id]||null));
+  let ids = _candCache.get(key);
+  if (!ids){
+    ids = evaluate(ans, true).results.slice(0, N_CANDIDATES).map(r=>r.c.id);
+    if (_candCache.size > 200) _candCache.clear();
+    _candCache.set(key, ids);
+  }
+  return ids;
+}
+const W_CONFIRM = .25;  // peso de tu confirmación en el interés final de las candidatas
+
+function evaluate(ans, baseOnly){
+  ans = ans || {};
+  const f = Object.assign({}, DEFAULT_FLAGS);
+  const sum = {}, cnt = {}; DIMS.forEach(d=>{ sum[d]=0; cnt[d]=0; });
+  const areaSum = {}, areaCnt = {}, diffs = [], conf = {};
+  const vis = baseOnly ? BASE_QUESTIONS : visibleQuestions(ans);
+  let answered = 0;
+  const val = q => { const s = ans[q.id]; return (s && s.length && q.opts[s[0]]) ? (3 - s[0]) : null; };
+  for (const q of vis){
+    const sel = (ans[q.id]||[]).filter(i => q.opts[i]);
+    if (!sel.length) continue;
+    answered++;
+    if (q.likert){
+      const x = (3 - sel[0]) / 3;
+      if (q.d){ sum[q.d] += x; cnt[q.d]++; }
+      if (q.area){ areaSum[q.area] = (areaSum[q.area]||0) + x; areaCnt[q.area] = (areaCnt[q.area]||0) + 1; }
+      if (q.confirm) conf[q.confirm] = x;
+      if (q.dup){ const o = val(Q_BY_ID[q.dup]); if (o != null) diffs.push(Math.abs(o - (3 - sel[0]))); }
+    } else {
+      const o = q.opts[sel[0]]; if (o.f) Object.assign(f, o.f);
+    }
+  }
+  const v = {}; DIMS.forEach(d => v[d] = cnt[d] ? sum[d]/cnt[d] : 0);
+  const area = {}; Object.keys(areaSum).forEach(a => area[a] = areaSum[a]/areaCnt[a]);
+  const vmax = Math.max(1e-9, ...DIMS.map(d=>v[d]));
+  const uNorm = {}; DIMS.forEach(d=>uNorm[d] = v[d]/vmax);
+  const mean = DIMS.reduce((a,d)=>a+v[d],0)/DIMS.length;
+  const spread = Math.sqrt(DIMS.reduce((a,d)=>a+(v[d]-mean)**2,0)/DIMS.length);
+  const inconsistent = diffs.filter(x=>x>=2).length >= 2;
+
+  const wI = .55;
+  const wA = ({protect:.33, manage:.22, adapt:.25})[f.ai] || .25;
+  const wM = ({1:.12, 2:.20, 3:.28})[f.money] || .20;
+  const W = wI + wA + wM;
+
+  const results = CAREERS.map(c=>{
+    const fit = similarity(v, c.v);
+    const fitAdj = clamp((fit - .05)/.7, 0, 1);
+    const ids = CAREER_AREAS[c.id] || [];
+    let ar = 0, arId = ids[0];
+    ids.forEach(a=>{ const x = area[a] != null ? area[a] : .5; if (x >= ar){ ar = x; arId = a; } });
+    const baseInterest = clamp(W_FIT*fitAdj + W_AREA*ar, 0, 1);
+    const confirmed = conf[c.id];
+    const interest = confirmed != null ? clamp((1-W_CONFIRM)*baseInterest + W_CONFIRM*confirmed, 0, 1) : baseInterest;
+    const ai01 = (c.ai - 1)/4, g01 = growthScore(c);
+    const future01 = .75*ai01 + .25*g01;
+    const money01 = moneyScore(c, f.reloc);
+    let pen = 0;
+    const warns = [];
+    const dy = c.years - f.years;
+    if (dy > 0){ pen += Math.min(.2, .05*dy); warns.push("Toma más años de los que dijiste ("+c.yearsTxt+"). A veces vale la pena: piénsalo."); }
+    const dm = c.math - f.math - .5;
+    if (dm > 0){ pen += .08*dm; warns.push("Requiere bastantes matemáticas. Se aprende con esfuerzo y tutorías: muchos ingenieros no eran \"buenos en mate\" en la escuela."); }
+    if (c.eng - f.eng >= 1.5){ pen += .03; warns.push("Vas a necesitar mejorar mucho tu inglés para esta carrera (¡se puede!)."); }
+    const bl = c.blood || 0;   // 2 = mucho contacto con sangre/agujas/enfermos · 1 = algo · 0 = poco
+    if (bl && f.blood === "no"){
+      pen += bl === 2 ? .25 : .12;
+      warns.push("Dijiste que no te va bien con sangre, agujas o gente enferma, y esta carrera lo incluye.");
+    } else if (bl === 2 && f.blood === "meh") pen += .04;
+    // El futuro y el dinero solo suben una carrera si de verdad te interesa
+    const gate = .25 + .75*clamp(interest/.6, 0, 1);
+    const parts = {interes: wI*interest/W, futuro: wA*future01*gate/W, dinero: wM*money01*gate/W, ajustes: -pen};
+    const score = parts.interes + parts.futuro + parts.dinero + parts.ajustes;
+    return {c, fit, fitAdj, area:ar, areaId:arId, baseInterest, confirmed, interest, ai01, g01, future01, money01, gate, pen, parts, score, warns};
+  }).sort((a,b)=>b.score-a.score);
+
+  // Top 3: la misma regla para todas (con variedad: máx. 2 del mismo grupo si la diferencia es pequeña)
+  const top = [], used = {};
+  for (const r of results){
+    if (top.length >= 3) break;
+    if ((used[r.c.cl]||0) >= 2){
+      const alt = results.find(x => !top.includes(x) && x !== r && (used[x.c.cl]||0) < 2 && results.indexOf(x) > results.indexOf(r));
+      if (alt && alt.score >= r.score - .08) continue;
+    }
+    top.push(r); used[r.c.cl] = (used[r.c.cl]||0)+1;
+  }
+  const isRisky = r => r.c.ai <= 2.5 && r.interest >= .5;
+  const more = results.filter(r => !top.includes(r) && r.interest >= .35).slice(0,4);
+  const shown = new Set([...top, ...more].map(r=>r.c.id));
+  const risky = results.filter(r => !shown.has(r.c.id) && isRisky(r)).sort((a,b)=>b.interest-a.interest).slice(0,3);
+  const gap = results[0].score - results[3].score;
+  const gap12 = top.length > 1 ? top[0].score - top[1].score : 1;
+  return {v, uNorm, f, area, results, top, more, risky, answered, total:vis.length,
+          inconsistent, diffs, spread, gap, gap12, weights:{interes:wI/W, futuro:wA/W, dinero:wM/W}};
+}
+
+/* Qué tan claros son tus resultados (señal para ti).
+   Umbrales calibrados con simulaciones de estudiantes que repiten el test:
+   "Muy claros" → al repetirlo, el #1 se mantiene ~85% de las veces y sigue en el top 3 ~98%;
+   "Claros" → el #1 sigue en el top 3 ~89%; "Parejos" → ~76%. */
+const CLARITY = {g12:.06, high:.20, mid:.12};
+function clarity(R){
+  if (R.inconsistent) return {lvl:0, t:"Revisa tus respuestas", d:"Algunas preguntas casi iguales las contestaste de forma muy distinta, así que estos resultados pueden ser menos exactos. Repite el test con calma otro día y compara."};
+  if (R.gap12 >= CLARITY.g12 && R.gap >= CLARITY.high) return {lvl:3, t:"Muy claros", d:"Tu #1 se separa bien del resto. Si repites el test con los mismos intereses, es muy probable que salga lo mismo."};
+  if (R.gap >= CLARITY.mid) return {lvl:2, t:"Claros", d:"Tu top 3 es sólido, pero el orden entre ellas podría cambiar si repites el test. Míralas las tres con calma."};
+  return {lvl:1, t:"Parejos", d:"Varias carreras te quedan parecido (es normal a tu edad). Repite el test en unas semanas: las que se repitan son tu señal más fuerte."};
+}
+
+function reasonsFor(r, R){
+  const c = r.c, out = [];
+  const dims = DIMS.filter(d => (c.v[d]||0) >= 2 && R.uNorm[d] >= .6 && R.v[d] >= .5)
+                   .sort((a,b)=> R.uNorm[b]*c.v[b] - R.uNorm[a]*c.v[a]).slice(0,3);
+  dims.forEach(d => out.push(REASONS[d]));
+  if (r.area >= .66 && AREA_BY_ID[r.areaId]) out.push("Te interesa el área de " + AREA_BY_ID[r.areaId].t.toLowerCase());
+  if (c.ai >= 4) out.push("Es de las carreras más protegidas contra la IA");
+  if (R.f.reloc === 0 && c.pay.pr != null && c.pay.pr >= 60000) out.push("Paga bien sin tener que irte de Puerto Rico");
+  else if (R.f.reloc > 0 && c.pay.us >= 95000) out.push("Paga muy bien, sobre todo si te mudas a EE.UU.");
+  if (c.pay.grow != null && c.pay.grow >= 9) out.push("Se espera que los empleos crezcan bastante (BLS)");
+  if (R.f.years <= 2 && c.years <= 3) out.push("Puedes empezar a trabajar en 2–3 años");
+  return out.slice(0,5);
+}
+
+/* Códigos para compartir resultados por enlace */
+function encodeAns(ans){
+  return QUESTIONS.map(q=>{
+    const s = ans[q.id]; return (s && s.length) ? s.map(i=>i.toString(36)).join("") : "x";
+  }).join(".");
+}
+function decodeAns(code){
+  const parts = String(code||"").split("."); const ans = {};
+  if (parts.length !== QUESTIONS.length) return null;
+  QUESTIONS.forEach((q,i)=>{
+    const p = parts[i];
+    if (p && p !== "x"){
+      const idx = p.split("").map(ch=>parseInt(ch,36)).filter(n=>!isNaN(n) && q.opts[n]);
+      if (idx.length) ans[q.id] = idx.slice(0, q.multi || 1);
+    }
+  });
+  return ans;
+}
+
+const UPR_DEADLINE = new Date(2027, 0, 29, 23, 59, 59);
+
+if (typeof module !== "undefined" && module.exports){
+  module.exports = {CONFIG, DIMS, CAREERS, CAREER_BY_ID, SCHOOLS, QUESTIONS, BASE_QUESTIONS, Q_BY_ID, candidatesOf, N_CANDIDATES, ITEMS, AREAS, CAREER_AREAS, SITUATION, evaluate, clarity, CLARITY, reasonsFor, visibleQuestions, pagesOf, encodeAns, decodeAns, moneyScore, growthScore, aiLabel, prPay, similarity, UPR_DEADLINE};
+}
+</script>
+
+<script>
+(function(){
+if (typeof document === "undefined") return;
+const app = document.getElementById("app");
+const KEY = "queEstudio.v2";   // v2: nueva evaluación (las respuestas de la versión anterior no se mezclan)
+const params = new URLSearchParams(location.search);
+const PARA = (params.get("para") || CONFIG.para || "").trim().slice(0,40);
+const DE   = (params.get("de")   || CONFIG.de   || "").trim().slice(0,40);
+const TEL  = (params.get("tel")  || CONFIG.telefono || "").replace(/\D/g,"").slice(0,15);
+const SHARED = params.get("r") ? decodeAns(params.get("r")) : null;
+
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, ch=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[ch])); }
+function money(n){ return n==null ? "—" : "$" + Math.round(n).toLocaleString("en-US"); }
+function load(){ try { return JSON.parse(localStorage.getItem(KEY)) || null; } catch(e){ return null; } }
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){} }
+function toast(msg){ const t=document.getElementById("toast"); t.textContent=msg; t.classList.add("on"); setTimeout(()=>t.classList.remove("on"), 1800); }
+
+let state = load() || {ans:{}, idx:0, done:false};
+if (!state.ans) state = {ans:{}, idx:0, done:false};
+let view = SHARED ? {v:"shared"} : {v:"intro"};
+let depth = 0;
+
+function go(v, push){
+  view = v;
+  if (push !== false){ try { history.pushState(view, ""); depth++; } catch(e){} }
+  draw(); window.scrollTo(0,0);
+}
+window.addEventListener("popstate", e=>{
+  depth = Math.max(0, depth-1);
+  view = e.state || (SHARED ? {v:"shared"} : {v:"intro"});
+  if (view.v === "quiz"){ state.idx = view.i; save(); }
+  draw(); window.scrollTo(0,0);
+});
+try { history.replaceState(view, ""); } catch(e){}
+
+function draw(){
+  const fn = {intro:drawIntro, ia:drawIA, quiz:drawQuiz, results:drawResults, shared:drawResults, explore:drawExplore}[view.v] || drawIntro;
+  app.innerHTML = '<div class="fade">' + fn() + '</div>';
+  bind();
+}
+
+/* ---------- Pantallas ---------- */
+function drawIntro(){
+  const pages = pagesOf(state.ans);
+  const started = Object.keys(state.ans).length > 0;
+  const hola = "¡Hola" + (PARA ? " " + esc(PARA) : "") + "! 👋";
+  const quien = DE ? esc(DE) + ", tu hermano," : "Tu hermano";
+  return `
+  <div class="card hero">
+    <div style="font-size:2.6rem">🎓</div>
+    <h1>¿Qué estudio?</h1>
+    <p><b>Test de carreras para la era de la inteligencia artificial</b></p>
+    <p>${hola} ${quien} preparó esto para ayudarte a escoger qué estudiar.</p>
+    <p class="muted small">⏱️ ~100 respuestas rápidas (un toque cada una) · 10–12 minutos<br>🔒 Todo se queda en tu teléfono. No necesitas cuenta.</p>
+    ${state.done ? `<button class="btn light" data-act="results">📋 Ver mis resultados</button>
+                    <button class="btn secondary" data-act="restart" style="background:rgba(255,255,255,.18);color:#fff">🔁 Hacer el test otra vez</button>`
+      : started ? `<button class="btn light" data-act="continue">▶️ Continuar (paso ${Math.min(state.idx+1, pages.length)} de ${pages.length})</button>
+                   <button class="btn secondary" data-act="restart" style="background:rgba(255,255,255,.18);color:#fff">Empezar de nuevo</button>`
+      : `<button class="btn light" data-act="ia">Empezar →</button>`}
+  </div>
+  <div class="card">
+    <h3>¿Qué vas a recibir?</h3>
+    <ul>
+      <li>Tus <b>3 mejores carreras</b> según lo que te gusta</li>
+      <li>Qué tan <b>protegida</b> está cada una contra la IA 🤖</li>
+      <li>Cuánto se <b>gana</b> en Puerto Rico y en EE.UU. 💵</li>
+      <li><b>Dónde estudiarla</b> cerca de Bayamón, Toa Baja y San Juan 🏫</li>
+      <li>Un <b>plan</b> para lo que te queda de cuarto año 📅</li>
+    </ul>
+    <p class="small muted">No hay respuestas buenas ni malas. Contesta lo que de verdad sientes, no lo que crees que "deberías" contestar. Cada rasgo se mide con varias preguntas y se promedia, así que si repites el test con los mismos intereses, el resultado sale igual o muy parecido.</p>
+  </div>
+  <button class="btn secondary" data-act="explore">📚 Ver todas las carreras</button>
+  ${footer()}`;
+}
+
+function drawIA(){
+  return `
+  <div class="topbar"><button class="link" data-act="back">← Atrás</button><span class="small muted">Antes de empezar</span></div>
+  <h1>🤖 La IA está cambiando el trabajo</h1>
+  <div class="card">
+    <p>La inteligencia artificial mejora muy rápido. Cuando te gradúes de la universidad (≈2031), probablemente hará muchas cosas que hoy parecen difíciles.</p>
+    <p>📉 <b>Ya se está notando:</b> según un estudio de Stanford, el empleo de jóvenes de 22 a 25 años en las ocupaciones más expuestas a la IA está ~19% por debajo de donde estaría si hubiera crecido igual que el de jóvenes en trabajos menos expuestos (datos de junio 2026).</p>
+    <p>⚖️ <b>Pero ojo:</b> que un trabajo esté "expuesto" a la IA no significa que vaya a desaparecer; muchas veces cambia. Por eso este test combina varios estudios y no depende de uno solo.</p>
+  </div>
+  <div class="card">
+    <h3>Los trabajos más difíciles de reemplazar tienen por lo menos una de estas 3 cosas:</h3>
+    <div class="rule"><span class="em">🖐️</span><div><b>Cuerpo:</b> trabajo físico en el mundo real (arreglar, construir, cuidar pacientes).</div></div>
+    <div class="rule"><span class="em">📜</span><div><b>Licencia:</b> alguien con licencia tiene que firmar y responder legalmente.</div></div>
+    <div class="rule"><span class="em">🤝</span><div><b>Confianza:</b> la gente quiere tratar con una persona (salud, ventas, liderazgo).</div></div>
+  </div>
+  <div class="card">
+    <p>🎯 Este test busca lo que <b>te gusta</b> + lo que <b>paga bien</b> + lo que la IA <b>no te va a quitar fácilmente</b>.</p>
+    <p class="small muted">Toda la información (salarios, universidades, estudios sobre IA) ya está investigada y guardada en el test. No hay ningún robot hablando contigo 😉</p>
+  </div>
+  <button class="btn" data-act="start">¡Empecemos! →</button>`;
+}
+
+function drawQuiz(){
+  const pages = pagesOf(state.ans);
+  const i = clampIdx(state.idx, pages.length);
+  const pg = pages[i];
+  const totalQ = pages.reduce((a,p)=>a+p.qs.length,0);
+  const doneQ = pages.reduce((a,p)=>a+p.qs.filter(q=>(state.ans[q.id]||[]).length).length,0);
+  const head = `
+  <div class="topbar"><button class="link" data-act="prev">← Atrás</button><span class="small muted">Paso ${i+1} de ${pages.length}</span></div>
+  <div class="progress"><div id="prog" style="width:${Math.round(doneQ/totalQ*100)}%"></div></div>
+  <div class="sec">${esc(SECTIONS[pg.sec])}</div>`;
+  if (pg.qs[0].likert){
+    const complete = pg.qs.every(q=>(state.ans[q.id]||[]).length);
+    return head + `
+  <div class="q">${esc(PAGE_PROMPT[pg.sec]||"")}</div>
+  ${pg.sec===1 && pg.pg==="p1_0" ? `<p class="small muted">Contesta rápido, con lo primero que sientas. Algunas preguntas se parecen a propósito: así el resultado es más confiable.</p>` : ""}
+  ${pg.sec===4 ? `<p class="small muted">Lee la descripción de cada una. Tu respuesta afina el resultado final.</p>` : ""}
+  ${pg.qs.map(likertRow).join("")}
+  <button class="btn" data-act="next" ${complete?"":"disabled"}>${i===pages.length-1?"Ver mis resultados 🎉":"Siguiente →"}</button>`;
+  }
+  const q = pg.qs[0], sel = state.ans[q.id] || [];
+  return head + `
+  <div class="q">${esc(q.t)}</div>
+  <div style="margin-top:10px">
+    ${q.opts.map((o,k)=>`<button class="opt ${sel.includes(k)?"sel":""}" data-opt="${k}" aria-pressed="${sel.includes(k)}"><span class="em">${o.e}</span><span>${esc(o.t)}</span><span class="chk">✓</span></button>`).join("")}
+  </div>`;
+}
+function likertRow(q){
+  const sel = (state.ans[q.id]||[])[0];
+  return `<div class="lik ${sel!=null?"done":""}" id="row-${q.id}">
+    <div class="lik-t">${q.e?`<span class="lik-e">${q.e}</span>`:""}<span>${q.confirm?`<b>${esc(q.t)}</b>`:esc(q.t)}${q.sub?`<br><span class="small muted">${esc(q.sub)}</span>`:""}</span></div>
+    <div class="scale" role="radiogroup" aria-label="${esc(q.t)}">${SCALE.map((sc,k)=>`<button class="${sel===k?"sel":""}" data-lik="${q.id}" data-v="${k}" role="radio" aria-checked="${sel===k}"><span>${sc.e}</span>${sc.t}</button>`).join("")}</div>
+  </div>`;
+}
+function clampIdx(i, n){ return Math.max(0, Math.min(n-1, i|0)); }
+
+function shield(ai){
+  const L = aiLabel(ai); let h = "";
+  for (let k=1;k<=5;k++){
+    const fill = ai >= k ? 1 : (ai >= k-.5 ? .5 : 0);
+    h += `<i style="background:${fill===1?L.col:fill?`linear-gradient(90deg,${L.col} 50%,var(--line) 50%)`:"var(--line)"}"></i>`;
+  }
+  return `<div class="shield" aria-hidden="true">${h}</div>`;
+}
+
+function schoolsHTML(c){
+  const groups = {1:[],2:[],3:[]};
+  c.schools.forEach(x=>{ const s = SCHOOLS[x.s]; if (s) groups[s.z].push({s, p:x.p}); });
+  let h = "";
+  [1,2,3].forEach(z=>{
+    if (!groups[z].length) return;
+    h += `<div class="zone">${ZONES[z]}</div>`;
+    groups[z].forEach(({s,p})=>{
+      h += `<div class="school"><b>${s.u?`<a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.n)}</a>`:esc(s.n)}</b> <span class="muted small">· ${esc(s.t)}</span><br>${esc(p)}${s.x?`<div class="small muted">${esc(s.x)}</div>`:""}</div>`;
+    });
+  });
+  return h + `<p class="tiny muted">Ofertas verificadas en las páginas oficiales (2025–2026). Confirma requisitos y fechas con cada universidad.</p>`;
+}
+
+function careerCard(r, R, opts){
+  const c = r.c, o = opts || {};
+  const L = aiLabel(c.ai);
+  const reasons = R ? reasonsFor(r, R) : [];
+  const p = c.pay;
+  const openAll = !!o.open;
+  return `
+  <div class="card" id="c-${c.id}">
+    <div class="career-head"><span class="em">${c.e}</span>
+      <div><h3>${esc(c.n)}</h3><div class="small muted" style="margin-top:4px">${esc(c.tag)}</div></div>
+      ${o.rank ? `<span class="rank">#${o.rank}</span>` : ""}
+    </div>
+    <div class="meters">
+      ${R ? `<div class="meter">❤️ Va contigo<b>${Math.round(r.interest*100)}% · ${fitLabel(r.interest)}</b><div class="bar" style="margin-top:5px;height:8px"><div style="width:${Math.round(r.interest*100)}%"></div></div></div>` : ""}
+      <div class="meter">🛡️ Contra la IA<b style="color:${L.col}">${L.t}</b>${shield(c.ai)}</div>
+      <div class="meter">💵 Salario (mediana)<b>PR ${prLabel(c)}</b><span>EE.UU. ${money(p.us)}</span></div>
+      <div class="meter">⏳ Estudios<b>${esc(shortYears(c))}</b></div>
+    </div>
+    ${(o.warn !== false) && r.warns && r.warns.length ? r.warns.map(w=>`<div class="warn">⚠️ ${esc(w)}</div>`).join("") : ""}
+    ${reasons.length ? `<details ${openAll?"open":""}><summary>✅ Por qué va contigo</summary><div><ul>${reasons.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></details>` : ""}
+    ${R && r.parts ? `<details><summary>📊 Cómo se calculó</summary><div>${breakdownHTML(r, R)}</div></details>` : ""}
+    <details ${openAll?"open":""}><summary>🗓️ Un día típico</summary><div><p>${esc(c.dia)}</p></div></details>
+    <details ${openAll?"open":""}><summary>🤖 ¿Y la IA?</summary><div>
+      <p><b>Lo que hará la IA:</b> ${esc(c.aiDo)}</p>
+      <p><b>Lo que sigue siendo humano:</b> ${esc(c.aiHuman)}</p>
+      <p><b>Úsala a tu favor:</b> ${esc(c.aiUse)}</p></div></details>
+    <details><summary>💵 ¿Cuánto se gana?</summary><div>
+      <div class="money"><div>Puerto Rico<span>${prLabel(c)}</span></div><div>Estados Unidos<span>${money(p.us)}</span></div></div>
+      ${p.pr==null?`<p class="small muted">≈ = estimado conservador: el BLS no publica el salario de PR para esta ocupación, así que usamos la misma regla para todas (salario de EE.UU. × la proporción PR/EE.UU. más baja de esta lista).</p>`:""}
+      <p class="small">Salario mediano al año de <b>${esc(p.occ)}</b> (BLS, mayo 2025). <span class="muted">Mediana = la mitad gana más que esto y la otra mitad, menos.</span>${p.p90?` El 10% mejor pagado en PR gana más de <b>${money(p.p90)}</b>.`:""}${p.grow!=null?` Empleos en EE.UU.: <b>${p.grow>0?"+":""}${p.grow}%</b> proyectado (2025–2035).`:""}</p>
+      ${c.payNote?`<p class="small">${esc(c.payNote)}</p>`:""}</div></details>
+    <details><summary>🇵🇷 En Puerto Rico</summary><div><p>${esc(c.pr)}</p>${c.extra?`<p>${esc(c.extra)}</p>`:""}</div></details>
+    <details><summary>📜 Estudios y licencia</summary><div><p><b>Tiempo:</b> ${esc(c.yearsTxt)}</p><p><b>Requisitos:</b> ${esc(c.lic)}</p></div></details>
+    <details ${o.openSchools?"open":""}><summary>🏫 Dónde estudiar</summary><div>${schoolsHTML(c)}</div></details>
+    <details ${openAll?"open":""}><summary>👣 Tu primer paso</summary><div><p>${esc(c.paso)}</p></div></details>
+  </div>`;
+}
+function prLabel(c){ return c.pay.pr != null ? money(c.pay.pr) : "≈" + money(Math.round(prPay(c)/100)*100) + " (est.)"; }
+function shortYears(c){
+  if (c.years <= 2) return "1–2 años";
+  if (c.years <= 3) return "2–3 años";
+  if (c.years <= 4) return "4 años";
+  if (c.years <= 5) return "4–5 años";
+  if (c.years <= 6) return "6 años";
+  return c.years + "+ años";
+}
+
+function clarityHTML(R){
+  const C = clarity(R);
+  const tie = R.top.length > 1 && (R.top[0].score - R.top[1].score) < .02;
+  return `
+  <div class="card">
+    <div class="sec" style="margin-top:0">Qué tan claros son tus resultados</div>
+    <h3>${C.lvl ? "●".repeat(C.lvl) + "○".repeat(3-C.lvl) + " " : "⚠️ "}${esc(C.t)}</h3>
+    <p class="small">${esc(C.d)}</p>
+    ${tie ? `<p class="small">🤝 Tu #1 y tu #2 están prácticamente empatados: las dos son buenas opciones para ti.</p>` : ""}
+  </div>`;
+}
+function breakdownHTML(r, R){
+  const pc = x => Math.round(x*100);
+  const row = (lab, x, note) => `<div class="hrow small"><b>${lab}: ${pc(x)}%</b> <span class="muted">${note}</span><div class="bar"><div style="width:${pc(clamp(x,0,1))}%"></div></div></div>`;
+  return `
+    ${row("❤️ Interés", r.interest, `— tus actividades ${pc(r.fitAdj)}% · el área ${pc(r.area)}%${r.confirmed!=null?` · tu confirmación ${pc(r.confirmed)}%`:""}`)}
+    ${row("🔮 Futuro", r.future01, "— protección contra la IA y crecimiento de empleos (BLS)")}
+    ${row("💵 Dinero", r.money01, R.f.reloc===0 ? "— salario en PR" : "— salario en PR y EE.UU.")}
+    ${r.pen > 0 ? `<p class="small">⚠️ <b>Ajustes:</b> −${pc(r.pen)} puntos (años de estudio, matemáticas, inglés o sangre, según lo que dijiste).</p>` : ""}
+    <p class="small"><b>Puntuación final: ${pc(r.score)}</b> <span class="muted">· Para ti, el interés pesa ${pc(R.weights.interes)}%, el futuro ${pc(R.weights.futuro)}% y el dinero ${pc(R.weights.dinero)}% (según tus respuestas). El futuro y el dinero cuentan menos si la carrera no te interesa.</span></p>`;
+}
+function historyHTML(R){
+  const h = loadHist();
+  if (h.length < 2) return `<div class="card small">🔁 <b>Para más certeza:</b> repite el test en unas semanas. El test guarda tus intentos en este teléfono y te muestra qué carreras se repiten. Las que salen una y otra vez son tu señal más fuerte.</div>`;
+  const n = h.length, cnt = {};
+  h.forEach(a=>a.top.forEach(id=>{ cnt[id] = (cnt[id]||0) + 1; }));
+  const ranked = Object.entries(cnt).filter(([id])=>CAREER_BY_ID[id]).sort((a,b)=>b[1]-a[1]).slice(0,5);
+  const cur = R.top[0].c, same1 = h.filter(a=>a.top[0]===cur.id).length;
+  return `
+  <h2>📈 Tus intentos (${n})</h2>
+  <div class="card">
+    <p>Tu #1 de ahora (<b>${esc(cur.n)}</b>) salió #1 en <b>${same1} de ${n}</b> intentos.</p>
+    <p class="small"><b>Las que más se repiten en tu top 3:</b></p>
+    ${ranked.map(([id,k])=>`<div class="hrow small">${CAREER_BY_ID[id].e} ${esc(CAREER_BY_ID[id].n)} <span class="muted">· ${k} de ${n}</span><div class="bar"><div style="width:${Math.round(k/n*100)}%"></div></div></div>`).join("")}
+    <details><summary>Ver cada intento</summary><div>${h.slice().reverse().map(a=>`<div class="school small"><b>${esc(new Date(a.t).toLocaleDateString("es-PR"))}</b>: ${a.top.map(id=>CAREER_BY_ID[id]?esc(CAREER_BY_ID[id].n):"").join(" · ")}</div>`).join("")}</div></details>
+    <p class="small muted">Las carreras que aparecen en casi todos tus intentos son tu señal más fuerte.</p>
+    <button class="link small" data-act="clearhist">Borrar historial</button>
+  </div>`;
+}
+function profileHTML(R){
+  const order = ["R","I","A","S","E","C"].sort((a,b)=>R.v[b]-R.v[a]);
+  const max = Math.max(1, ...order.map(d=>R.v[d]));
+  const t1 = PROFILE[order[0]], t2 = PROFILE[order[1]];
+  const chips = Object.keys(INTEREST_CHIPS).filter(d=>R.uNorm[d] >= .5).map(d=>`<span class="chip">${INTEREST_CHIPS[d]}</span>`).join("");
+  return `
+  <div class="card">
+    <div class="sec" style="margin-top:0">Tu perfil</div>
+    <h2 style="margin:.2em 0">${t1.e} ${t1.n} + ${t2.e} ${t2.n}</h2>
+    <p class="small">${esc(t1.d)} ${esc(t2.d)}</p>
+    ${order.map(d=>`<div class="dimrow"><span>${PROFILE[d].e} ${PROFILE[d].n}</span><div class="bar"><div style="width:${Math.round(R.v[d]/max*100)}%"></div></div></div>`).join("")}
+    ${chips ? `<div class="small muted" style="margin-top:10px">También te interesa:</div><div class="chips">${chips}</div>` : ""}
+  </div>`;
+}
+
+function englishHTML(R){
+  const top = R.top[0].c;
+  const e = R.f.eng;
+  const intro = e >= 3 ? "¡Tu inglés es una ventaja enorme! Cuídalo y úsalo."
+    : e === 2 ? "Ya entiendes bastante. Ahora te falta soltarte hablando, y eso se practica."
+    : "Es normal que cueste. La buena noticia: se aprende, y vale muchísimo dinero.";
+  return `
+  <h2>🇺🇸 Tu inglés: el multiplicador de tu salario</h2>
+  <div class="card">
+    <p>${intro}</p>
+    <p>Mira la diferencia en tu carrera #1 (${esc(top.n)}): <b>${prLabel(top)}</b> en PR vs. <b>${money(top.pay.us)}</b> en EE.UU. Muchos de los mejores empleos (también los remotos desde PR) piden inglés.</p>
+    <p>Si naciste en Puerto Rico eres <b>ciudadano americano</b>: puedes trabajar en cualquier estado y para el gobierno federal sin visa. Bilingüe + ciudadano = ventaja.</p>
+    <ul>
+      <li>📱 Pon tu celular y tus juegos en inglés.</li>
+      <li>🎬 Ve series y YouTube en inglés <b>con subtítulos en inglés</b> (no en español).</li>
+      <li>🗣️ Habla 10 minutos al día: con una app gratis o por videollamada con tu hermano.</li>
+      <li>🤖 Usa una IA como tutor: pídele que converse contigo en inglés y que te corrija.</li>
+    </ul>
+  </div>`;
+}
+
+function planHTML(R){
+  const now = new Date();
+  const days = Math.ceil((UPR_DEADLINE - now)/86400000);
+  const top = R.top[0].c;
+  const deadline = days > 0
+    ? `<div class="mini"><span class="count">${days}</span><div><b>días</b> para la fecha límite de la UPR<br><span class="small">29 de enero de 2027 (para entrar en agosto 2027)</span></div></div>`
+    : `<div class="warn">La fecha de la UPR para agosto 2027 (29 de enero de 2027) ya pasó. Pregunta por admisión tardía, por universidades privadas o prepárate para la próxima.</div>`;
+  return `
+  <h2>📅 Tu plan para este año</h2>
+  <div class="card">
+    ${deadline}
+    <ol style="margin-top:14px">
+      <li><b>Solicita a la UPR</b> en <a href="https://admisiones.upr.edu" target="_blank" rel="noopener">admisiones.upr.edu</a> antes del 29 de enero de 2027. Tu índice se calcula con tu promedio (60%) y la PAA o el SAT (40%). Si estabas en el 20% más alto de tu clase al terminar 11mo grado, pregunta por la admisión automática.</li>
+      <li><b>Envía tus resultados de la PAA</b> a los recintos que te interesan. Códigos: Bayamón <b>56</b> · Río Piedras <b>06</b> · Mayagüez <b>04</b> (SAT: <b>0979</b>). Al marcar un recinto, todo el sistema UPR recibe tus resultados.</li>
+      <li><b>Llena la FAFSA 2027–28</b> en <a href="https://studentaid.gov" target="_blank" rel="noopener">studentaid.gov</a>. La <b>Beca Pell</b> da hasta <b>$7,395</b> al año (cantidad de 2026–27; la de 2027–28 aún no se ha anunciado) y la UPR cuesta ~<b>$5,954</b> al año a tiempo completo (matrícula y cuotas de 2026–27, a $157 por crédito). O sea, la Pell puede cubrir toda la matrícula.</li>
+      <li><b>Universidades privadas</b> (Politécnica, Inter, Sagrado, Atlantic…) y otras instituciones públicas como la EAPD tienen sus propias fechas: llama o visita su oficina de admisiones.</li>
+      <li><b>Haz el primer paso</b> de tu carrera #1 esta semana: ${esc(top.paso)}</li>
+      <li><b>Habla de estos resultados</b> con tu hermano y con el consejero de tu escuela.</li>
+    </ol>
+    <p class="small">💡 <b>Otras ayudas para pagar estudios:</b> becas de cada universidad, programas de estudio y trabajo, y becas de ROTC (Ejército y Fuerza Aérea, en la UPR Río Piedras, abiertas también a estudiantes de UPR Bayamón e Inter Bayamón) a cambio de servir como oficial. Pregunta en la oficina de asistencia económica.</p>
+    <p class="small muted">Recuerda: puedes cambiar de carrera. El primer año casi todo son cursos generales.</p>
+  </div>`;
+}
+
+function shareText(R){
+  const lines = ["🎓 Mis resultados del test \"¿Qué estudio?\":",""];
+  R.top.forEach((r,i)=>lines.push(`${i+1}. ${r.c.e} ${r.c.n} — ${Math.round(r.interest*100)}% va conmigo · 🛡️ ${aiLabel(r.c.ai).t} con la IA`));
+  const order = ["R","I","A","S","E","C"].sort((a,b)=>R.v[b]-R.v[a]);
+  lines.push("", `Mi perfil: ${PROFILE[order[0]].e} ${PROFILE[order[0]].n} + ${PROFILE[order[1]].e} ${PROFILE[order[1]].n}`);
+  if (R.more.length) lines.push("También: " + R.more.slice(0,3).map(r=>r.c.n).join(", "));
+  if (/^https?:/.test(location.protocol)){
+    const u = location.origin + location.pathname + "?r=" + encodeAns(answersInUse());
+    lines.push("", "Ver mis resultados completos: " + u);
+  }
+  return lines.join("\n");
+}
+function answersInUse(){ return view.v === "shared" && SHARED ? SHARED : state.ans; }
+
+function drawResults(){
+  const ans = answersInUse();
+  const R = evaluate(ans);
+  if (!R.top.length) return drawIntro();
+  const isShared = view.v === "shared";
+  if (!isShared && state.done) recordAttempt();
+  const text = shareText(R);
+  const wa = "https://wa.me/" + (TEL || "") + "?text=" + encodeURIComponent(text);
+  return `
+  ${isShared ? `<div class="card"><p>👀 Estás viendo resultados que alguien compartió contigo.</p><button class="btn" data-act="restart">Hacer el test yo →</button></div>` : ""}
+  <div class="card hero">
+    <div style="font-size:2.4rem">🎉</div>
+    <h1>${isShared ? "Resultados" : "¡Listo! Estos son tus resultados"}</h1>
+    <p class="muted small">Basados en ${R.answered} respuestas. Esto es una guía para pensar, no un destino. Tú decides.</p>
+  </div>
+  ${clarityHTML(R)}
+  ${profileHTML(R)}
+  <div class="card small">
+    <b>Cómo leer las tarjetas:</b><br>❤️ <b>Va contigo</b> = qué tanto encaja con tus respuestas · 🛡️ <b>Contra la IA</b> = qué tan difícil es que la IA reemplace este trabajo (según varios estudios, con la misma regla para todas) · 💵 <b>Salario</b> = mediana anual (BLS, mayo 2025) · 📊 <b>Cómo se calculó</b> = el desglose de la puntuación. Toca cada sección (+) para ver más.
+  </div>
+  <h2>🏆 Tus 3 mejores opciones</h2>
+  ${R.top.map((r,i)=>careerCard(r, R, {rank:i+1, open:i===0, openSchools:i===0})).join("")}
+  ${R.more.length ? `<h2>👀 También vale la pena mirar</h2>
+  ${R.more.map(r=>careerCard(r, R, {})).join("")}` : ""}
+  ${R.risky.length ? `<h2>🚧 Te gustan, pero ojo con la IA</h2>
+    <p class="small muted">Estas carreras también van con tus gustos, pero las investigaciones indican que la IA está cambiando mucho su mercado de trabajo. Si te interesan, mira la sección 🤖 de cada una para ver cómo prepararte.</p>
+    ${R.risky.map(r=>careerCard(r, R, {warn:false})).join("")}` : ""}
+  ${isShared ? "" : historyHTML(R)}
+  <h2>🤖 Las 3 reglas para escoger en la era de la IA</h2>
+  <div class="card">
+    <div class="rule"><span class="em">🖐️</span><div><b>Cuerpo:</b> si tu trabajo es físico y en el mundo real, es más difícil de automatizar.</div></div>
+    <div class="rule"><span class="em">📜</span><div><b>Licencia:</b> si la ley exige que una persona con licencia firme y responda, ese trabajo sigue necesitando personas.</div></div>
+    <div class="rule"><span class="em">🤝</span><div><b>Confianza:</b> si la gente quiere tratar con una persona, ahí hay futuro.</div></div>
+    <p>Consejo para cualquier carrera: <b>aprende a usar la IA mejor que los demás</b>. Saber usarla te hace más valioso en casi cualquier trabajo.</p>
+  </div>
+  ${englishHTML(R)}
+  ${planHTML(R)}
+  <h2>📲 Comparte tus resultados</h2>
+  <p class="small muted">Compartir es opcional. Estos resultados son tuyos.</p>
+  <a class="btn wa" href="${esc(wa)}" target="_blank" rel="noopener">💬 Enviar por WhatsApp${DE?" a "+esc(DE):""}</a>
+  <button class="btn secondary" data-act="copy">📋 Copiar resultados</button>
+  <button class="btn secondary" data-act="explore">📚 Ver todas las carreras</button>
+  <button class="btn secondary" data-act="restart">🔁 Hacer el test otra vez</button>
+  ${sourcesHTML()}
+  ${footer()}`;
+}
+
+function drawExplore(){
+  const R = state.done ? evaluate(state.ans) : null;
+  const sort = view.sort || "ia";
+  const list = CAREERS.map(c=>R ? R.results.find(r=>r.c.id===c.id) : {c, warns:[]});
+  const sorters = {
+    ia:(a,b)=>b.c.ai-a.c.ai || (b.c.pay.us-a.c.pay.us),
+    pr:(a,b)=>prPay(b.c)-prPay(a.c),
+    us:(a,b)=>b.c.pay.us-a.c.pay.us,
+    anos:(a,b)=>a.c.years-b.c.years,
+    tu:(a,b)=>b.score-a.score
+  };
+  list.sort(sorters[sort] || sorters.ia);
+  return `
+  <div class="topbar"><button class="link" data-act="back">← Atrás</button><span class="small muted">${CAREERS.length} carreras</span></div>
+  <h1>📚 Todas las carreras</h1>
+  <p class="small muted">Toca cada sección (+) para ver detalles: IA, salario, universidades y más.</p>
+  <select id="sort" aria-label="Ordenar">
+    ${R?`<option value="tu" ${sort==="tu"?"selected":""}>Ordenar: mejor para ti</option>`:""}
+    <option value="ia" ${sort==="ia"?"selected":""}>Ordenar: más protegidas contra la IA</option>
+    <option value="pr" ${sort==="pr"?"selected":""}>Ordenar: mejor salario en PR</option>
+    <option value="us" ${sort==="us"?"selected":""}>Ordenar: mejor salario en EE.UU.</option>
+    <option value="anos" ${sort==="anos"?"selected":""}>Ordenar: menos años de estudio</option>
+  </select>
+  ${list.map(r=>careerCard(r, R, {warn:false})).join("")}
+  ${sourcesHTML()}
+  ${footer()}`;
+}
+
+function sourcesHTML(){
+  return `
+  <details class="card" style="padding:16px 18px"><summary>🧪 Cómo funciona este test</summary><div class="small">
+    <ul>
+      <li><b>Tus intereses:</b> 10 rasgos (por ejemplo, Constructor, Investigador, Creativo), cada uno medido con 6 actividades distintas y promediado. Así una respuesta suelta no cambia todo.</li>
+      <li><b>Tus áreas:</b> 11 áreas, cada una medida con 2 preguntas.</li>
+      <li><b>Tu confirmación:</b> al final calificas tus 8 mejores candidatas (en orden alfabético, para no influenciarte).</li>
+      <li><b>Futuro y dinero:</b> protección contra la IA, crecimiento de empleos (BLS) y salarios (BLS), con la misma regla para todas las carreras. Solo pesan si la carrera te interesa.</li>
+      <li><b>Consistencia:</b> 3 preguntas se repiten con otras palabras para detectar respuestas al azar.</li>
+      <li><b>Confiabilidad:</b> en simulaciones de estudiantes que repiten el test, cuando el resultado sale "Muy claro", el #1 se mantiene ~85% de las veces y sigue en el top 3 ~98%.</li>
+    </ul>
+  </div></details>
+  <details class="card" style="padding:16px 18px"><summary>📘 ¿Qué significan las siglas?</summary><div class="small">
+    <ul>
+      <li><b>B.S. / BFA / B.Arch:</b> tipos de bachillerato (en Ciencias, en Bellas Artes, en Arquitectura). <b>Pharm.D.</b> = Doctorado en Farmacia. <b>Juris Doctor</b> = título de abogado.</li>
+      <li><b>FE / PE:</b> exámenes para ser ingeniero (en entrenamiento / licenciado). <b>CIAPR:</b> Colegio de Ingenieros y Agrimensores de PR.</li>
+      <li><b>ARE / AXP:</b> examen y práctica supervisada para ser arquitecto.</li>
+      <li><b>USMLE / NAPLEX / NBEO / ARRT / NCLEX:</b> exámenes nacionales de licencia (medicina, farmacia, optometría, radiología, enfermería).</li>
+      <li><b>NP / CRNA:</b> enfermero practicante / enfermero anestesista. <b>ATP:</b> licencia de piloto de aerolínea. <b>A&amp;P:</b> licencia de mecánico de aviones.</li>
+      <li><b>ABET, NAAB, NASAD, ACEN, CODA, LCME, CAA/ASHA, MSCHE:</b> agencias que acreditan programas o universidades (confirman que cumplen con estándares de calidad).</li>
+      <li><b>En probatoria:</b> la institución o el programa sigue acreditado, pero tiene que corregir problemas en un plazo.</li>
+      <li><b>BLS:</b> Negociado de Estadísticas Laborales de EE.UU. (la fuente de los salarios). <b>ROTC:</b> programa militar universitario para formar oficiales.</li>
+    </ul>
+  </div></details>
+  <details class="card" style="padding:16px 18px"><summary>📖 Fuentes (verificadas en diciembre de 2026)</summary><div class="small">
+    <ul>
+      <li>Salarios de PR y EE.UU.: U.S. Bureau of Labor Statistics (BLS), Occupational Employment and Wage Statistics, mayo 2025.</li>
+      <li>Crecimiento de empleos: BLS, Employment Projections 2025–2035.</li>
+      <li>IA y empleo joven: Brynjolfsson, Chandar y Chen, "Canaries in the Coal Mine?", Stanford Digital Economy Lab (2025; actualización de agosto 2026).</li>
+      <li>Nivel de riesgo de IA de cada carrera (misma regla para todas): comparación de varios índices publicados — Microsoft Research "Working with AI" (2025), Eloundou et al. "GPTs are GPTs" (2023), Felten, Raj y Seamans (AIOE), Anthropic Economic Index (2026), OIT/ILO (2025) — junto con las proyecciones del BLS, el trabajo físico y los requisitos de licencia.</li>
+      <li>Trabajos que crecen y disminuyen: World Economic Forum, Future of Jobs Report 2025.</li>
+      <li>Admisión UPR: calendario oficial de admisiones agosto 2027 y costos por crédito 2026–2027 (admisiones.upr.edu).</li>
+      <li>Beca Pell 2026–27: Federal Student Aid (studentaid.gov).</li>
+      <li>Energía solar en PR: informes de LUMA al Negociado de Energía (2025–2026) y el Colegio de Peritos Electricistas.</li>
+      <li>Licencias: leyes y reglamentos de PR (Ley 115-1976 peritos, Ley 254-2015 enfermería, Ley 139-2008 médicos, Reglamento 9314 enmendado por 9509 psicólogos, Ley 174-2025 CPA, Ley 246-1999 optometría) y FAA (14 CFR 61.160).</li>
+      <li>Celadores de línea: LUMA y el Departamento del Trabajo de EE.UU. (aprendizaje registrado), El Nuevo Día (2026) y la decisión del Tribunal Supremo de PR sobre LUMA (25 de noviembre de 2026).</li>
+      <li>Optometría: Escuela de Optometría de la Universidad Interamericana (Bayamón).</li>
+      <li>Inversiones en manufactura: anuncios de J&amp;J, Amgen, Abbott y DDEC (2025–2026).</li>
+      <li>Programas académicos: páginas y catálogos oficiales de cada universidad (2025–2026).</li>
+    </ul>
+    <p class="muted">Los salarios son medianas anuales; tu salario real depende de la experiencia, el patrono y el pueblo. Los programas y las fechas pueden cambiar: confirma siempre con cada universidad.</p>
+  </div></details>`;
+}
+function footer(){ return `<div class="foot">Hecho con cariño por tu hermano 💙 · Funciona sin internet una vez abierto · Tus respuestas solo se guardan en este teléfono.</div>`; }
+
+/* ---------- Eventos ---------- */
+function bind(){
+  app.querySelectorAll("[data-act]").forEach(el=>el.addEventListener("click", onAct));
+  app.querySelectorAll("[data-opt]").forEach(el=>el.addEventListener("click", onOpt));
+  app.querySelectorAll("[data-lik]").forEach(el=>el.addEventListener("click", onLik));
+  const s = document.getElementById("sort");
+  if (s) s.addEventListener("change", ()=>{ view = Object.assign({}, view, {sort:s.value}); try{history.replaceState(view,"");}catch(e){} draw(); });
+}
+function onAct(e){
+  const act = e.currentTarget.getAttribute("data-act");
+  if (act === "ia") go({v:"ia"});
+  else if (act === "start"){ state.idx = 0; state.aid = state.aid || Date.now(); save(); go({v:"quiz", i:0}); }
+  else if (act === "continue"){ state.idx = clampIdx(state.idx, pagesOf(state.ans).length); go({v:"quiz", i:state.idx}); }
+  else if (act === "clearhist"){ try { localStorage.removeItem(HKEY); } catch(e){} draw(); }
+  else if (act === "restart"){
+    state = {ans:{}, idx:0, done:false, aid:Date.now()}; save();
+    if (SHARED){ location.href = location.pathname + (PARA||DE||TEL ? "?" + new URLSearchParams(Object.fromEntries([["para",PARA],["de",DE],["tel",TEL]].filter(x=>x[1]))).toString() : ""); return; }
+    go({v:"ia"});
+  }
+  else if (act === "results") go({v:"results"});
+  else if (act === "explore") go({v:"explore", sort: state.done ? "tu" : "ia"});
+  else if (act === "back"){ if (depth > 0) history.back(); else go({v: SHARED ? "shared" : "intro"}); }
+  else if (act === "prev"){
+    if (depth > 0) history.back();
+    else if (state.idx > 0){ state.idx--; save(); view = {v:"quiz", i:state.idx}; try{history.replaceState(view,"");}catch(e){} draw(); }
+    else go({v:"ia"});
+  }
+  else if (act === "next") advance();
+  else if (act === "copy"){
+    const R = evaluate(answersInUse()); const t = shareText(R);
+    (navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(t) : Promise.reject())
+      .then(()=>toast("¡Copiado! ✅"), ()=>{ prompt("Copia tus resultados:", t); });
+  }
+}
+let advancing = false;
+function currentPage(){ const pages = pagesOf(state.ans); return {pages, i:clampIdx(state.idx, pages.length)}; }
+function onOpt(e){
+  if (advancing) return;
+  const k = +e.currentTarget.getAttribute("data-opt");
+  const {pages, i} = currentPage();
+  const q = pages[i].qs[0];
+  state.ans[q.id] = [k];
+  save(); draw();
+  advancing = true;
+  setTimeout(()=>{ advancing = false; advance(); }, 230);
+}
+function onLik(e){
+  const b = e.currentTarget, qid = b.getAttribute("data-lik"), k = +b.getAttribute("data-v");
+  state.ans[qid] = [k]; save();
+  const row = document.getElementById("row-"+qid);
+  if (row){ row.classList.add("done"); row.querySelectorAll("button").forEach((x,j)=>{ x.classList.toggle("sel", j===k); x.setAttribute("aria-checked", j===k); }); }
+  const {pages, i} = currentPage(), pg = pages[i];
+  const complete = pg.qs.every(q=>(state.ans[q.id]||[]).length);
+  const nb = app.querySelector('[data-act="next"]'); if (nb) nb.disabled = !complete;
+  const totalQ = pages.reduce((a,p)=>a+p.qs.length,0), doneQ = pages.reduce((a,p)=>a+p.qs.filter(q=>(state.ans[q.id]||[]).length).length,0);
+  const pr = document.getElementById("prog"); if (pr) pr.style.width = Math.round(doneQ/totalQ*100) + "%";
+  const next = pg.qs.find(q=>!(state.ans[q.id]||[]).length);
+  const el = next ? document.getElementById("row-"+next.id) : nb;
+  if (el && el.scrollIntoView) el.scrollIntoView({behavior:"smooth", block:"center"});
+}
+function advance(){
+  const {pages, i} = currentPage();
+  if (!pages[i].qs.every(q=>(state.ans[q.id]||[]).length)) return;
+  if (i < pages.length-1){ state.idx = i+1; save(); go({v:"quiz", i:state.idx}); }
+  else { state.done = true; save(); recordAttempt(); go({v:"results"}); }
+}
+/* ---------- Historial de intentos (solo en este teléfono) ---------- */
+const HKEY = "queEstudio.hist";
+function loadHist(){ try { return JSON.parse(localStorage.getItem(HKEY)) || []; } catch(e){ return []; } }
+function recordAttempt(){
+  if (!state.done) return;
+  const R = evaluate(state.ans);
+  const id = state.aid || (state.aid = Date.now());
+  const h = loadHist().filter(a=>a.id !== id);
+  h.push({id, t:Date.now(), top:R.top.map(r=>r.c.id)});
+  while (h.length > 12) h.shift();
+  try { localStorage.setItem(HKEY, JSON.stringify(h)); save(); } catch(e){}
+}
+
+draw();
+})();
+</script>
+</body>
+</html>
