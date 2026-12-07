@@ -6,7 +6,7 @@
 <title>¿Qué estudio? · Test de carreras para la era de la IA</title>
 <meta name="description" content="Test de carreras para estudiantes de Puerto Rico: lo que te gusta, lo que paga bien y lo que la inteligencia artificial no te va a quitar fácilmente.">
 <meta property="og:title" content="¿Qué estudio? 🎓 Test de carreras">
-<meta property="og:description" content="~8 minutos · un toque por respuesta. Carreras que te gusten, paguen bien y resistan la IA, con universidades del área metro de Puerto Rico.">
+<meta property="og:description" content="~7 minutos · un toque por respuesta. Carreras que te gusten, paguen bien y resistan la IA, con universidades del área metro de Puerto Rico.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#2952cc">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
@@ -89,8 +89,8 @@ select{font:inherit;padding:11px;border-radius:12px;border:1px solid var(--line)
 .lik.done{border-color:var(--brand)}
 .lik-t{display:flex;gap:10px;align-items:flex-start;font-size:1rem;line-height:1.35}
 .lik-e{font-size:1.4rem;line-height:1}
-.scale{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
-.scale button{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:6px 2px;font:inherit;font-size:.8rem;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;-webkit-tap-highlight-color:transparent}
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:10px}
+.scale button{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:6px 1px;font:inherit;font-size:.68rem;line-height:1.1;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;text-align:center;min-height:62px;-webkit-tap-highlight-color:transparent}
 .scale button span{font-size:1.3rem;line-height:1.1}
 .scale button.sel{border-color:var(--brand);background:var(--soft);font-weight:800}
 .hrow{margin:8px 0}
@@ -818,16 +818,18 @@ const CAREER_BY_ID = Object.fromEntries(CAREERS.map(c=>[c.id,c]));
 /* ---------- Preguntas ----------
    p: puntos al perfil · c: puntos directos a carreras · f: datos (matemáticas, años, inglés, etc.) */
 /* ---------- Evaluación ----------
-   Parte 1: 60 actividades (6 por cada rasgo) + 3 preguntas de control de consistencia.
+   Parte 1: 40 actividades (4 por cada rasgo) + 3 preguntas de control de consistencia.
    Parte 2: 11 áreas. Ambas con la misma escala (Mucho / Algo / Poco / Nada).
    Parte 3: 7 preguntas sobre tu situación (matemáticas, sangre, dinero, años, inglés, mudarte, IA).
    Cada rasgo se mide con varias preguntas y se promedia: así una respuesta suelta no cambia todo
    y, si repites el test con los mismos intereses, el resultado sale igual o muy parecido. */
 const SECTIONS = {1:"Parte 1 · Actividades", 2:"Parte 2 · Áreas", 3:"Parte 3 · Tu situación", 4:"Parte 4 · Confirma"};
-const PAGE_PROMPT = {1:"¿Qué tanto te gustaría hacer esto?", 2:"¿Qué tanto te interesa esto?", 4:"Estas son las carreras que más van contigo hasta ahora (en orden alfabético). ¿Qué tanto te ves estudiando cada una?"};
-const SCALE = [{e:"😍",t:"Mucho"},{e:"🙂",t:"Algo"},{e:"😐",t:"Poco"},{e:"🙁",t:"Nada"}]; // valor = 3 − posición
+const PAGE_PROMPT = {1:"¿Te gustaría hacer esto?", 2:"¿Te gusta esta área?", 4:"Estas son las carreras que más van contigo hasta ahora (en orden alfabético). ¿Te gustaría estudiar cada una?"};
+/* Escala de 5 puntos (como el O*NET Interest Profiler del Gobierno de EE.UU.). valor = TOP − posición */
+const SCALE = [{e:"😍",t:"Me encanta"},{e:"🙂",t:"Me gusta"},{e:"🤷",t:"No estoy seguro"},{e:"🙁",t:"No me gusta"},{e:"😣",t:"No me gusta nada"}];
+const TOP = SCALE.length - 1;
 
-/* 6 actividades por rasgo (mezcladas). d = rasgo que mide. dup = repite otra (solo para revisar consistencia, no cuenta para el resultado). */
+/* 4 actividades por rasgo (mezcladas). Con la escala de 5 puntos, 4 por rasgo dan la misma precisión que 6 con la escala anterior. d = rasgo que mide. dup = repite otra (solo para revisar consistencia, no cuenta para el resultado). */
 const ITEMS = [
   {id:"r1", d:"R",   t:"Arreglar algo que se dañó (una bici, un abanico, un carro)"},
   {id:"i1", d:"I",   t:"Investigar por qué pasa algo hasta entenderlo"},
@@ -871,27 +873,7 @@ const ITEMS = [
   {id:"h4", d:"SAL", t:"Trabajar en un hospital o una clínica"},
   {id:"v4", d:"VIS", t:"Armar rompecabezas o figuras en 3D"},
   {id:"f4", d:"FIS", t:"Ir de un lugar a otro durante el día, sin estar en una oficina"},
-  {id:"x3", dup:"c1", t:"Poner en orden información (listas, tablas, archivos)"},
-  {id:"r5", d:"R",   t:"Cambiarle una pieza a un carro o a una máquina"},
-  {id:"i5", d:"I",   t:"Ver documentales para aprender cómo funcionan las cosas"},
-  {id:"a5", d:"A",   t:"Tocar un instrumento, cantar o actuar"},
-  {id:"s5", d:"S",   t:"Cuidar a niños o a personas mayores"},
-  {id:"e5", d:"E",   t:"Representar a tu grupo o hablar en público"},
-  {id:"c5", d:"C",   t:"Llenar formularios o documentos con cuidado y sin errores"},
-  {id:"t5", d:"TEC", t:"Resolver los problemas de computadoras o celulares de tu familia"},
-  {id:"h5", d:"SAL", t:"Aprender primeros auxilios (como dar RCP)"},
-  {id:"v5", d:"VIS", t:"Calcular a ojo tamaños, distancias o si algo cabe en un espacio"},
-  {id:"f5", d:"FIS", t:"Hacer un trabajo que requiera fuerza o resistencia física"},
-  {id:"r6", d:"R",   t:"Trabajar con madera, metal u otros materiales"},
-  {id:"i6", d:"I",   t:"Buscar la causa de un problema paso a paso, como un detective"},
-  {id:"a6", d:"A",   t:"Darle tu estilo a un cuarto, a tu ropa o a un objeto"},
-  {id:"s6", d:"S",   t:"Ser voluntario en un grupo que ayuda a la gente"},
-  {id:"e6", d:"E",   t:"Buscar oportunidades para ganar dinero"},
-  {id:"c6", d:"C",   t:"Planificar tu semana y cumplir un horario"},
-  {id:"t6", d:"TEC", t:"Aprender sobre inteligencia artificial, robots o programación"},
-  {id:"h6", d:"SAL", t:"Ver videos o programas sobre medicina y hospitales"},
-  {id:"v6", d:"VIS", t:"Recordar bien caminos y lugares después de verlos una vez"},
-  {id:"f6", d:"FIS", t:"Hacer deporte o actividades físicas en tu tiempo libre"}
+  {id:"x3", dup:"c1", t:"Poner en orden información (listas, tablas, archivos)"}
 ];
 
 /* 11 áreas. Cada carrera recibe la nota MÁS ALTA de sus áreas (nunca suma doble). */
@@ -960,9 +942,9 @@ AREAS.forEach((a,i)=>QUESTIONS.push({id:"a_"+a.id, sec:2, pg:"p2_"+Math.floor(i/
 AREAS.forEach((a,i)=>QUESTIONS.push({id:"b_"+a.id, sec:2, pg:"p2b_"+Math.floor(i/PAGE_SIZE), likert:true, e:a.e, t:a.t2, area:a.id, opts:SCALE}));
 SITUATION.forEach(q=>QUESTIONS.push(Object.assign({sec:3, pg:"p3_"+q.id}, q)));
 const BASE_QUESTIONS = QUESTIONS.slice();
-/* Parte 4 (confirmación): tus ~8 mejores candidatas, en orden alfabético para no revelar el orden,
+/* Parte 4 (confirmación): tus 6 mejores candidatas, en orden alfabético para no revelar el orden,
    y tú dices qué tanto te ves estudiando cada una. */
-const N_CANDIDATES = 8;
+const N_CANDIDATES = 6;
 CAREERS.slice().sort((a,b)=>a.n.localeCompare(b.n,"es")).forEach(c=>QUESTIONS.push({id:"k_"+c.id, sec:4, pg:"p4", likert:true, confirm:c.id, e:c.e, t:c.n, sub:c.tag, opts:SCALE,
   show: ans => candidatesOf(ans).includes(c.id)}));
 const Q_BY_ID = Object.fromEntries(QUESTIONS.map(q=>[q.id,q]));
@@ -1013,7 +995,8 @@ function fitLabel(x){
   if (x >= .35) return "Media";
   return "Baja";
 }
-const W_FIT = .5, W_AREA = .5;   // interés = mitad tu perfil de actividades + mitad las áreas que escogiste
+const W_FIT = .5, W_AREA = .5;
+const INCONSISTENT_DIFF = .75;   // 2 de las preguntas repetidas con 3+ puntos de diferencia (en la escala de 5)   // interés = mitad tu perfil de actividades + mitad las áreas que escogiste
 
 const _candCache = new Map();
 function candidatesOf(ans){
@@ -1035,17 +1018,17 @@ function evaluate(ans, baseOnly){
   const areaSum = {}, areaCnt = {}, diffs = [], conf = {};
   const vis = baseOnly ? BASE_QUESTIONS : visibleQuestions(ans);
   let answered = 0;
-  const val = q => { const s = ans[q.id]; return (s && s.length && q.opts[s[0]]) ? (3 - s[0]) : null; };
+  const val = q => { const s = ans[q.id]; return (s && s.length && q.opts[s[0]]) ? (TOP - s[0]) : null; };
   for (const q of vis){
     const sel = (ans[q.id]||[]).filter(i => q.opts[i]);
     if (!sel.length) continue;
     answered++;
     if (q.likert){
-      const x = (3 - sel[0]) / 3;
+      const x = (TOP - sel[0]) / TOP;
       if (q.d){ sum[q.d] += x; cnt[q.d]++; }
       if (q.area){ areaSum[q.area] = (areaSum[q.area]||0) + x; areaCnt[q.area] = (areaCnt[q.area]||0) + 1; }
       if (q.confirm) conf[q.confirm] = x;
-      if (q.dup){ const o = val(Q_BY_ID[q.dup]); if (o != null) diffs.push(Math.abs(o - (3 - sel[0]))); }
+      if (q.dup){ const o = val(Q_BY_ID[q.dup]); if (o != null) diffs.push(Math.abs(o - (TOP - sel[0])) / TOP); }
     } else {
       const o = q.opts[sel[0]]; if (o.f) Object.assign(f, o.f);
     }
@@ -1056,7 +1039,7 @@ function evaluate(ans, baseOnly){
   const uNorm = {}; DIMS.forEach(d=>uNorm[d] = v[d]/vmax);
   const mean = DIMS.reduce((a,d)=>a+v[d],0)/DIMS.length;
   const spread = Math.sqrt(DIMS.reduce((a,d)=>a+(v[d]-mean)**2,0)/DIMS.length);
-  const inconsistent = diffs.filter(x=>x>=2).length >= 2;
+  const inconsistent = diffs.filter(x=>x>=INCONSISTENT_DIFF).length >= 2;
 
   const wI = .55;
   const wA = ({protect:.33, manage:.22, adapt:.25})[f.ai] || .25;
@@ -1116,9 +1099,9 @@ function evaluate(ans, baseOnly){
 
 /* Qué tan claros son tus resultados (señal para ti).
    Umbrales calibrados con simulaciones de estudiantes que repiten el test:
-   "Muy claros" → al repetirlo, el #1 se mantiene ~85% de las veces y sigue en el top 3 ~98%;
-   "Claros" → el #1 sigue en el top 3 ~89%; "Parejos" → ~76%. */
-const CLARITY = {g12:.06, high:.20, mid:.12};
+   "Muy claros" → al repetirlo, el #1 se mantiene ~84% de las veces y sigue en el top 3 ~96%;
+   "Claros" → el #1 sigue en el top 3 ~88%; "Parejos" → ~74%. */
+const CLARITY = {g12:.07, high:.20, mid:.13};
 function clarity(R){
   if (R.inconsistent) return {lvl:0, t:"Revisa tus respuestas", d:"Algunas preguntas casi iguales las contestaste de forma muy distinta, así que estos resultados pueden ser menos exactos. Repite el test con calma otro día y compara."};
   if (R.gap12 >= CLARITY.g12 && R.gap >= CLARITY.high) return {lvl:3, t:"Muy claros", d:"Tu #1 se separa bien del resto. Si repites el test con los mismos intereses, es muy probable que salga lo mismo."};
@@ -1218,7 +1201,7 @@ function drawIntro(){
     <div style="font-size:2.6rem">🎓</div>
     <h1>¿Qué estudio?</h1>
     <p>${hola} ${quien} preparó esto para ayudarte a escoger qué estudiar.</p>
-    <p class="muted small">⏱️ ~8 minutos · un toque por respuesta<br>🔒 Todo se queda en tu teléfono.</p>
+    <p class="muted small">⏱️ ~7 minutos · un toque por respuesta<br>🔒 Todo se queda en tu teléfono.</p>
     ${state.done ? `<button class="btn light" data-act="results">📋 Ver mis resultados</button>
                     <button class="btn secondary" data-act="restart" style="background:rgba(255,255,255,.18);color:#fff">🔁 Hacer el test otra vez</button>`
       : started ? `<button class="btn light" data-act="continue">▶️ Continuar (paso ${Math.min(state.idx+1, pages.length)} de ${pages.length})</button>
@@ -1531,12 +1514,12 @@ function sourcesHTML(){
   return `
   <details class="card" style="padding:16px 18px"><summary>🧪 Cómo funciona este test</summary><div class="small">
     <ul>
-      <li><b>Tus intereses:</b> 10 rasgos (por ejemplo, Constructor, Investigador, Creativo), cada uno medido con 6 actividades distintas y promediado. Así una respuesta suelta no cambia todo.</li>
+      <li><b>Tus intereses:</b> 10 rasgos (por ejemplo, Constructor, Investigador, Creativo), cada uno medido con 4 actividades distintas y promediado. Así una respuesta suelta no cambia todo.</li>
       <li><b>Tus áreas:</b> 11 áreas, cada una medida con 2 preguntas.</li>
-      <li><b>Tu confirmación:</b> al final calificas tus 8 mejores candidatas (en orden alfabético, para no influenciarte).</li>
+      <li><b>Tu confirmación:</b> al final calificas tus 6 mejores candidatas (en orden alfabético, para no influenciarte).</li>
       <li><b>Futuro y dinero:</b> protección contra la IA, crecimiento de empleos (BLS) y salarios (BLS), con la misma regla para todas las carreras. Solo pesan si la carrera te interesa.</li>
       <li><b>Consistencia:</b> 3 preguntas se repiten con otras palabras para detectar respuestas al azar.</li>
-      <li><b>Confiabilidad:</b> en simulaciones de estudiantes que repiten el test, cuando el resultado sale "Muy claro", el #1 se mantiene ~85% de las veces y sigue en el top 3 ~98%.</li>
+      <li><b>Confiabilidad:</b> en simulaciones de estudiantes que repiten el test, cuando el resultado sale "Muy claro", el #1 se mantiene ~84% de las veces y sigue en el top 3 ~96%.</li>
     </ul>
   </div></details>
   <details class="card" style="padding:16px 18px"><summary>📘 ¿Qué significan las siglas?</summary><div class="small">
