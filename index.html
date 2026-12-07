@@ -6,7 +6,7 @@
 <title>¿Qué estudio? · Test de carreras para la era de la IA</title>
 <meta name="description" content="Test de carreras para estudiantes de Puerto Rico: lo que te gusta, lo que paga bien y lo que la inteligencia artificial no te va a quitar fácilmente.">
 <meta property="og:title" content="¿Qué estudio? 🎓 Test de carreras">
-<meta property="og:description" content="~100 respuestas rápidas · 10–12 minutos. Carreras que te gusten, paguen bien y resistan la IA, con universidades del área metro de Puerto Rico.">
+<meta property="og:description" content="~8 minutos · un toque por respuesta. Carreras que te gusten, paguen bien y resistan la IA, con universidades del área metro de Puerto Rico.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#2952cc">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
@@ -1202,7 +1202,7 @@ window.addEventListener("popstate", e=>{
 try { history.replaceState(view, ""); } catch(e){}
 
 function draw(){
-  const fn = {intro:drawIntro, ia:drawIA, quiz:drawQuiz, results:drawResults, shared:drawResults, explore:drawExplore}[view.v] || drawIntro;
+  const fn = {intro:drawIntro, quiz:drawQuiz, results:drawResults, shared:drawResults, explore:drawExplore}[view.v] || drawIntro;
   app.innerHTML = '<div class="fade">' + fn() + '</div>';
   bind();
 }
@@ -1217,50 +1217,20 @@ function drawIntro(){
   <div class="card hero">
     <div style="font-size:2.6rem">🎓</div>
     <h1>¿Qué estudio?</h1>
-    <p><b>Test de carreras para la era de la inteligencia artificial</b></p>
     <p>${hola} ${quien} preparó esto para ayudarte a escoger qué estudiar.</p>
-    <p class="muted small">⏱️ ~100 respuestas rápidas (un toque cada una) · 10–12 minutos<br>🔒 Todo se queda en tu teléfono. No necesitas cuenta.</p>
+    <p class="muted small">⏱️ ~8 minutos · un toque por respuesta<br>🔒 Todo se queda en tu teléfono.</p>
     ${state.done ? `<button class="btn light" data-act="results">📋 Ver mis resultados</button>
                     <button class="btn secondary" data-act="restart" style="background:rgba(255,255,255,.18);color:#fff">🔁 Hacer el test otra vez</button>`
       : started ? `<button class="btn light" data-act="continue">▶️ Continuar (paso ${Math.min(state.idx+1, pages.length)} de ${pages.length})</button>
                    <button class="btn secondary" data-act="restart" style="background:rgba(255,255,255,.18);color:#fff">Empezar de nuevo</button>`
-      : `<button class="btn light" data-act="ia">Empezar →</button>`}
+      : `<button class="btn light" data-act="start">Empezar →</button>`}
   </div>
   <div class="card">
-    <h3>¿Qué vas a recibir?</h3>
-    <ul>
-      <li>Tus <b>3 mejores carreras</b> según lo que te gusta</li>
-      <li>Qué tan <b>protegida</b> está cada una contra la IA 🤖</li>
-      <li>Cuánto se <b>gana</b> en Puerto Rico y en EE.UU. 💵</li>
-      <li><b>Dónde estudiarla</b> cerca de Bayamón, Toa Baja y San Juan 🏫</li>
-      <li>Un <b>plan</b> para lo que te queda de cuarto año 📅</li>
-    </ul>
-    <p class="small muted">No hay respuestas buenas ni malas. Contesta lo que de verdad sientes, no lo que crees que "deberías" contestar. Cada rasgo se mide con varias preguntas y se promedia, así que si repites el test con los mismos intereses, el resultado sale igual o muy parecido.</p>
+    <p>Vas a recibir tus <b>mejores carreras</b>, qué tan protegida está cada una contra la <b>IA</b>, cuánto <b>pagan</b> y <b>dónde estudiarlas</b> cerca de ti.</p>
+    <p class="small muted">No hay respuestas buenas ni malas: contesta lo que de verdad sientes.</p>
   </div>
   <button class="btn secondary" data-act="explore">📚 Ver todas las carreras</button>
   ${footer()}`;
-}
-
-function drawIA(){
-  return `
-  <div class="topbar"><button class="link" data-act="back">← Atrás</button><span class="small muted">Antes de empezar</span></div>
-  <h1>🤖 La IA está cambiando el trabajo</h1>
-  <div class="card">
-    <p>La inteligencia artificial mejora muy rápido. Cuando te gradúes de la universidad (≈2031), probablemente hará muchas cosas que hoy parecen difíciles.</p>
-    <p>📉 <b>Ya se está notando:</b> según un estudio de Stanford, el empleo de jóvenes de 22 a 25 años en las ocupaciones más expuestas a la IA está ~19% por debajo de donde estaría si hubiera crecido igual que el de jóvenes en trabajos menos expuestos (datos de junio 2026).</p>
-    <p>⚖️ <b>Pero ojo:</b> que un trabajo esté "expuesto" a la IA no significa que vaya a desaparecer; muchas veces cambia. Por eso este test combina varios estudios y no depende de uno solo.</p>
-  </div>
-  <div class="card">
-    <h3>Los trabajos más difíciles de reemplazar tienen por lo menos una de estas 3 cosas:</h3>
-    <div class="rule"><span class="em">🖐️</span><div><b>Cuerpo:</b> trabajo físico en el mundo real (arreglar, construir, cuidar pacientes).</div></div>
-    <div class="rule"><span class="em">📜</span><div><b>Licencia:</b> alguien con licencia tiene que firmar y responder legalmente.</div></div>
-    <div class="rule"><span class="em">🤝</span><div><b>Confianza:</b> la gente quiere tratar con una persona (salud, ventas, liderazgo).</div></div>
-  </div>
-  <div class="card">
-    <p>🎯 Este test busca lo que <b>te gusta</b> + lo que <b>paga bien</b> + lo que la IA <b>no te va a quitar fácilmente</b>.</p>
-    <p class="small muted">Toda la información (salarios, universidades, estudios sobre IA) ya está investigada y guardada en el test. No hay ningún robot hablando contigo 😉</p>
-  </div>
-  <button class="btn" data-act="start">¡Empecemos! →</button>`;
 }
 
 function drawQuiz(){
@@ -1511,6 +1481,7 @@ function drawResults(){
   ${isShared ? "" : historyHTML(R)}
   <h2>🤖 Las 3 reglas para escoger en la era de la IA</h2>
   <div class="card">
+    <p class="small">📉 Según un estudio de Stanford, el empleo de jóvenes de 22 a 25 años en las ocupaciones más expuestas a la IA está ~19% por debajo de donde estaría si hubiera crecido igual que en trabajos menos expuestos (junio 2026). Pero que un trabajo esté "expuesto" no significa que vaya a desaparecer; muchas veces cambia. Por eso este test combina varios estudios.</p>
     <div class="rule"><span class="em">🖐️</span><div><b>Cuerpo:</b> si tu trabajo es físico y en el mundo real, es más difícil de automatizar.</div></div>
     <div class="rule"><span class="em">📜</span><div><b>Licencia:</b> si la ley exige que una persona con licencia firme y responda, ese trabajo sigue necesitando personas.</div></div>
     <div class="rule"><span class="em">🤝</span><div><b>Confianza:</b> si la gente quiere tratar con una persona, ahí hay futuro.</div></div>
@@ -1611,14 +1582,13 @@ function bind(){
 }
 function onAct(e){
   const act = e.currentTarget.getAttribute("data-act");
-  if (act === "ia") go({v:"ia"});
-  else if (act === "start"){ state.idx = 0; state.aid = state.aid || Date.now(); save(); go({v:"quiz", i:0}); }
+  if (act === "start"){ state.idx = 0; state.aid = state.aid || Date.now(); save(); go({v:"quiz", i:0}); }
   else if (act === "continue"){ state.idx = clampIdx(state.idx, pagesOf(state.ans).length); go({v:"quiz", i:state.idx}); }
   else if (act === "clearhist"){ try { localStorage.removeItem(HKEY); } catch(e){} draw(); }
   else if (act === "restart"){
     state = {ans:{}, idx:0, done:false, aid:Date.now()}; save();
     if (SHARED){ location.href = location.pathname + (PARA||DE||TEL ? "?" + new URLSearchParams(Object.fromEntries([["para",PARA],["de",DE],["tel",TEL]].filter(x=>x[1]))).toString() : ""); return; }
-    go({v:"ia"});
+    go({v:"quiz", i:0});
   }
   else if (act === "results") go({v:"results"});
   else if (act === "explore") go({v:"explore", sort: state.done ? "tu" : "ia"});
@@ -1626,7 +1596,7 @@ function onAct(e){
   else if (act === "prev"){
     if (depth > 0) history.back();
     else if (state.idx > 0){ state.idx--; save(); view = {v:"quiz", i:state.idx}; try{history.replaceState(view,"");}catch(e){} draw(); }
-    else go({v:"ia"});
+    else go({v:"intro"});
   }
   else if (act === "next") advance();
   else if (act === "copy"){
