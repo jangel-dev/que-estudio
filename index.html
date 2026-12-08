@@ -6,7 +6,7 @@
 <title>¿Qué estudio? · Test de carreras para la era de la IA</title>
 <meta name="description" content="Test de carreras para estudiantes de Puerto Rico: lo que te gusta, lo que paga bien y lo que la inteligencia artificial no te va a quitar fácilmente.">
 <meta property="og:title" content="¿Qué estudio? 🎓 Test de carreras">
-<meta property="og:description" content="~7 minutos · un toque por respuesta. Carreras que te gusten, paguen bien y resistan la IA, con universidades del área metro de Puerto Rico.">
+<meta property="og:description" content="~5 minutos · deslizas tarjetas. Carreras que te gusten, paguen bien y resistan la IA, con universidades del área metro de Puerto Rico.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#2952cc">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
@@ -94,6 +94,22 @@ select{font:inherit;padding:11px;border-radius:12px;border:1px solid var(--line)
 .scale button span{font-size:1.3rem;line-height:1.1}
 .scale button.sel{border-color:var(--brand);background:var(--soft);font-weight:800}
 .hrow{margin:8px 0}
+.deck{position:relative;margin:12px 0 8px;height:290px}
+.swipe{position:absolute;inset:0;background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 8px 24px rgba(20,30,60,.13);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 20px;touch-action:none;user-select:none;-webkit-user-select:none;transition:transform .18s ease,opacity .18s ease;cursor:grab}
+.swipe.drag{transition:none}
+.sw-e{font-size:4.2rem;line-height:1}
+.sw-t{font-size:1.45rem;font-weight:800;margin-top:14px;line-height:1.2}
+.sw-s{color:var(--muted);margin-top:8px;font-size:1rem}
+.sw-hint{position:absolute;top:14px;font-size:2.2rem;opacity:0;transition:opacity .1s}
+.sw-hint.left{left:18px}.sw-hint.right{right:18px}.sw-hint.up{left:50%;transform:translateX(-50%)}
+.swipe.out-left{transform:translateX(-150%) rotate(-18deg);opacity:0}
+.swipe.out-right{transform:translateX(150%) rotate(18deg);opacity:0}
+.swipe.out-up{transform:translateY(-150%);opacity:0}
+.sw-btns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:12px}
+.swb{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:10px 4px;font:inherit;font-size:1.7rem;line-height:1.1;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.swb span{font-size:.78rem;font-weight:700}
+.swb.sel{border-color:var(--brand);background:var(--soft)}
+.duel-e{font-size:1.8rem;display:block;margin-bottom:4px}
 .opt.duel{padding:18px 16px;font-size:1.05rem;line-height:1.4;min-height:84px}
 .vs{text-align:center;font-weight:800;color:var(--muted);margin:2px 0}
 .hrow .bar{height:8px;margin-top:4px}
@@ -197,7 +213,7 @@ const CAREERS = [
 {
   id:"electrica", e:"⚡", n:"Ingeniería Eléctrica", cl:"maq", blood:0,
   tag:"Diseña y mantiene sistemas de electricidad: la red, placas solares, baterías, hospitales y fábricas.",
-  prob:["¿Cómo diseñarías placas solares y baterías para que un hospital nunca se quede sin luz?","¿Cómo viaja la electricidad desde una planta hasta tu casa, y por qué a veces se va en toda la isla?"],
+  cards:[{e:"☀️",t:"Luz que nunca se va",s:"Placas solares y baterías para un hospital."},{e:"⚡",t:"El viaje de la electricidad",s:"De la planta hasta tu casa."},{e:"🔋",t:"Guardar energía",s:"Baterías para cuando se va la luz."}],
   dia:"Revisas los planos del sistema solar de un hospital, visitas la obra y firmas que todo cumple con el código.",
   v:{R:2,I:3,A:0,S:0,E:1,C:1,TEC:3,SAL:0,VIS:1,FIS:1},
   ai:4,
@@ -222,7 +238,7 @@ const CAREERS = [
 {
   id:"mecanica", e:"⚙️", n:"Ingeniería Mecánica", cl:"maq", blood:0,
   tag:"Diseña máquinas, motores, aire acondicionado, equipos médicos, robots y piezas de aviones.",
-  prob:["¿Cómo un motor convierte gasolina en movimiento, y cómo harías uno que gaste menos?","¿Por qué una pieza de metal se rompe después de moverse miles de veces, y cómo lo evitarías?"],
+  cards:[{e:"🚗",t:"Cómo funciona un motor",s:"Y cómo harías uno que gaste menos."},{e:"🔩",t:"Piezas que no se rompen",s:"Por qué el metal se cansa y cómo evitarlo."},{e:"🌀",t:"Máquinas que mueven cosas",s:"Bombas, turbinas, aire acondicionado."}],
   dia:"Investigas por qué una máquina de la planta se sigue rompiendo, diseñas una pieza mejor y la pruebas con el equipo de mantenimiento.",
   v:{R:3,I:2,A:1,S:0,E:0,C:1,TEC:2,SAL:0,VIS:2,FIS:1},
   ai:4,
@@ -245,7 +261,7 @@ const CAREERS = [
 {
   id:"robotica", e:"🦾", n:"Ingeniería en Robótica y Automatización", cl:"maq", blood:0,
   tag:"Diseña robots y máquinas automáticas: mezcla mecánica, electrónica y programación.",
-  prob:["¿Cómo logras que un robot camine sin caerse en un piso desigual?","¿Cómo le enseñas a un brazo robótico a agarrar un huevo sin romperlo?"],
+  cards:[{e:"🦿",t:"Un robot que camina solo",s:"Sin caerse en un piso desigual."},{e:"🦾",t:"Un brazo robótico delicado",s:"Que agarre un huevo sin romperlo."},{e:"🤖",t:"Robots en una fábrica",s:"Que trabajen seguros junto a personas."}],
   dia:"Programas un brazo robótico para una planta de equipos médicos, ajustas sus sensores y pruebas que trabaje rápido y seguro junto a las personas.",
   v:{R:3,I:3,A:1,S:0,E:0,C:1,TEC:3,SAL:0,VIS:2,FIS:1},
   ai:4,
@@ -269,7 +285,7 @@ const CAREERS = [
 {
   id:"ing_computadoras", e:"🖥️", n:"Ingeniería en Computadoras", cl:"comp", blood:0,
   tag:"Diseña el hardware y el software de computadoras, chips, sensores y aparatos inteligentes.",
-  prob:["¿Cómo hace un chip del tamaño de una uña para hacer miles de millones de cálculos por segundo?","¿Cómo conectarías sensores a una pequeña computadora para que un aparato reaccione solo?"],
+  cards:[{e:"🧠",t:"Lo que hay dentro de un chip",s:"Miles de millones de cálculos por segundo."},{e:"📟",t:"Aparatos que reaccionan solos",s:"Sensores conectados a una pequeña computadora."},{e:"🖥️",t:"Una computadora más rápida",s:"Mejorar el hardware por dentro."}],
   dia:"Diseñas la tarjeta electrónica de un equipo médico, programas el chip que la controla y pruebas en el laboratorio que funcione sin fallas.",
   v:{R:2,I:3,A:0,S:0,E:0,C:2,TEC:3,SAL:0,VIS:1,FIS:0},
   ai:3.5,
@@ -293,7 +309,7 @@ const CAREERS = [
 {
   id:"ciberseguridad", e:"🔐", n:"Ciberseguridad", cl:"comp", blood:0,
   tag:"Proteger sistemas, redes y datos contra hackers.",
-  prob:["Un hacker entró a la red de un hospital: ¿cómo descubres por dónde entró y le cierras la puerta?","¿Cómo puedes saber si alguien cambió un mensaje en el camino antes de que te llegara?"],
+  cards:[{e:"🕵️",t:"Atrapar a un hacker",s:"Descubrir por dónde entró y cerrarle la puerta."},{e:"🔐",t:"Mensajes que nadie puede leer",s:"Códigos secretos y encriptación."},{e:"🛡️",t:"Proteger un hospital de ataques",s:"Que nadie robe ni bloquee sus datos."}],
   dia:"Vigilas ataques contra la red de un hospital, investigas un incidente y cierras la puerta antes de que roben datos.",
   v:{R:1,I:3,A:0,S:0,E:1,C:2,TEC:3,SAL:0,VIS:0,FIS:0},
   ai:3.5,
@@ -317,7 +333,7 @@ const CAREERS = [
 {
   id:"industrial", e:"🏭", n:"Ingeniería Industrial (manufactura de medicinas y equipos médicos)", cl:"proc", blood:0,
   tag:"Hace que las fábricas funcionen mejor: más rápido, más seguro y con mejor calidad. PR es uno de los centros de manufactura de medicinas más grandes del mundo.",
-  prob:["¿Cómo organizarías una fábrica para que produzca el doble sin trabajar más horas?","Una medicina sale defectuosa 1 de cada 1,000 veces: ¿cómo encuentras la causa?"],
+  cards:[{e:"🏭",t:"Una fábrica el doble de rápida",s:"Sin trabajar más horas."},{e:"🔍",t:"Encontrar por qué algo falla",s:"1 de cada 1,000 sale defectuoso."},{e:"📦",t:"Que nada llegue tarde",s:"Organizar materiales y entregas."}],
   dia:"Analizas la línea de producción de una farmacéutica, encuentras dónde se pierde tiempo y lideras al equipo para mejorarla.",
   v:{R:1,I:2,A:0,S:1,E:2,C:2,TEC:2,SAL:1,VIS:0,FIS:1},
   ai:4,
@@ -342,7 +358,7 @@ const CAREERS = [
 {
   id:"quimica", e:"⚗️", n:"Ingeniería Química (medicinas y procesos)", cl:"proc", blood:0,
   tag:"Diseña y controla los procesos que convierten químicos en medicinas, alimentos, combustibles y materiales.",
-  prob:["¿Cómo se fabrica la misma medicina millones de veces, exactamente igual cada vez?","¿Por qué algunas mezclas químicas explotan y otras no, y cómo lo controlas?"],
+  cards:[{e:"💊",t:"La misma medicina, millones de veces",s:"Exactamente igual cada vez."},{e:"🧪",t:"Reacciones químicas bajo control",s:"Por qué unas mezclas explotan y otras no."},{e:"♻️",t:"Convertir basura en algo útil",s:"Procesos químicos para reciclar."}],
   dia:"Supervisas la manufactura de una medicina biológica, investigas por qué un lote salió fuera de especificación y lo corriges con el equipo de calidad.",
   v:{R:1,I:3,A:0,S:0,E:1,C:2,TEC:2,SAL:1,VIS:0,FIS:1},
   ai:4,
@@ -365,7 +381,7 @@ const CAREERS = [
 {
   id:"civil", e:"🏗️", n:"Ingeniería Civil y Construcción", cl:"estr", blood:0,
   tag:"Diseña y construye carreteras, puentes, edificios y sistemas de agua que aguanten huracanes y terremotos.",
-  prob:["¿Por qué un puente aguanta el peso de cientos de carros, y cómo lo harías más fuerte?","¿Cómo evitarías que una carretera se inunde cada vez que llueve fuerte?"],
+  cards:[{e:"🌉",t:"Puentes que aguantan todo",s:"Cientos de carros encima, sin moverse."},{e:"🌧️",t:"Carreteras que no se inundan",s:"Aunque llueva fuerte."},{e:"🏢",t:"Edificios contra terremotos",s:"Que se muevan sin caerse."}],
   dia:"Por la mañana estás en la obra verificando el concreto; por la tarde, en la oficina revisando planos y presupuestos.",
   v:{R:3,I:2,A:1,S:0,E:1,C:1,TEC:1,SAL:0,VIS:2,FIS:3},
   ai:4,
@@ -389,7 +405,7 @@ const CAREERS = [
 {
   id:"arquitectura", e:"🏛️", n:"Arquitectura", cl:"estr", blood:0,
   tag:"Diseñar edificios, casas y espacios. Mezcla arte, tecnología y construcción.",
-  prob:["¿Cómo diseñarías una casa que se mantenga fresca en PR sin usar aire acondicionado?","¿Cómo haces que un edificio aguante un huracán y además se vea bonito?"],
+  cards:[{e:"🏠",t:"Casas frescas sin aire acondicionado",s:"Diseñadas para el calor de PR."},{e:"🌀",t:"Edificios bonitos contra huracanes",s:"Fuertes y con estilo."},{e:"🏙️",t:"Diseñar cómo se ve una ciudad",s:"Espacios donde la gente quiere estar."}],
   dia:"Te reúnes con un cliente, entiendes cómo quiere vivir, haces bocetos y modelos en 3D, y visitas la obra para ver tu diseño hacerse real.",
   v:{R:1,I:1,A:3,S:1,E:1,C:1,TEC:1,SAL:0,VIS:3,FIS:1},
   ai:3.5,
@@ -409,7 +425,7 @@ const CAREERS = [
 {
   id:"aviacion", e:"✈️", n:"Aviación (piloto)", cl:"maq", blood:0,
   tag:"Volar aviones comerciales o de carga. Relacionado: control de tráfico aéreo, gerencia de aviación y mecánica de aviones.",
-  prob:["¿Cómo aterrizas un avión en medio de una tormenta, casi sin ver la pista?","¿Cómo decides la ruta, la altura y el combustible para un vuelo de San Juan a Nueva York?"],
+  cards:[{e:"✈️",t:"Aterrizar en una tormenta",s:"Casi sin ver la pista."},{e:"🗺️",t:"Planificar un vuelo",s:"Ruta, altura y combustible."},{e:"🛫",t:"Volar un avión de pasajeros",s:"Despegar, navegar y aterrizar seguro."}],
   dia:"Revisas el clima y el avión, despegas de San Juan con 150 pasajeros y aterrizas en Orlando 2.5 horas después.",
   v:{R:2,I:1,A:0,S:1,E:1,C:2,TEC:2,SAL:0,VIS:2,FIS:2},
   ai:4,
@@ -431,7 +447,7 @@ const CAREERS = [
 {
   id:"medicina", e:"⚕️", n:"Medicina", cl:"salud", blood:2,
   tag:"Diagnosticar y tratar enfermedades. Puedes especializarte: emergencias, cirugía, pediatría y más.",
-  prob:["Un paciente tiene fiebre, dolor y cansancio: ¿cómo descubres qué tiene en realidad?","¿Cómo hace un virus para engañar al cuerpo y multiplicarse, y cómo lo detienes?"],
+  cards:[{e:"🩺",t:"Descubrir qué tiene un paciente",s:"Fiebre, dolor y cansancio: ¿qué será?"},{e:"🦠",t:"Cómo un virus engaña al cuerpo",s:"Y cómo detenerlo."},{e:"🚑",t:"Salvar a alguien en una emergencia",s:"Decidir rápido qué hacer."}],
   dia:"Ves 20 pacientes, interpretas pruebas, tomas decisiones difíciles y les explicas a las familias lo que está pasando.",
   v:{R:1,I:3,A:0,S:3,E:1,C:1,TEC:1,SAL:3,VIS:0,FIS:1},
   ai:4.5,
@@ -456,7 +472,7 @@ const CAREERS = [
 {
   id:"enfermeria", e:"🩺", n:"Enfermería (y luego Enfermero Practicante o Anestesista)", cl:"salud", blood:2,
   tag:"Cuidar pacientes en hospitales, clínicas y hogares. Con más estudios puedes diagnosticar y recetar (NP) o dar anestesia (CRNA).",
-  prob:["¿Cómo te das cuenta de que un paciente está empeorando antes de que sea una emergencia?","¿Cómo organizas el cuidado de seis pacientes a la vez sin que a ninguno le falte nada?"],
+  cards:[{e:"📈",t:"Notar que un paciente empeora",s:"Antes de que sea una emergencia."},{e:"🏥",t:"Cuidar a varios pacientes a la vez",s:"Que a ninguno le falte nada."},{e:"💉",t:"Tratamientos que curan",s:"Dar medicinas y cuidados de forma segura."}],
   dia:"Recibes a tus pacientes del turno, administras medicamentos, notas que alguien empeora y actúas rápido con el médico.",
   v:{R:1,I:1,A:0,S:3,E:0,C:1,TEC:1,SAL:3,VIS:0,FIS:2},
   ai:5,
@@ -481,7 +497,7 @@ const CAREERS = [
 {
   id:"farmacia", e:"💊", n:"Farmacia (Doctor en Farmacia)", cl:"salud", blood:1,
   tag:"Experto en medicamentos: en farmacias, hospitales y en la industria farmacéutica.",
-  prob:["¿Por qué una medicina le funciona a una persona pero a otra le hace daño?","¿Qué pasa si alguien toma dos medicinas que no se llevan bien, y cómo lo previenes?"],
+  cards:[{e:"💊",t:"Por qué una medicina funciona",s:"En una persona sí y en otra no."},{e:"⚠️",t:"Medicinas que no se llevan bien",s:"Evitar mezclas peligrosas."},{e:"📋",t:"La medicina correcta para cada persona",s:"Dosis, efectos y cuidados."}],
   dia:"En el hospital revisas los medicamentos de los pacientes, encuentras una combinación peligrosa y le recomiendas un cambio al médico.",
   v:{R:0,I:3,A:0,S:2,E:1,C:2,TEC:1,SAL:3,VIS:0,FIS:0},
   ai:3.5,
@@ -505,7 +521,7 @@ const CAREERS = [
 {
   id:"odontologia", e:"🦷", n:"Odontología (dentista)", cl:"salud", blood:2,
   tag:"Cuidar la salud de la boca: tratar, operar y diseñar sonrisas. Muchos tienen su propia oficina.",
-  prob:["¿Cómo reconstruyes un diente roto para que se vea y funcione como uno natural?","¿Por qué se forman las caries, y cómo las detienes antes de que duelan?"],
+  cards:[{e:"🦷",t:"Reconstruir un diente roto",s:"Que se vea y funcione natural."},{e:"🍬",t:"Por qué salen las caries",s:"Y cómo detenerlas antes del dolor."},{e:"😁",t:"Diseñar una sonrisa",s:"Alinear y arreglar los dientes."}],
   dia:"Haces una corona, una extracción y revisas a tus pacientes; manejas tu oficina con tu equipo.",
   v:{R:2,I:2,A:1,S:2,E:1,C:1,TEC:1,SAL:3,VIS:2,FIS:1},
   ai:5,
@@ -529,7 +545,7 @@ const CAREERS = [
 {
   id:"optometria", e:"👓", n:"Optometría (Doctor en Optometría)", cl:"salud", blood:1,
   tag:"Examinar la vista, detectar enfermedades de los ojos y recetar espejuelos, lentes de contacto y tratamientos.",
-  prob:["¿Por qué unas personas ven borroso de lejos y otras de cerca, y cómo lo corriges?","¿Cómo puede un examen de la vista detectar diabetes antes de que la persona lo sepa?"],
+  cards:[{e:"👓",t:"Ver borroso de lejos o de cerca",s:"Y cómo corregirlo."},{e:"👁️",t:"Lo que los ojos dicen de tu salud",s:"Detectar diabetes en un examen de la vista."},{e:"🔎",t:"Lentes a la medida",s:"Espejuelos y lentes de contacto perfectos."}],
   dia:"Examinas a un niño que no ve bien la pizarra, detectas señales de diabetes en los ojos de un paciente y lo refieres al médico.",
   v:{R:1,I:2,A:0,S:2,E:1,C:2,TEC:2,SAL:3,VIS:1,FIS:0},
   ai:4,
@@ -552,7 +568,7 @@ const CAREERS = [
 {
   id:"terapias", e:"🦵", n:"Terapia Física, Ocupacional o del Habla", cl:"salud", blood:1,
   tag:"Ayudar a personas a recuperarse de lesiones, moverse, hablar o ser independientes.",
-  prob:["Un atleta se lastimó la rodilla: ¿cómo lo ayudas paso a paso a volver a correr?","Un niño de 4 años casi no habla: ¿cómo descubres por qué y cómo lo ayudas?"],
+  cards:[{e:"🏃",t:"Volver a correr tras una lesión",s:"Ayudar a un atleta paso a paso."},{e:"🗣️",t:"Un niño que casi no habla",s:"Descubrir por qué y ayudarlo."},{e:"🧓",t:"Volver a ser independiente",s:"Ayudar a alguien después de un accidente."}],
   dia:"Trabajas con un atleta que se operó la rodilla y con un niño que está aprendiendo a hablar, y ves su progreso cada semana.",
   v:{R:1,I:1,A:1,S:3,E:0,C:0,TEC:0,SAL:3,VIS:0,FIS:2},
   ai:5,
@@ -576,7 +592,7 @@ const CAREERS = [
 {
   id:"psicologia", e:"🧠", n:"Psicología y Consejería", cl:"mente", blood:0,
   tag:"Ayudar a las personas con su salud mental, sus emociones y su conducta.",
-  prob:["¿Por qué una persona sigue haciendo algo que sabe que le hace daño?","¿Cómo ayudas a alguien con mucha ansiedad a sentirse mejor?"],
+  cards:[{e:"🧠",t:"Por qué hacemos lo que hacemos",s:"Aunque sepamos que nos hace daño."},{e:"😟",t:"Calmar la ansiedad",s:"Ayudar a alguien a sentirse mejor."},{e:"💬",t:"Cómo piensa la gente",s:"Emociones, decisiones y conducta."}],
   dia:"Ves pacientes en tu oficina, escuchas, evalúas y diseñas con ellos un plan de tratamiento.",
   v:{R:0,I:2,A:1,S:3,E:0,C:0,TEC:0,SAL:2,VIS:0,FIS:0},
   ai:4,
@@ -598,7 +614,7 @@ const CAREERS = [
 {
   id:"derecho", e:"⚖️", n:"Derecho (abogado)", cl:"mente", blood:0,
   tag:"Defender, negociar y asesorar a personas y empresas sobre las leyes.",
-  prob:["Dos personas cuentan versiones distintas de lo que pasó: ¿cómo demuestras la verdad?","¿Cómo escribirías una regla justa que nadie pueda usar para hacer trampa?"],
+  cards:[{e:"⚖️",t:"Demostrar la verdad",s:"Cuando dos personas cuentan versiones distintas."},{e:"📜",t:"Reglas justas sin trampas",s:"Que nadie pueda abusar de ellas."},{e:"🤝",t:"Defender a alguien acusado injustamente",s:"Usar las leyes a su favor."}],
   dia:"Te reúnes con un cliente, preparas su caso y lo defiendes en el tribunal o negocias un acuerdo.",
   v:{R:0,I:2,A:0,S:2,E:3,C:2,TEC:0,SAL:0,VIS:0,FIS:0},
   ai:3,
@@ -623,14 +639,15 @@ const CAREER_BY_ID = Object.fromEntries(CAREERS.map(c=>[c.id,c]));
    p: puntos al perfil · c: puntos directos a carreras · f: datos (matemáticas, años, inglés, etc.) */
 /* ---------- Evaluación por PROBLEMAS ----------
    La pregunta clave no es "¿cómo es el trabajo día a día?", sino "¿qué problemas te da curiosidad resolver?".
-   Parte 1: 2 problemas por carrera (36) + 2 repetidos para revisar consistencia (escala de 5 puntos).
+   Parte 1: tarjetas que deslizas (3 por carrera = 54) + 2 repetidas para revisar consistencia.
    Parte 2: 6 preguntas sobre tu situación.
    Parte 3: Duelos: tus 4 mejores carreras compiten 1 contra 1 con su problema favorito (6 duelos).
    Solo se incluyen carreras que pagan bien y que la IA no puede automatizar fácilmente (misma regla para todas). */
-const SECTIONS = {1:"Parte 1 · Problemas", 3:"Parte 2 · Tu situación", 4:"Parte 3 · Duelos"};
-const PAGE_PROMPT = {1:"¿Te gustaría resolver este problema?"};
-/* Escala de 5 puntos (como el O*NET Interest Profiler del Gobierno de EE.UU.). valor = TOP − posición */
-const SCALE = [{e:"😍",t:"Me encanta"},{e:"🙂",t:"Me gusta"},{e:"🤷",t:"No estoy seguro"},{e:"🙁",t:"No me gusta"},{e:"😣",t:"No me gusta nada"}];
+const SECTIONS = {1:"Parte 1 · Tarjetas", 3:"Parte 2 · Tu situación", 4:"Parte 3 · Duelos"};
+const PAGE_PROMPT = {1:"¿Te da curiosidad?"};
+/* Respuesta por tarjeta (de mayor a menor). Deslizar: → me interesa · ← no me interesa · ↑ me encanta */
+const CARD_SCALE = [{e:"⭐",t:"¡Me encanta!",k:"up"},{e:"❤️",t:"Me interesa",k:"right"},{e:"✖️",t:"No me interesa",k:"left"}];
+const SCALE = CARD_SCALE;
 const TOP = SCALE.length - 1;
 const CLUSTERS = {
   maq:   {e:"⚙️", n:"Máquinas, robots y energía"},
@@ -640,16 +657,17 @@ const CLUSTERS = {
   salud: {e:"🩺", n:"El cuerpo y la salud"},
   mente: {e:"🧠", n:"La mente y la sociedad"}
 };
-/* Orden de los problemas: mezclado para que no salgan juntas las carreras parecidas */
+/* Orden de las tarjetas: mezclado para que no salgan juntas las carreras parecidas */
 const ROUND1 = ["robotica","medicina","arquitectura","ciberseguridad","quimica","psicologia","electrica","odontologia","civil","ing_computadoras","farmacia","aviacion","derecho","mecanica","terapias","industrial","optometria","enfermeria"];
 const ROUND2 = ["enfermeria","civil","ing_computadoras","farmacia","mecanica","derecho","robotica","optometria","industrial","psicologia","aviacion","ciberseguridad","terapias","quimica","arquitectura","medicina","electrica","odontologia"];
+const ROUND3 = ["optometria","ciberseguridad","quimica","robotica","enfermeria","arquitectura","medicina","aviacion","ing_computadoras","terapias","civil","derecho","mecanica","farmacia","electrica","psicologia","industrial","odontologia"];
 const ITEMS = [];
-ROUND1.forEach(id=>ITEMS.push({id:id+"_1", c:id, t:CAREER_BY_ID[id].prob[0]}));
-ROUND2.forEach((id,i)=>{
-  ITEMS.push({id:id+"_2", c:id, t:CAREER_BY_ID[id].prob[1]});
-  if (i === 5)  ITEMS.push({id:"x1", dup:"mecanica_1", t:"¿Cómo funciona por dentro el motor de un carro, y cómo lo harías más eficiente?"});
-  if (i === 14) ITEMS.push({id:"x2", dup:"medicina_1", t:"¿Cómo averiguas qué enfermedad causa los síntomas de un paciente?"});
-});
+[ROUND1,ROUND2,ROUND3].forEach((round,r)=>round.forEach((id,i)=>{
+  const k = CAREER_BY_ID[id].cards[r];
+  ITEMS.push({id:id+"_"+(r+1), c:id, e:k.e, t:k.t, s:k.s});
+  if (r === 1 && i === 8) ITEMS.push({id:"x1", dup:"mecanica_1", e:"🔧", t:"El motor de un carro por dentro", s:"Cómo funciona y cómo mejorarlo."});
+  if (r === 2 && i === 8) ITEMS.push({id:"x2", dup:"medicina_1", e:"🔎", t:"Averiguar la causa de unos síntomas", s:"Como un detective de la salud."});
+}));
 
 const SITUATION = [
 {id:"mate", t:"Sé honesto: ¿cómo te va con las matemáticas?", opts:[
@@ -687,7 +705,7 @@ const SITUATION = [
 
 const PAGE_SIZE = 6;
 const QUESTIONS = [];
-ITEMS.forEach((it,i)=>QUESTIONS.push({id:"q_"+it.id, sec:1, pg:"p1_"+Math.floor(i/PAGE_SIZE), likert:true, t:it.t, c:it.c||null, dup:it.dup?"q_"+it.dup:null, opts:SCALE}));
+ITEMS.forEach(it=>QUESTIONS.push({id:"q_"+it.id, sec:1, pg:"p1", card:true, likert:true, e:it.e, t:it.t, s:it.s, c:it.c||null, dup:it.dup?"q_"+it.dup:null, opts:SCALE}));
 SITUATION.forEach(q=>QUESTIONS.push(Object.assign({sec:3, pg:"p3_"+q.id}, q)));
 const BASE_QUESTIONS = QUESTIONS.slice();
 /* Duelos: una pregunta posible por cada par de carreras; solo se muestran los pares de tus 4 candidatas */
@@ -727,11 +745,11 @@ function duelCandidates(ans){
   return ids;
 }
 function duelPairs(ans){ const c = duelCandidates(ans); return c.length < N_DUEL ? [] : DUEL_ORDER.map(([i,j])=>[c[i],c[j]]); }
-/* El problema favorito de una carrera (el que calificaste más alto; si empatan, el primero) */
-function bestProblem(ans, id){
+/* La tarjeta favorita de una carrera (la que calificaste más alto; si empatan, la primera) */
+function bestCard(ans, id){
   let best = null, bv = -1;
   BASE_QUESTIONS.forEach(q=>{ if (q.c !== id) return; const s = (ans||{})[q.id]; const v = (s && s.length) ? TOP - s[0] : -0.5; if (v > bv){ bv = v; best = q; } });
-  return best ? best.t : "";
+  return best;
 }
 function rating(ans, qid){ const s = (ans||{})[qid]; return (s && s.length) ? (TOP - s[0]) : null; }
 /* Si el BLS no publica el salario de PR, se estima con la misma regla conservadora para todas:
@@ -759,7 +777,7 @@ function fitLabel(x){
   if (x >= .35) return "Media";
   return "Baja";
 }
-const INCONSISTENT_DIFF = .75;   // 3+ puntos de diferencia en la escala de 5
+const INCONSISTENT_DIFF = .75;   // respuestas opuestas en una tarjeta y su repetida
 
 function evaluate(ans, baseOnly){
   ans = ans || {};
@@ -780,13 +798,13 @@ function evaluate(ans, baseOnly){
       wins[w] = (wins[w]||0) + 1; played[a] = (played[a]||0) + 1; played[b] = (played[b]||0) + 1;
       // ¿escogió un problema que había calificado mucho más bajo que el otro?
       const best = id => Math.max(...BASE_QUESTIONS.filter(x=>x.c===id).map(x=>rating(ans,x.id) ?? -1));
-      if (best(l) - best(w) >= 3) contradictions++;
+      if (best(l) - best(w) >= Math.ceil(.75*TOP)) contradictions++;
     } else {
       const o = q.opts[sel[0]]; if (o.f) Object.assign(f, o.f);
     }
   }
   const curiosity = {}, best = {};
-  CAREERS.forEach(c=>{ curiosity[c.id] = cnt[c.id] ? sum[c.id]/cnt[c.id] : .5; best[c.id] = bestProblem(ans, c.id); });
+  CAREERS.forEach(c=>{ curiosity[c.id] = cnt[c.id] ? sum[c.id]/cnt[c.id] : .5; best[c.id] = bestCard(ans, c.id); });
   const cluster = {};
   Object.keys(CLUSTERS).forEach(k=>{ const ids = CAREERS.filter(c=>c.cl===k).map(c=>c.id); cluster[k] = ids.reduce((a,id)=>a+curiosity[id],0)/ids.length; });
   const inconsistent = (diffs.length >= 2 && diffs.every(x=>x >= INCONSISTENT_DIFF)) || contradictions >= 2;
@@ -841,9 +859,9 @@ function evaluate(ans, baseOnly){
 }
 
 /* Qué tan claros son tus resultados (señal para ti). Calibrado con simulaciones de estudiantes que repiten el test:
-   "Muy claros" → el #1 se repite ~80% de las veces y sigue en el top 3 ~100%;
-   "Claros" → el #1 sigue en el top 3 ~91%; "Parejos" → ~87%. */
-const CLARITY = {cgap:.20};
+   "Muy claros" → el #1 se repite ~82% de las veces y sigue en el top 3 ~94%;
+   "Claros" → el #1 sigue en el top 3 ~86%; "Parejos" → ~76%. */
+const CLARITY = {cgap:.15};
 function clarity(R){
   if (R.inconsistent) return {lvl:0, t:"Revisa tus respuestas", d:"Algunas respuestas se contradicen (preguntas casi iguales con respuestas muy distintas, o duelos que no cuadran con tus calificaciones). Repite el test con calma otro día y compara."};
   const won = R.duelsDone && R.top[0].wins === 3;
@@ -854,7 +872,7 @@ function clarity(R){
 
 function reasonsFor(r, R){
   const c = r.c, out = [];
-  if (r.curiosity >= .7 && R.best[c.id]) out.push("Te dio curiosidad: «" + R.best[c.id] + "»");
+  if (r.curiosity >= .6 && R.best[c.id]) out.push("Te dio curiosidad: «" + R.best[c.id].e + " " + R.best[c.id].t + "»");
   if (r.played) out.push("Ganó " + r.wins + " de " + r.played + " duelos contra tus otras opciones");
   if (c.ai >= 4) out.push("Es de las carreras más protegidas contra la IA");
   if (R.f.reloc === 0 && c.pay.pr != null && c.pay.pr >= 60000) out.push("Paga bien sin tener que irte de Puerto Rico");
@@ -885,7 +903,7 @@ function decodeAns(code){
 const UPR_DEADLINE = new Date(2027, 0, 29, 23, 59, 59);
 
 if (typeof module !== "undefined" && module.exports){
-  module.exports = {CONFIG, CAREERS, CAREER_BY_ID, SCHOOLS, QUESTIONS, BASE_QUESTIONS, Q_BY_ID, ITEMS, SITUATION, CLUSTERS, N_DUEL, duelCandidates, duelPairs, bestProblem, evaluate, clarity, CLARITY, reasonsFor, visibleQuestions, pagesOf, encodeAns, decodeAns, moneyScore, growthScore, aiLabel, prPay, TOP, UPR_DEADLINE};
+  module.exports = {CONFIG, CAREERS, CAREER_BY_ID, SCHOOLS, QUESTIONS, BASE_QUESTIONS, Q_BY_ID, ITEMS, SITUATION, CLUSTERS, N_DUEL, duelCandidates, duelPairs, bestCard, evaluate, clarity, CLARITY, reasonsFor, visibleQuestions, pagesOf, encodeAns, decodeAns, moneyScore, growthScore, aiLabel, prPay, TOP, UPR_DEADLINE};
 }
 </script>
 
@@ -893,7 +911,7 @@ if (typeof module !== "undefined" && module.exports){
 (function(){
 if (typeof document === "undefined") return;
 const app = document.getElementById("app");
-const KEY = "queEstudio.v3";   // v3: evaluación por problemas (las respuestas de versiones anteriores no se mezclan)
+const KEY = "queEstudio.v4";   // v4: tarjetas (las respuestas de versiones anteriores no se mezclan)
 const params = new URLSearchParams(location.search);
 const PARA = (params.get("para") || CONFIG.para || "").trim().slice(0,40);
 const DE   = (params.get("de")   || CONFIG.de   || "").trim().slice(0,40);
@@ -941,7 +959,7 @@ function drawIntro(){
     <div style="font-size:2.6rem">🎓</div>
     <h1>¿Qué estudio?</h1>
     <p>${hola} ${quien} preparó esto para ayudarte a escoger qué estudiar.</p>
-    <p class="muted small">⏱️ ~7 minutos · un toque por respuesta<br>🔒 Todo se queda en tu teléfono.</p>
+    <p class="muted small">⏱️ ~5 minutos · deslizas tarjetas<br>🔒 Todo se queda en tu teléfono.</p>
     ${state.done ? `<button class="btn light" data-act="results">📋 Ver mis resultados</button>
                     <button class="btn secondary" data-act="restart" style="background:rgba(255,255,255,.18);color:#fff">🔁 Hacer el test otra vez</button>`
       : started ? `<button class="btn light" data-act="continue">▶️ Continuar (paso ${Math.min(state.idx+1, pages.length)} de ${pages.length})</button>
@@ -949,7 +967,7 @@ function drawIntro(){
       : `<button class="btn light" data-act="start">Empezar →</button>`}
   </div>
   <div class="card">
-    <p>🧩 No pienses en cómo es el trabajo día a día. Piensa en <b>qué problemas te da curiosidad resolver</b>. Esa es la mejor pista de qué estudiar.</p>
+    <p>🧩 No pienses en cómo es el trabajo día a día. Desliza tarjetas según <b>qué problemas te dan curiosidad</b>. Esa es la mejor pista de qué estudiar.</p>
     <p class="small">Vas a recibir tus <b>mejores carreras</b>, cuánto <b>pagan</b> y <b>dónde estudiarlas</b> cerca de ti. Solo incluye carreras que pagan bien y que la IA no puede automatizar fácilmente.</p>
   </div>
   <button class="btn secondary" data-act="explore">📚 Ver todas las carreras</button>
@@ -966,6 +984,21 @@ function drawQuiz(){
   <div class="topbar"><button class="link" data-act="prev">← Atrás</button><span class="small muted">Paso ${i+1} de ${pages.length}</span></div>
   <div class="progress"><div id="prog" style="width:${Math.round(doneQ/totalQ*100)}%"></div></div>
   <div class="sec">${esc(SECTIONS[pg.sec])}</div>`;
+  if (pg.qs[0].card){
+    const qs = pg.qs, ci = clampIdx(state.ci||0, qs.length), q = qs[ci], sel = (state.ans[q.id]||[])[0];
+    return head + `
+  <div class="q">${esc(PAGE_PROMPT[1])}</div>
+  <p class="small muted">${ci===0 ? "Desliza → si te da curiosidad, ← si no, ↑ si te encanta. No lo pienses mucho: tu primera reacción es la mejor." : `Tarjeta ${ci+1} de ${qs.length}`}</p>
+  <div class="deck"><div class="swipe" id="swipe" role="group" aria-label="${esc(q.t)}">
+    <span class="sw-hint left">✖️</span><span class="sw-hint up">⭐</span><span class="sw-hint right">❤️</span>
+    <div class="sw-e">${q.e}</div><div class="sw-t">${esc(q.t)}</div><div class="sw-s">${esc(q.s)}</div>
+  </div></div>
+  <div class="sw-btns">
+    <button class="swb ${sel===2?"sel":""}" data-card="2" aria-label="No me interesa">✖️<span>No</span></button>
+    <button class="swb ${sel===0?"sel":""}" data-card="0" aria-label="¡Me encanta!">⭐<span>¡Me encanta!</span></button>
+    <button class="swb ${sel===1?"sel":""}" data-card="1" aria-label="Me interesa">❤️<span>Me interesa</span></button>
+  </div>`;
+  }
   if (pg.qs[0].likert){
     const complete = pg.qs.every(q=>(state.ans[q.id]||[]).length);
     return head + `
@@ -979,9 +1012,9 @@ function drawQuiz(){
     const pairs = duelPairs(state.ans), k = pairs.findIndex(p=>p[0]===q.duel[0] && p[1]===q.duel[1]);
     const order = k % 2 ? [1,0] : [0,1];
     return head + `
-  <div class="q">¿Cuál de estos dos problemas preferirías resolver?</div>
+  <div class="q">¿Cuál de estos dos te da más curiosidad?</div>
   <p class="small muted">Si solo pudieras trabajar en uno durante un año. Duelo ${k+1} de ${pairs.length}.</p>
-  ${order.map(j=>`<button class="opt duel ${sel.includes(j)?"sel":""}" data-opt="${j}" aria-pressed="${sel.includes(j)}"><span>${esc(bestProblem(state.ans, q.duel[j]))}</span><span class="chk">✓</span></button>`).join(`<div class="vs">o</div>`)}`;
+  ${order.map(j=>{ const b = bestCard(state.ans, q.duel[j]) || {e:"",t:"",s:""}; return `<button class="opt duel ${sel.includes(j)?"sel":""}" data-opt="${j}" aria-pressed="${sel.includes(j)}"><span><span class="duel-e">${b.e}</span><b>${esc(b.t)}</b><br><span class="small muted">${esc(b.s)}</span></span><span class="chk">✓</span></button>`; }).join(`<div class="vs">o</div>`)}`;
   }
   return head + `
   <div class="q">${esc(q.t)}</div>
@@ -1083,7 +1116,7 @@ function breakdownHTML(r, R){
   const pc = x => Math.round(x*100);
   const row = (lab, x, note) => `<div class="hrow small"><b>${lab}: ${pc(x)}%</b> <span class="muted">${note}</span><div class="bar"><div style="width:${pc(clamp(x,0,1))}%"></div></div></div>`;
   return `
-    ${row("🧩 Curiosidad", r.curiosity, "— promedio de los 2 problemas de esta carrera")}
+    ${row("🧩 Curiosidad", r.curiosity, "— tus respuestas a las 3 tarjetas de esta carrera")}
     ${r.played ? `<p class="small">⚔️ <b>Duelos:</b> ganó ${r.wins} de ${r.played}. Los duelos deciden el orden entre tus 4 mejores.</p>` : ""}
     ${row("🔮 Futuro", r.future01, "— protección contra la IA y crecimiento de empleos (BLS)")}
     ${row("💵 Dinero", r.money01, R.f.reloc===0 ? "— salario en PR" : "— salario en PR y EE.UU.")}
@@ -1196,7 +1229,7 @@ function drawResults(){
   ${clarityHTML(R)}
   ${profileHTML(R)}
   <div class="card small">
-    <b>Cómo leer las tarjetas:</b><br>🧩 <b>Curiosidad</b> = cuánto te gustaron los problemas de esa carrera · 🛡️ <b>Contra la IA</b> = qué tan difícil es que la IA reemplace este trabajo (según varios estudios, con la misma regla para todas) · 💵 <b>Salario</b> = mediana anual (BLS, mayo 2025) · 📊 <b>Cómo se calculó</b> = el desglose de la puntuación. Toca cada sección (+) para ver más.
+    <b>Cómo leer las tarjetas:</b><br>🧩 <b>Curiosidad</b> = cómo respondiste a las tarjetas de esa carrera · 🛡️ <b>Contra la IA</b> = qué tan difícil es que la IA reemplace este trabajo (según varios estudios, con la misma regla para todas) · 💵 <b>Salario</b> = mediana anual (BLS, mayo 2025) · 📊 <b>Cómo se calculó</b> = el desglose de la puntuación. Toca cada sección (+) para ver más.
   </div>
   <h2>🏆 Tus 3 mejores opciones</h2>
   ${R.top.map((r,i)=>careerCard(r, R, {rank:i+1, open:i===0, openSchools:i===0})).join("")}
@@ -1258,11 +1291,11 @@ function sourcesHTML(){
   return `
   <details class="card" style="padding:16px 18px"><summary>🧪 Cómo funciona este test</summary><div class="small">
     <ul>
-      <li><b>Problemas, no tareas:</b> en vez de preguntarte cómo es el trabajo día a día, el test te muestra 2 problemas reales de cada carrera y mide cuánta curiosidad te dan.</li>
+      <li><b>Tarjetas, no tareas:</b> en vez de preguntarte cómo es el trabajo día a día, deslizas 54 tarjetas con problemas reales (3 por carrera) según la curiosidad que te dan. Tu primera reacción es la mejor señal.</li>
       <li><b>Solo carreras que valen la pena:</b> riesgo de IA medio o menor, buen salario (mediana en PR de $55,000+ o en EE.UU. de $90,000+) y un programa universitario en PR. La misma regla para todas.</li>
-      <li><b>Duelos:</b> tus 4 mejores carreras compiten 1 contra 1 con su problema favorito. Ver solo los problemas (sin el nombre de la carrera) evita que escojas por el nombre o por lo que otros esperan.</li>
+      <li><b>Duelos:</b> tus 4 mejores carreras compiten 1 contra 1 con tu tarjeta favorita de cada una. Ver solo las tarjetas (sin el nombre de la carrera) evita que escojas por el nombre o por lo que otros esperan.</li>
       <li><b>Futuro y dinero:</b> protección contra la IA, crecimiento de empleos y salarios (BLS). Solo pesan si la carrera te da curiosidad.</li>
-      <li><b>Consistencia:</b> 2 problemas se repiten con otras palabras, y el test revisa si tus duelos cuadran con tus calificaciones.</li>
+      <li><b>Consistencia:</b> 2 tarjetas se repiten con otras palabras, y el test revisa si tus duelos cuadran con tus tarjetas.</li>
     </ul>
   </div></details>
   <details class="card" style="padding:16px 18px"><summary>📘 ¿Qué significan las siglas?</summary><div class="small">
@@ -1303,16 +1336,22 @@ function bind(){
   app.querySelectorAll("[data-act]").forEach(el=>el.addEventListener("click", onAct));
   app.querySelectorAll("[data-opt]").forEach(el=>el.addEventListener("click", onOpt));
   app.querySelectorAll("[data-lik]").forEach(el=>el.addEventListener("click", onLik));
+  app.querySelectorAll("[data-card]").forEach(el=>el.addEventListener("click", e=>answerCard(+e.currentTarget.getAttribute("data-card"))));
+  const sw = document.getElementById("swipe"); if (sw) bindSwipe(sw);
   const s = document.getElementById("sort");
   if (s) s.addEventListener("change", ()=>{ view = Object.assign({}, view, {sort:s.value}); try{history.replaceState(view,"");}catch(e){} draw(); });
 }
 function onAct(e){
   const act = e.currentTarget.getAttribute("data-act");
   if (act === "start"){ state.idx = 0; state.aid = state.aid || Date.now(); save(); go({v:"quiz", i:0}); }
-  else if (act === "continue"){ state.idx = clampIdx(state.idx, pagesOf(state.ans).length); go({v:"quiz", i:state.idx}); }
+  else if (act === "continue"){
+    const pages = pagesOf(state.ans); state.idx = clampIdx(state.idx, pages.length);
+    const pg = pages[state.idx]; if (pg && pg.qs[0].card){ const u = pg.qs.findIndex(q=>!(state.ans[q.id]||[]).length); state.ci = u < 0 ? pg.qs.length-1 : u; }
+    go({v:"quiz", i:state.idx});
+  }
   else if (act === "clearhist"){ try { localStorage.removeItem(HKEY); } catch(e){} draw(); }
   else if (act === "restart"){
-    state = {ans:{}, idx:0, done:false, aid:Date.now()}; save();
+    state = {ans:{}, idx:0, ci:0, done:false, aid:Date.now()}; save();
     if (SHARED){ location.href = location.pathname + (PARA||DE||TEL ? "?" + new URLSearchParams(Object.fromEntries([["para",PARA],["de",DE],["tel",TEL]].filter(x=>x[1]))).toString() : ""); return; }
     go({v:"quiz", i:0});
   }
@@ -1320,6 +1359,8 @@ function onAct(e){
   else if (act === "explore") go({v:"explore", sort: state.done ? "tu" : "ia"});
   else if (act === "back"){ if (depth > 0) history.back(); else go({v: SHARED ? "shared" : "intro"}); }
   else if (act === "prev"){
+    const {pages, i} = currentPage();
+    if (pages[i] && pages[i].qs[0].card && (state.ci||0) > 0){ state.ci--; save(); draw(); return; }
     if (depth > 0) history.back();
     else if (state.idx > 0){ state.idx--; save(); view = {v:"quiz", i:state.idx}; try{history.replaceState(view,"");}catch(e){} draw(); }
     else go({v:"intro"});
@@ -1363,8 +1404,48 @@ function advance(){
   if (i < pages.length-1){ state.idx = i+1; save(); go({v:"quiz", i:state.idx}); }
   else { state.done = true; save(); recordAttempt(); go({v:"results"}); }
 }
+/* ---------- Tarjetas que se deslizan ---------- */
+let cardBusy = false;
+function answerCard(k){
+  if (cardBusy) return;
+  const {pages, i} = currentPage(), pg = pages[i];
+  if (!pg || !pg.qs[0].card) return;
+  const ci = clampIdx(state.ci||0, pg.qs.length), q = pg.qs[ci];
+  state.ans[q.id] = [k]; save();
+  const el = document.getElementById("swipe");
+  cardBusy = true;
+  if (el){ el.classList.remove("drag"); el.style.transform = ""; el.classList.add(k===0 ? "out-up" : k===1 ? "out-right" : "out-left"); }
+  setTimeout(()=>{
+    cardBusy = false;
+    if (ci < pg.qs.length-1){ state.ci = ci+1; save(); draw(); }
+    else advance();
+  }, 190);
+}
+function bindSwipe(el){
+  let x0=0, y0=0, dx=0, dy=0, down=false;
+  const hint = (c,o)=>{ const h = el.querySelector(".sw-hint."+c); if (h) h.style.opacity = o; };
+  el.addEventListener("pointerdown", e=>{ down = true; x0 = e.clientX; y0 = e.clientY; dx = dy = 0; el.classList.add("drag"); try { el.setPointerCapture(e.pointerId); } catch(_){} });
+  el.addEventListener("pointermove", e=>{
+    if (!down) return;
+    dx = e.clientX - x0; dy = e.clientY - y0;
+    el.style.transform = `translate(${dx}px,${Math.min(dy,0)}px) rotate(${dx/18}deg)`;
+    hint("right", clamp(dx/90,0,1)); hint("left", clamp(-dx/90,0,1)); hint("up", Math.abs(dx) < 60 ? clamp(-dy/90,0,1) : 0);
+  });
+  const end = ()=>{
+    if (!down) return; down = false; el.classList.remove("drag");
+    if (dy < -90 && Math.abs(dx) < 80) answerCard(0);
+    else if (dx > 90) answerCard(1);
+    else if (dx < -90) answerCard(2);
+    else { el.style.transform = ""; ["left","right","up"].forEach(c=>hint(c,0)); }
+  };
+  el.addEventListener("pointerup", end); el.addEventListener("pointercancel", end);
+}
+document.addEventListener("keydown", e=>{
+  if (view.v !== "quiz" || !document.getElementById("swipe")) return;
+  if (e.key === "ArrowRight") answerCard(1); else if (e.key === "ArrowLeft") answerCard(2); else if (e.key === "ArrowUp"){ e.preventDefault(); answerCard(0); }
+});
 /* ---------- Historial de intentos (solo en este teléfono) ---------- */
-const HKEY = "queEstudio.hist3";
+const HKEY = "queEstudio.hist4";
 function loadHist(){ try { return JSON.parse(localStorage.getItem(HKEY)) || []; } catch(e){ return []; } }
 function recordAttempt(){
   if (!state.done) return;
