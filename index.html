@@ -101,13 +101,14 @@ select{font:inherit;padding:11px;border-radius:12px;border:1px solid var(--line)
 .sw-t{font-size:1.45rem;font-weight:800;margin-top:14px;line-height:1.2}
 .sw-s{color:var(--muted);margin-top:8px;font-size:1rem}
 .sw-hint{position:absolute;top:14px;font-size:2.2rem;opacity:0;transition:opacity .1s}
-.sw-hint.left{left:18px}.sw-hint.right{right:18px}.sw-hint.up{left:50%;transform:translateX(-50%)}
+.sw-hint.left{left:18px}.sw-hint.right{right:18px}.sw-hint.up{left:50%;transform:translateX(-50%)}.sw-hint.down{top:auto;bottom:12px;left:50%;transform:translateX(-50%)}
 .swipe.out-left{transform:translateX(-150%) rotate(-18deg);opacity:0}
 .swipe.out-right{transform:translateX(150%) rotate(18deg);opacity:0}
 .swipe.out-up{transform:translateY(-150%);opacity:0}
-.sw-btns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:12px}
+.swipe.out-down{transform:translateY(150%);opacity:0}
+.sw-btns{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:12px}
 .swb{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:10px 4px;font:inherit;font-size:1.7rem;line-height:1.1;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.swb span{font-size:.78rem;font-weight:700}
+.swb span{font-size:.72rem;font-weight:700;line-height:1.15}
 .swb.sel{border-color:var(--brand);background:var(--soft)}
 .duel-e{font-size:1.8rem;display:block;margin-bottom:4px}
 .opt.duel{padding:18px 16px;font-size:1.05rem;line-height:1.4;min-height:84px}
@@ -645,8 +646,9 @@ const CAREER_BY_ID = Object.fromEntries(CAREERS.map(c=>[c.id,c]));
    Solo se incluyen carreras que pagan bien y que la IA no puede automatizar fácilmente (misma regla para todas). */
 const SECTIONS = {1:"Parte 1 · Tarjetas", 3:"Parte 2 · Tu situación", 4:"Parte 3 · Duelos"};
 const PAGE_PROMPT = {1:"¿Te da curiosidad?"};
-/* Respuesta por tarjeta (de mayor a menor). Deslizar: → me interesa · ← no me interesa · ↑ me encanta */
-const CARD_SCALE = [{e:"⭐",t:"¡Me encanta!",k:"up"},{e:"❤️",t:"Me interesa",k:"right"},{e:"✖️",t:"No me interesa",k:"left"}];
+/* Respuesta por tarjeta: 4 niveles graduales (de mayor a menor), para que las opciones no sean extremos opuestos.
+   Atajos al deslizar: ↑ me encanta · → me interesa · ↓ un poco · ← no me interesa */
+const CARD_SCALE = [{e:"😍",t:"¡Me encanta!",k:"up"},{e:"🙂",t:"Me interesa",k:"right"},{e:"😐",t:"Un poco",k:"down"},{e:"🙁",t:"No me interesa",k:"left"}];
 const SCALE = CARD_SCALE;
 const TOP = SCALE.length - 1;
 const CLUSTERS = {
@@ -859,9 +861,9 @@ function evaluate(ans, baseOnly){
 }
 
 /* Qué tan claros son tus resultados (señal para ti). Calibrado con simulaciones de estudiantes que repiten el test:
-   "Muy claros" → el #1 se repite ~82% de las veces y sigue en el top 3 ~94%;
-   "Claros" → el #1 sigue en el top 3 ~86%; "Parejos" → ~76%. */
-const CLARITY = {cgap:.15};
+   "Muy claros" → el #1 se repite ~81% de las veces y sigue en el top 3 ~97%;
+   "Claros" → el #1 sigue en el top 3 ~89%; "Parejos" → ~80%. */
+const CLARITY = {cgap:.08};
 function clarity(R){
   if (R.inconsistent) return {lvl:0, t:"Revisa tus respuestas", d:"Algunas respuestas se contradicen (preguntas casi iguales con respuestas muy distintas, o duelos que no cuadran con tus calificaciones). Repite el test con calma otro día y compara."};
   const won = R.duelsDone && R.top[0].wins === 3;
@@ -911,7 +913,7 @@ if (typeof module !== "undefined" && module.exports){
 (function(){
 if (typeof document === "undefined") return;
 const app = document.getElementById("app");
-const KEY = "queEstudio.v4";   // v4: tarjetas (las respuestas de versiones anteriores no se mezclan)
+const KEY = "queEstudio.v5";   // v5: tarjetas con 4 niveles (las respuestas de versiones anteriores no se mezclan)
 const params = new URLSearchParams(location.search);
 const PARA = (params.get("para") || CONFIG.para || "").trim().slice(0,40);
 const DE   = (params.get("de")   || CONFIG.de   || "").trim().slice(0,40);
@@ -988,15 +990,13 @@ function drawQuiz(){
     const qs = pg.qs, ci = clampIdx(state.ci||0, qs.length), q = qs[ci], sel = (state.ans[q.id]||[])[0];
     return head + `
   <div class="q">${esc(PAGE_PROMPT[1])}</div>
-  <p class="small muted">${ci===0 ? "Desliza → si te da curiosidad, ← si no, ↑ si te encanta. No lo pienses mucho: tu primera reacción es la mejor." : `Tarjeta ${ci+1} de ${qs.length}`}</p>
+  <p class="small muted">${ci===0 ? "Toca cuánta curiosidad te da (o desliza: → me interesa, ← no, ↑ me encanta, ↓ un poco). No lo pienses mucho: tu primera reacción es la mejor." : `Tarjeta ${ci+1} de ${qs.length}`}</p>
   <div class="deck"><div class="swipe" id="swipe" role="group" aria-label="${esc(q.t)}">
-    <span class="sw-hint left">✖️</span><span class="sw-hint up">⭐</span><span class="sw-hint right">❤️</span>
+    <span class="sw-hint left">🙁</span><span class="sw-hint up">😍</span><span class="sw-hint right">🙂</span><span class="sw-hint down">😐</span>
     <div class="sw-e">${q.e}</div><div class="sw-t">${esc(q.t)}</div><div class="sw-s">${esc(q.s)}</div>
   </div></div>
   <div class="sw-btns">
-    <button class="swb ${sel===2?"sel":""}" data-card="2" aria-label="No me interesa">✖️<span>No</span></button>
-    <button class="swb ${sel===0?"sel":""}" data-card="0" aria-label="¡Me encanta!">⭐<span>¡Me encanta!</span></button>
-    <button class="swb ${sel===1?"sel":""}" data-card="1" aria-label="Me interesa">❤️<span>Me interesa</span></button>
+    ${[3,2,1,0].map(k=>`<button class="swb ${sel===k?"sel":""}" data-card="${k}" aria-label="${esc(SCALE[k].t)}">${SCALE[k].e}<span>${esc(SCALE[k].t)}</span></button>`).join("")}
   </div>`;
   }
   if (pg.qs[0].likert){
@@ -1291,7 +1291,7 @@ function sourcesHTML(){
   return `
   <details class="card" style="padding:16px 18px"><summary>🧪 Cómo funciona este test</summary><div class="small">
     <ul>
-      <li><b>Tarjetas, no tareas:</b> en vez de preguntarte cómo es el trabajo día a día, deslizas 54 tarjetas con problemas reales (3 por carrera) según la curiosidad que te dan. Tu primera reacción es la mejor señal.</li>
+      <li><b>Tarjetas, no tareas:</b> en vez de preguntarte cómo es el trabajo día a día, calificas 54 tarjetas con problemas reales (3 por carrera) en 4 niveles, de "No me interesa" a "¡Me encanta!", según la curiosidad que te dan. Tu primera reacción es la mejor señal.</li>
       <li><b>Solo carreras que valen la pena:</b> riesgo de IA medio o menor, buen salario (mediana en PR de $55,000+ o en EE.UU. de $90,000+) y un programa universitario en PR. La misma regla para todas.</li>
       <li><b>Duelos:</b> tus 4 mejores carreras compiten 1 contra 1 con tu tarjeta favorita de cada una. Ver solo las tarjetas (sin el nombre de la carrera) evita que escojas por el nombre o por lo que otros esperan.</li>
       <li><b>Futuro y dinero:</b> protección contra la IA, crecimiento de empleos y salarios (BLS). Solo pesan si la carrera te da curiosidad.</li>
@@ -1414,7 +1414,7 @@ function answerCard(k){
   state.ans[q.id] = [k]; save();
   const el = document.getElementById("swipe");
   cardBusy = true;
-  if (el){ el.classList.remove("drag"); el.style.transform = ""; el.classList.add(k===0 ? "out-up" : k===1 ? "out-right" : "out-left"); }
+  if (el){ el.classList.remove("drag"); el.style.transform = ""; el.classList.add(["out-up","out-right","out-down","out-left"][k]); }
   setTimeout(()=>{
     cardBusy = false;
     if (ci < pg.qs.length-1){ state.ci = ci+1; save(); draw(); }
@@ -1428,24 +1428,27 @@ function bindSwipe(el){
   el.addEventListener("pointermove", e=>{
     if (!down) return;
     dx = e.clientX - x0; dy = e.clientY - y0;
-    el.style.transform = `translate(${dx}px,${Math.min(dy,0)}px) rotate(${dx/18}deg)`;
-    hint("right", clamp(dx/90,0,1)); hint("left", clamp(-dx/90,0,1)); hint("up", Math.abs(dx) < 60 ? clamp(-dy/90,0,1) : 0);
+    el.style.transform = `translate(${dx}px,${dy}px) rotate(${dx/18}deg)`;
+    const vert = Math.abs(dx) < 60;
+    hint("right", clamp(dx/90,0,1)); hint("left", clamp(-dx/90,0,1)); hint("up", vert ? clamp(-dy/90,0,1) : 0); hint("down", vert ? clamp(dy/90,0,1) : 0);
   });
   const end = ()=>{
     if (!down) return; down = false; el.classList.remove("drag");
     if (dy < -90 && Math.abs(dx) < 80) answerCard(0);
+    else if (dy > 90 && Math.abs(dx) < 80) answerCard(2);
     else if (dx > 90) answerCard(1);
-    else if (dx < -90) answerCard(2);
-    else { el.style.transform = ""; ["left","right","up"].forEach(c=>hint(c,0)); }
+    else if (dx < -90) answerCard(3);
+    else { el.style.transform = ""; ["left","right","up","down"].forEach(c=>hint(c,0)); }
   };
   el.addEventListener("pointerup", end); el.addEventListener("pointercancel", end);
 }
 document.addEventListener("keydown", e=>{
   if (view.v !== "quiz" || !document.getElementById("swipe")) return;
-  if (e.key === "ArrowRight") answerCard(1); else if (e.key === "ArrowLeft") answerCard(2); else if (e.key === "ArrowUp"){ e.preventDefault(); answerCard(0); }
+  if (e.key === "ArrowRight") answerCard(1); else if (e.key === "ArrowLeft") answerCard(3);
+  else if (e.key === "ArrowUp"){ e.preventDefault(); answerCard(0); } else if (e.key === "ArrowDown"){ e.preventDefault(); answerCard(2); }
 });
 /* ---------- Historial de intentos (solo en este teléfono) ---------- */
-const HKEY = "queEstudio.hist4";
+const HKEY = "queEstudio.hist5";
 function loadHist(){ try { return JSON.parse(localStorage.getItem(HKEY)) || []; } catch(e){ return []; } }
 function recordAttempt(){
   if (!state.done) return;
