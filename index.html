@@ -6,7 +6,7 @@
 <title>¿Qué estudio? · Test de carreras para la era de la IA</title>
 <meta name="description" content="Test de carreras para estudiantes de Puerto Rico: lo que te gusta, lo que paga bien y lo que la inteligencia artificial no te va a quitar fácilmente.">
 <meta property="og:title" content="¿Qué estudio? 🎓 Test de carreras">
-<meta property="og:description" content="~5 minutos · deslizas tarjetas. Carreras que te gusten, paguen bien y resistan la IA, con universidades del área metro de Puerto Rico.">
+<meta property="og:description" content="~6 minutos · deslizas tarjetas. Carreras que te gusten, paguen bien y resistan la IA, con universidades del área metro de Puerto Rico.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#2952cc">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
@@ -85,14 +85,6 @@ select{font:inherit;padding:11px;border-radius:12px;border:1px solid var(--line)
 .mini{display:flex;gap:10px;align-items:center}
 .mini .em{font-size:1.5rem}
 .count{font-size:2.3rem;font-weight:800;line-height:1}
-.lik{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0;transition:border-color .15s}
-.lik.done{border-color:var(--brand)}
-.lik-t{display:flex;gap:10px;align-items:flex-start;font-size:1rem;line-height:1.35}
-.lik-e{font-size:1.4rem;line-height:1}
-.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:10px}
-.scale button{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:6px 1px;font:inherit;font-size:.68rem;line-height:1.1;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;text-align:center;min-height:62px;-webkit-tap-highlight-color:transparent}
-.scale button span{font-size:1.3rem;line-height:1.1}
-.scale button.sel{border-color:var(--brand);background:var(--soft);font-weight:800}
 .hrow{margin:8px 0}
 .deck{position:relative;margin:12px 0 8px;height:290px}
 .swipe{position:absolute;inset:0;background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 8px 24px rgba(20,30,60,.13);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 20px;touch-action:none;user-select:none;-webkit-user-select:none;transition:transform .18s ease,opacity .18s ease;cursor:grab}
@@ -195,6 +187,7 @@ const SCHOOLS = {
   uagmg:       {n:"Universidad Ana G. Méndez – Gurabo", t:"Gurabo", z:2, u:"https://uagm.edu"},
   uagmc:       {n:"Universidad Ana G. Méndez – Carolina", t:"Carolina", z:2, u:"https://uagm.edu"},
   lumacollege: {n:"LUMA College for Technical Training", t:"Canóvanas", z:2, u:"https://lumapr.com", x:"Escuela de LUMA, la compañía que opera la red eléctrica (en transición a un nuevo operador por orden del Tribunal Supremo, nov. 2026). Abre convocatorias de aprendices en ciertas fechas."},
+  icpr:        {n:"ICPR Junior College", t:"San Juan (Hato Rey)", z:1, u:"https://www.icprjc.edu"},
   sjbautista:  {n:"San Juan Bautista School of Medicine", t:"Caguas", z:2, u:"https://www.sanjuanbautista.edu"},
   phsu:        {n:"Ponce Health Sciences University", t:"Ponce", z:3, u:"https://phsu.edu", x:"≈1.5 horas desde Bayamón."},
   uprm:        {n:"UPR Mayagüez (RUM)", t:"Mayagüez", z:3, u:"https://www.uprm.edu", x:"≈2–2.5 horas. La escuela de ingeniería más reconocida de PR. Puedes empezar en UPR Bayamón y trasladarte (traslado articulado)."},
@@ -214,6 +207,7 @@ const CAREERS = [
 {
   id:"electrica", e:"⚡", n:"Ingeniería Eléctrica", cl:"maq", blood:0,
   tag:"Diseña y mantiene sistemas de electricidad: la red, placas solares, baterías, hospitales y fábricas.",
+  spec:"Sistemas de potencia (la red eléctrica), energía solar y baterías, protección de subestaciones",
   cards:[{e:"☀️",t:"Luz que nunca se va",s:"Placas solares y baterías para un hospital."},{e:"⚡",t:"El viaje de la electricidad",s:"De la planta hasta tu casa."},{e:"🔋",t:"Guardar energía",s:"Baterías para cuando se va la luz."}],
   dia:"Revisas los planos del sistema solar de un hospital, visitas la obra y firmas que todo cumple con el código.",
   v:{R:2,I:3,A:0,S:0,E:1,C:1,TEC:3,SAL:0,VIS:1,FIS:1},
@@ -237,9 +231,32 @@ const CAREERS = [
   ]
 },
 {
+  id:"liniero", e:"🗼", n:"Celador de Líneas Eléctricas (liniero)", cl:"maq", blood:0,
+  tag:"Instala y repara las líneas eléctricas que llevan la luz a las casas, incluso después de un huracán.",
+  spec:"Líneas de transmisión, subestaciones, trabajo con líneas energizadas",
+  cards:[{e:"🗼",t:"Reparar líneas después de un huracán",s:"Devolverle la luz a un pueblo."},{e:"🦺",t:"Trabajar en las alturas",s:"Postes y torres, con equipo de seguridad."},{e:"🚚",t:"Responder a una emergencia eléctrica",s:"Llegar primero cuando se va la luz."}],
+  dia:"Subes en la canasta de un camión a reparar una línea dañada por la lluvia, trabajas en equipo con reglas de seguridad estrictas y le devuelves la luz a un barrio.",
+  v:{R:3,I:0,A:0,S:1,E:0,C:1,TEC:1,SAL:0,VIS:1,FIS:3},
+  ai:5,
+  aiDo:"Ayudará a detectar averías y a planificar el trabajo.",
+  aiHuman:"Subir a un poste, trabajar con líneas energizadas y reparar daños después de una tormenta es trabajo físico en lugares impredecibles; según varios estudios, es de lo menos expuesto a la IA.",
+  aiUse:"Usa las herramientas digitales para reportar averías, leer planos y estudiar para tus certificaciones.",
+  pay:{occ:"Instaladores y reparadores de líneas eléctricas", pr:77050, us:95320, p90:86810, grow:10.3},
+  payNote:"En PR su mediana es más alta que la de varias ingenierías, sin necesitar bachillerato. Es trabajo exigente y a veces peligroso, con turnos de emergencia.",
+  years:1, yearsTxt:"13 semanas de curso intensivo + ~3.5 años de aprendizaje pagado (7,000 horas) hasta certificarte", math:1.5, eng:1,
+  lic:"Aprendizaje registrado y certificado por el Departamento del Trabajo de EE.UU. (nivel \"journey\": celador completamente certificado).",
+  pr:"LUMA entrena a sus celadores en su propia escuela (LUMA College) en Canóvanas. Los aprendices no pagan matrícula porque LUMA los emplea mientras aprenden; a principios de 2026 tenía ~247 aprendices activos. Ojo: en noviembre de 2026 el Tribunal Supremo de PR anuló la extensión del contrato de LUMA y ordenó una transición de un año a un nuevo operador; pregunta si el programa sigue con LUMA o con el nuevo operador.",
+  paso:"Busca videos de \"lineman day in the life\" y pregunta a LUMA (o al nuevo operador) cuándo abre la próxima convocatoria de aprendices. Ponte en forma: el trabajo es muy físico.",
+  schools:[
+    {s:"lumacollege", p:"Programa de Celadores de Línea: 13 semanas + aprendizaje pagado"},
+    {s:"ete", p:"Técnico Electricista (una base útil antes de solicitar)"}
+  ]
+},
+{
   id:"mecanica", e:"⚙️", n:"Ingeniería Mecánica", cl:"maq", blood:0,
   tag:"Diseña máquinas, motores, aire acondicionado, equipos médicos, robots y piezas de aviones.",
-  cards:[{e:"🚗",t:"Cómo funciona un motor",s:"Y cómo harías uno que gaste menos."},{e:"🔩",t:"Piezas que no se rompen",s:"Por qué el metal se cansa y cómo evitarlo."},{e:"🌀",t:"Máquinas que mueven cosas",s:"Bombas, turbinas, aire acondicionado."}],
+  spec:"Manufactura de equipos médicos, sistemas de energía y climatización (HVAC), aeroespacial",
+  cards:[{e:"🚗",t:"Cómo funciona un motor",s:"Y cómo harías uno que gaste menos."},{e:"🔩",t:"Piezas que no se rompen",s:"Por qué el metal se cansa y cómo evitarlo."},{e:"💨",t:"Máquinas que mueven cosas",s:"Bombas, turbinas, aire acondicionado."}],
   dia:"Investigas por qué una máquina de la planta se sigue rompiendo, diseñas una pieza mejor y la pruebas con el equipo de mantenimiento.",
   v:{R:3,I:2,A:1,S:0,E:0,C:1,TEC:2,SAL:0,VIS:2,FIS:1},
   ai:4,
@@ -262,6 +279,7 @@ const CAREERS = [
 {
   id:"robotica", e:"🦾", n:"Ingeniería en Robótica y Automatización", cl:"maq", blood:0,
   tag:"Diseña robots y máquinas automáticas: mezcla mecánica, electrónica y programación.",
+  spec:"Robots industriales, automatización farmacéutica, robots médicos",
   cards:[{e:"🦿",t:"Un robot que camina solo",s:"Sin caerse en un piso desigual."},{e:"🦾",t:"Un brazo robótico delicado",s:"Que agarre un huevo sin romperlo."},{e:"🤖",t:"Robots en una fábrica",s:"Que trabajen seguros junto a personas."}],
   dia:"Programas un brazo robótico para una planta de equipos médicos, ajustas sus sensores y pruebas que trabaje rápido y seguro junto a las personas.",
   v:{R:3,I:3,A:1,S:0,E:0,C:1,TEC:3,SAL:0,VIS:2,FIS:1},
@@ -286,7 +304,8 @@ const CAREERS = [
 {
   id:"ing_computadoras", e:"🖥️", n:"Ingeniería en Computadoras", cl:"comp", blood:0,
   tag:"Diseña el hardware y el software de computadoras, chips, sensores y aparatos inteligentes.",
-  cards:[{e:"🧠",t:"Lo que hay dentro de un chip",s:"Miles de millones de cálculos por segundo."},{e:"📟",t:"Aparatos que reaccionan solos",s:"Sensores conectados a una pequeña computadora."},{e:"🖥️",t:"Una computadora más rápida",s:"Mejorar el hardware por dentro."}],
+  spec:"Sistemas embebidos (aparatos con chips), diseño de chips, hardware médico",
+  cards:[{e:"🔬",t:"Lo que hay dentro de un chip",s:"Miles de millones de cálculos por segundo."},{e:"📟",t:"Aparatos que reaccionan solos",s:"Sensores conectados a una pequeña computadora."},{e:"🖥️",t:"Una computadora más rápida",s:"Mejorar el hardware por dentro."}],
   dia:"Diseñas la tarjeta electrónica de un equipo médico, programas el chip que la controla y pruebas en el laboratorio que funcione sin fallas.",
   v:{R:2,I:3,A:0,S:0,E:0,C:2,TEC:3,SAL:0,VIS:1,FIS:0},
   ai:3.5,
@@ -310,6 +329,7 @@ const CAREERS = [
 {
   id:"ciberseguridad", e:"🔐", n:"Ciberseguridad", cl:"comp", blood:0,
   tag:"Proteger sistemas, redes y datos contra hackers.",
+  spec:"Respuesta a incidentes, seguridad de sistemas industriales (plantas y red eléctrica), pruebas de penetración",
   cards:[{e:"🕵️",t:"Atrapar a un hacker",s:"Descubrir por dónde entró y cerrarle la puerta."},{e:"🔐",t:"Mensajes que nadie puede leer",s:"Códigos secretos y encriptación."},{e:"🛡️",t:"Proteger un hospital de ataques",s:"Que nadie robe ni bloquee sus datos."}],
   dia:"Vigilas ataques contra la red de un hospital, investigas un incidente y cierras la puerta antes de que roben datos.",
   v:{R:1,I:3,A:0,S:0,E:1,C:2,TEC:3,SAL:0,VIS:0,FIS:0},
@@ -334,6 +354,7 @@ const CAREERS = [
 {
   id:"industrial", e:"🏭", n:"Ingeniería Industrial (manufactura de medicinas y equipos médicos)", cl:"proc", blood:0,
   tag:"Hace que las fábricas funcionen mejor: más rápido, más seguro y con mejor calidad. PR es uno de los centros de manufactura de medicinas más grandes del mundo.",
+  spec:"Validación y calidad (FDA), seguridad industrial, cadena de suministro",
   cards:[{e:"🏭",t:"Una fábrica el doble de rápida",s:"Sin trabajar más horas."},{e:"🔍",t:"Encontrar por qué algo falla",s:"1 de cada 1,000 sale defectuoso."},{e:"📦",t:"Que nada llegue tarde",s:"Organizar materiales y entregas."}],
   dia:"Analizas la línea de producción de una farmacéutica, encuentras dónde se pierde tiempo y lideras al equipo para mejorarla.",
   v:{R:1,I:2,A:0,S:1,E:2,C:2,TEC:2,SAL:1,VIS:0,FIS:1},
@@ -359,7 +380,8 @@ const CAREERS = [
 {
   id:"quimica", e:"⚗️", n:"Ingeniería Química (medicinas y procesos)", cl:"proc", blood:0,
   tag:"Diseña y controla los procesos que convierten químicos en medicinas, alimentos, combustibles y materiales.",
-  cards:[{e:"💊",t:"La misma medicina, millones de veces",s:"Exactamente igual cada vez."},{e:"🧪",t:"Reacciones químicas bajo control",s:"Por qué unas mezclas explotan y otras no."},{e:"♻️",t:"Convertir basura en algo útil",s:"Procesos químicos para reciclar."}],
+  spec:"Procesos farmacéuticos, biotecnología, control de calidad",
+  cards:[{e:"⚗️",t:"La misma medicina, millones de veces",s:"Exactamente igual cada vez."},{e:"🧪",t:"Reacciones químicas bajo control",s:"Por qué unas mezclas explotan y otras no."},{e:"♻️",t:"Convertir basura en algo útil",s:"Procesos químicos para reciclar."}],
   dia:"Supervisas la manufactura de una medicina biológica, investigas por qué un lote salió fuera de especificación y lo corriges con el equipo de calidad.",
   v:{R:1,I:3,A:0,S:0,E:1,C:2,TEC:2,SAL:1,VIS:0,FIS:1},
   ai:4,
@@ -382,7 +404,8 @@ const CAREERS = [
 {
   id:"civil", e:"🏗️", n:"Ingeniería Civil y Construcción", cl:"estr", blood:0,
   tag:"Diseña y construye carreteras, puentes, edificios y sistemas de agua que aguanten huracanes y terremotos.",
-  cards:[{e:"🌉",t:"Puentes que aguantan todo",s:"Cientos de carros encima, sin moverse."},{e:"🌧️",t:"Carreteras que no se inundan",s:"Aunque llueva fuerte."},{e:"🏢",t:"Edificios contra terremotos",s:"Que se muevan sin caerse."}],
+  spec:"Ingeniería estructural (huracanes y terremotos), agua y alcantarillado, gerencia de construcción",
+  cards:[{e:"🌉",t:"Puentes que aguantan todo",s:"Cientos de carros encima, sin moverse."},{e:"🌧️",t:"Carreteras que no se inundan",s:"Aunque llueva fuerte."},{e:"💧",t:"Agua limpia para un pueblo",s:"Tuberías, tanques y plantas de tratamiento."}],
   dia:"Por la mañana estás en la obra verificando el concreto; por la tarde, en la oficina revisando planos y presupuestos.",
   v:{R:3,I:2,A:1,S:0,E:1,C:1,TEC:1,SAL:0,VIS:2,FIS:3},
   ai:4,
@@ -406,6 +429,7 @@ const CAREERS = [
 {
   id:"arquitectura", e:"🏛️", n:"Arquitectura", cl:"estr", blood:0,
   tag:"Diseñar edificios, casas y espacios. Mezcla arte, tecnología y construcción.",
+  spec:"Diseño resistente a huracanes, restauración de edificios históricos, construcción sostenible",
   cards:[{e:"🏠",t:"Casas frescas sin aire acondicionado",s:"Diseñadas para el calor de PR."},{e:"🌀",t:"Edificios bonitos contra huracanes",s:"Fuertes y con estilo."},{e:"🏙️",t:"Diseñar cómo se ve una ciudad",s:"Espacios donde la gente quiere estar."}],
   dia:"Te reúnes con un cliente, entiendes cómo quiere vivir, haces bocetos y modelos en 3D, y visitas la obra para ver tu diseño hacerse real.",
   v:{R:1,I:1,A:3,S:1,E:1,C:1,TEC:1,SAL:0,VIS:3,FIS:1},
@@ -426,6 +450,7 @@ const CAREERS = [
 {
   id:"aviacion", e:"✈️", n:"Aviación (piloto)", cl:"maq", blood:0,
   tag:"Volar aviones comerciales o de carga. Relacionado: control de tráfico aéreo, gerencia de aviación y mecánica de aviones.",
+  spec:"Piloto de aerolínea, piloto de carga, instructor de vuelo",
   cards:[{e:"✈️",t:"Aterrizar en una tormenta",s:"Casi sin ver la pista."},{e:"🗺️",t:"Planificar un vuelo",s:"Ruta, altura y combustible."},{e:"🛫",t:"Volar un avión de pasajeros",s:"Despegar, navegar y aterrizar seguro."}],
   dia:"Revisas el clima y el avión, despegas de San Juan con 150 pasajeros y aterrizas en Orlando 2.5 horas después.",
   v:{R:2,I:1,A:0,S:1,E:1,C:2,TEC:2,SAL:0,VIS:2,FIS:2},
@@ -446,8 +471,30 @@ const CAREERS = [
   ]
 },
 {
+  id:"control_aereo", e:"📡", n:"Control de Tráfico Aéreo", cl:"maq", blood:0,
+  tag:"Dirigir los aviones en el aire y en los aeropuertos para que todos lleguen seguros.",
+  spec:"Torre de control (aeropuerto), control de aproximación (radar), control de ruta",
+  cards:[{e:"📡",t:"Guiar aviones en el cielo",s:"Que ninguno se acerque demasiado a otro."},{e:"🛬",t:"Organizar los aterrizajes",s:"Muchos aviones, una sola pista."},{e:"📻",t:"Dar instrucciones por radio",s:"A decenas de pilotos a la vez."}],
+  dia:"Desde la torre o el radar, das instrucciones por radio a decenas de pilotos, organizas despegues y aterrizajes y resuelves conflictos antes de que pasen.",
+  v:{R:1,I:2,A:0,S:1,E:1,C:3,TEC:2,SAL:0,VIS:3,FIS:0},
+  ai:4,
+  aiDo:"Ayudará con pronósticos, alertas de conflicto y organización del tráfico.",
+  aiHuman:"La FAA exige controladores humanos certificados que responden por cada decisión; cambiar eso tomaría muchos años de regulación y pruebas de seguridad.",
+  aiUse:"Usa las herramientas automáticas para ver los conflictos antes; tú tomas las decisiones.",
+  pay:{occ:"Controladores de tráfico aéreo", pr:125780, us:148080, p90:172680, grow:1.7},
+  payNote:"De los salarios más altos de PR en esta lista, pero hay pocas plazas (~110 en PR) y la selección es muy competitiva.",
+  years:5, yearsTxt:"4 años (bachillerato) + Academia de la FAA (Oklahoma) + 1–3 años de entrenamiento en el trabajo", math:2, eng:3,
+  lic:"Requisitos de la FAA: ciudadanía americana, solicitar antes de cumplir 31 años, aprobar el examen ATSA y la Academia de la FAA, y pasar un examen médico. El inglés es obligatorio.",
+  pr:"La Inter (Recinto de Bayamón) ofrece una concentración menor en Control de Tráfico Aéreo con su bachillerato en Ciencias de Aviación (pide dominio del inglés y una entrevista). En PR trabajan ~110 controladores (BLS).",
+  paso:"Escucha en línea las comunicaciones de una torre de control real (por ejemplo, en LiveATC) y fíjate si te emociona seguir el ritmo.",
+  schools:[
+    {s:"interaero", p:"Bachillerato en Ciencias de Aviación + concentración menor en Control de Tráfico Aéreo"}
+  ]
+},
+{
   id:"medicina", e:"⚕️", n:"Medicina", cl:"salud", blood:2,
   tag:"Diagnosticar y tratar enfermedades. Puedes especializarte: emergencias, cirugía, pediatría y más.",
+  spec:"Cirugía, medicina de emergencia, anestesiología, pediatría",
   cards:[{e:"🩺",t:"Descubrir qué tiene un paciente",s:"Fiebre, dolor y cansancio: ¿qué será?"},{e:"🦠",t:"Cómo un virus engaña al cuerpo",s:"Y cómo detenerlo."},{e:"🚑",t:"Salvar a alguien en una emergencia",s:"Decidir rápido qué hacer."}],
   dia:"Ves 20 pacientes, interpretas pruebas, tomas decisiones difíciles y les explicas a las familias lo que está pasando.",
   v:{R:1,I:3,A:0,S:3,E:1,C:1,TEC:1,SAL:3,VIS:0,FIS:1},
@@ -473,7 +520,8 @@ const CAREERS = [
 {
   id:"enfermeria", e:"🩺", n:"Enfermería (y luego Enfermero Practicante o Anestesista)", cl:"salud", blood:2,
   tag:"Cuidar pacientes en hospitales, clínicas y hogares. Con más estudios puedes diagnosticar y recetar (NP) o dar anestesia (CRNA).",
-  cards:[{e:"📈",t:"Notar que un paciente empeora",s:"Antes de que sea una emergencia."},{e:"🏥",t:"Cuidar a varios pacientes a la vez",s:"Que a ninguno le falte nada."},{e:"💉",t:"Tratamientos que curan",s:"Dar medicinas y cuidados de forma segura."}],
+  spec:"Enfermero anestesista (CRNA), enfermero practicante (NP), cuidado intensivo",
+  cards:[{e:"📈",t:"Notar que un paciente empeora",s:"Antes de que sea una emergencia."},{e:"🏥",t:"Cuidar a varios pacientes a la vez",s:"Que a ninguno le falte nada."},{e:"💉",t:"Atender a un paciente paso a paso",s:"Medicinas, heridas y cuidados del día a día."}],
   dia:"Recibes a tus pacientes del turno, administras medicamentos, notas que alguien empeora y actúas rápido con el médico.",
   v:{R:1,I:1,A:0,S:3,E:0,C:1,TEC:1,SAL:3,VIS:0,FIS:2},
   ai:5,
@@ -498,6 +546,7 @@ const CAREERS = [
 {
   id:"farmacia", e:"💊", n:"Farmacia (Doctor en Farmacia)", cl:"salud", blood:1,
   tag:"Experto en medicamentos: en farmacias, hospitales y en la industria farmacéutica.",
+  spec:"Farmacia clínica de hospital, farmacia industrial (calidad y regulación)",
   cards:[{e:"💊",t:"Por qué una medicina funciona",s:"En una persona sí y en otra no."},{e:"⚠️",t:"Medicinas que no se llevan bien",s:"Evitar mezclas peligrosas."},{e:"📋",t:"La medicina correcta para cada persona",s:"Dosis, efectos y cuidados."}],
   dia:"En el hospital revisas los medicamentos de los pacientes, encuentras una combinación peligrosa y le recomiendas un cambio al médico.",
   v:{R:0,I:3,A:0,S:2,E:1,C:2,TEC:1,SAL:3,VIS:0,FIS:0},
@@ -522,6 +571,7 @@ const CAREERS = [
 {
   id:"odontologia", e:"🦷", n:"Odontología (dentista)", cl:"salud", blood:2,
   tag:"Cuidar la salud de la boca: tratar, operar y diseñar sonrisas. Muchos tienen su propia oficina.",
+  spec:"Cirugía oral, ortodoncia, endodoncia",
   cards:[{e:"🦷",t:"Reconstruir un diente roto",s:"Que se vea y funcione natural."},{e:"🍬",t:"Por qué salen las caries",s:"Y cómo detenerlas antes del dolor."},{e:"😁",t:"Diseñar una sonrisa",s:"Alinear y arreglar los dientes."}],
   dia:"Haces una corona, una extracción y revisas a tus pacientes; manejas tu oficina con tu equipo.",
   v:{R:2,I:2,A:1,S:2,E:1,C:1,TEC:1,SAL:3,VIS:2,FIS:1},
@@ -546,7 +596,8 @@ const CAREERS = [
 {
   id:"optometria", e:"👓", n:"Optometría (Doctor en Optometría)", cl:"salud", blood:1,
   tag:"Examinar la vista, detectar enfermedades de los ojos y recetar espejuelos, lentes de contacto y tratamientos.",
-  cards:[{e:"👓",t:"Ver borroso de lejos o de cerca",s:"Y cómo corregirlo."},{e:"👁️",t:"Lo que los ojos dicen de tu salud",s:"Detectar diabetes en un examen de la vista."},{e:"🔎",t:"Lentes a la medida",s:"Espejuelos y lentes de contacto perfectos."}],
+  spec:"Optometría pediátrica, lentes de contacto especializados, baja visión",
+  cards:[{e:"👓",t:"Ver borroso de lejos o de cerca",s:"Y cómo corregirlo."},{e:"👁️",t:"Lo que los ojos dicen de tu salud",s:"Detectar diabetes en un examen de la vista."},{e:"🕶️",t:"Lentes a la medida",s:"Espejuelos y lentes de contacto perfectos."}],
   dia:"Examinas a un niño que no ve bien la pizarra, detectas señales de diabetes en los ojos de un paciente y lo refieres al médico.",
   v:{R:1,I:2,A:0,S:2,E:1,C:2,TEC:2,SAL:3,VIS:1,FIS:0},
   ai:4,
@@ -567,8 +618,32 @@ const CAREERS = [
   ]
 },
 {
+  id:"audiologia", e:"👂", n:"Audiología (Doctor en Audiología)", cl:"salud", blood:0,
+  tag:"Evaluar y tratar problemas de audición y equilibrio en niños y adultos.",
+  spec:"Audiología pediátrica, implantes cocleares, trastornos del equilibrio",
+  cards:[{e:"👂",t:"Por qué alguien deja de oír bien",s:"Y cómo medirlo con precisión."},{e:"🦻",t:"Ayudar a un bebé a escuchar",s:"Detectar problemas de audición desde temprano."},{e:"🎧",t:"Ruido que daña los oídos",s:"Proteger la audición de músicos y trabajadores."}],
+  dia:"Le haces una prueba de audición a un bebé recién nacido, ajustas los audífonos de un abuelo y ayudas a un músico a proteger sus oídos.",
+  v:{R:1,I:2,A:0,S:3,E:0,C:1,TEC:2,SAL:3,VIS:0,FIS:0},
+  ai:4.5,
+  aiDo:"Ayudará a analizar pruebas y a ajustar audífonos automáticamente.",
+  aiHuman:"Las pruebas, el ajuste de equipos y el tratamiento se hacen en persona con el paciente, y un audiólogo licenciado decide el diagnóstico.",
+  aiUse:"Usa la tecnología para medir y ajustar con más precisión.",
+  pay:{occ:"Audiólogos", pr:null, us:95780, grow:11.0},
+  payNote:"El BLS no publica el salario de PR (hay pocos audiólogos aquí).",
+  years:8, yearsTxt:"4 años de bachillerato + 4 de Doctorado en Audiología", math:2, eng:2,
+  lic:"Doctorado en Audiología + licencia de PR (y examen nacional para trabajar en EE.UU.).",
+  pr:"El Recinto de Ciencias Médicas de la UPR tiene el único Doctorado en Audiología de PR, acreditado por ASHA. La población mayor de PR crece y necesita estos servicios.",
+  paso:"Pide observar una prueba de audición en una clínica o en un hospital.",
+  schools:[
+    {s:"uprrcm", p:"Doctorado en Audiología (Au.D.), después del bachillerato"},
+    {s:"uprrp", p:"Bachillerato en Biología o Psicología (preparación)"},
+    {s:"uprb", p:"Biología (preparación)"}
+  ]
+},
+{
   id:"terapias", e:"🦵", n:"Terapia Física, Ocupacional o del Habla", cl:"salud", blood:1,
   tag:"Ayudar a personas a recuperarse de lesiones, moverse, hablar o ser independientes.",
+  spec:"Terapia física deportiva, patología del habla en niños, terapia ocupacional",
   cards:[{e:"🏃",t:"Volver a correr tras una lesión",s:"Ayudar a un atleta paso a paso."},{e:"🗣️",t:"Un niño que casi no habla",s:"Descubrir por qué y ayudarlo."},{e:"🧓",t:"Volver a ser independiente",s:"Ayudar a alguien después de un accidente."}],
   dia:"Trabajas con un atleta que se operó la rodilla y con un niño que está aprendiendo a hablar, y ves su progreso cada semana.",
   v:{R:1,I:1,A:1,S:3,E:0,C:0,TEC:0,SAL:3,VIS:0,FIS:2},
@@ -591,8 +666,32 @@ const CAREERS = [
   ]
 },
 {
+  id:"sonografia", e:"🔊", n:"Sonografía y Medicina Nuclear (imágenes médicas)", cl:"salud", blood:1,
+  tag:"Usar ultrasonido y medicina nuclear para ver dentro del cuerpo sin cirugía.",
+  spec:"Ecocardiografía (corazón), sonografía vascular, obstetricia, medicina nuclear",
+  cards:[{e:"🫀",t:"Ver un corazón latir por dentro",s:"Con ultrasonido, sin cortar nada."},{e:"🤰",t:"La primera imagen de un bebé",s:"Revisar que todo vaya bien en el embarazo."},{e:"☢️",t:"Imágenes con medicina nuclear",s:"Ver cómo funciona un órgano por dentro."}],
+  dia:"Haces un ultrasonido del corazón de un paciente, revisas el embarazo de una mamá y preparas un estudio de medicina nuclear.",
+  v:{R:1,I:2,A:0,S:2,E:0,C:1,TEC:2,SAL:3,VIS:2,FIS:1},
+  ai:4.5,
+  aiDo:"La IA ayuda a leer e interpretar las imágenes, sobre todo al médico radiólogo.",
+  aiHuman:"El sonógrafo mueve el equipo sobre el paciente y decide qué ver; es trabajo en persona y con las manos.",
+  aiUse:"Usa las herramientas de IA para obtener imágenes más claras y rápidas.",
+  pay:{occ:"Sonógrafos médicos", pr:38090, us:96590, p90:97400, grow:13.9},
+  payNote:"En PR el salario es bajo, pero en EE.UU. es más del doble (mediana $96,590). Tecnólogos de medicina nuclear: PR $52,930 · EE.UU. $101,370.",
+  years:3, yearsTxt:"2–3 años (grado asociado o bachillerato) + reválida; medicina nuclear: bachillerato", math:1.5, eng:2,
+  lic:"Reválida de la Junta Examinadora de Tecnólogos Radiológicos en Imágenes de Diagnóstico y Tecnólogos en Radioterapia de PR; en EE.UU., certificación ARDMS o ARRT.",
+  pr:"Es de las ocupaciones de salud que más crecen en EE.UU. (+13.9%). En PR se gana poco al principio, por eso muchos trabajan en EE.UU.",
+  paso:"Busca videos de \"sonographer day in the life\" y pide observar un ultrasonido en una clínica.",
+  schools:[
+    {s:"northbridge", p:"Bachillerato en Sonografía Médica de Diagnóstico con concentración en Tecnología Cardiovascular; Grado Asociado en Sonografía Médica (confirma el recinto)"},
+    {s:"icpr", p:"Grado Asociado en Ciencias en Sonografía Médica"},
+    {s:"uprrcm", p:"Bachillerato en Tecnología en Medicina Nuclear (después de ~99 créditos)"}
+  ]
+},
+{
   id:"psicologia", e:"🧠", n:"Psicología y Consejería", cl:"mente", blood:0,
   tag:"Ayudar a las personas con su salud mental, sus emociones y su conducta.",
+  spec:"Psicología clínica, neuropsicología, consejería escolar",
   cards:[{e:"🧠",t:"Por qué hacemos lo que hacemos",s:"Aunque sepamos que nos hace daño."},{e:"😟",t:"Calmar la ansiedad",s:"Ayudar a alguien a sentirse mejor."},{e:"💬",t:"Cómo piensa la gente",s:"Emociones, decisiones y conducta."}],
   dia:"Ves pacientes en tu oficina, escuchas, evalúas y diseñas con ellos un plan de tratamiento.",
   v:{R:0,I:2,A:1,S:3,E:0,C:0,TEC:0,SAL:2,VIS:0,FIS:0},
@@ -615,6 +714,7 @@ const CAREERS = [
 {
   id:"derecho", e:"⚖️", n:"Derecho (abogado)", cl:"mente", blood:0,
   tag:"Defender, negociar y asesorar a personas y empresas sobre las leyes.",
+  spec:"Litigio, derecho laboral, derecho de familia",
   cards:[{e:"⚖️",t:"Demostrar la verdad",s:"Cuando dos personas cuentan versiones distintas."},{e:"📜",t:"Reglas justas sin trampas",s:"Que nadie pueda abusar de ellas."},{e:"🤝",t:"Defender a alguien acusado injustamente",s:"Usar las leyes a su favor."}],
   dia:"Te reúnes con un cliente, preparas su caso y lo defiendes en el tribunal o negocias un acuerdo.",
   v:{R:0,I:2,A:0,S:2,E:3,C:2,TEC:0,SAL:0,VIS:0,FIS:0},
@@ -640,7 +740,7 @@ const CAREER_BY_ID = Object.fromEntries(CAREERS.map(c=>[c.id,c]));
    p: puntos al perfil · c: puntos directos a carreras · f: datos (matemáticas, años, inglés, etc.) */
 /* ---------- Evaluación por PROBLEMAS ----------
    La pregunta clave no es "¿cómo es el trabajo día a día?", sino "¿qué problemas te da curiosidad resolver?".
-   Parte 1: tarjetas que deslizas (3 por carrera = 54) + 2 repetidas para revisar consistencia.
+   Parte 1: tarjetas que deslizas (3 por carrera) + 2 repetidas para revisar consistencia.
    Parte 2: 6 preguntas sobre tu situación.
    Parte 3: Duelos: tus 4 mejores carreras compiten 1 contra 1 con su problema favorito (6 duelos).
    Solo se incluyen carreras que pagan bien y que la IA no puede automatizar fácilmente (misma regla para todas). */
@@ -652,7 +752,7 @@ const CARD_SCALE = [{e:"😍",t:"¡Me encanta!",k:"up"},{e:"🙂",t:"Me interesa
 const SCALE = CARD_SCALE;
 const TOP = SCALE.length - 1;
 const CLUSTERS = {
-  maq:   {e:"⚙️", n:"Máquinas, robots y energía"},
+  maq:   {e:"⚙️", n:"Máquinas, energía y aviación"},
   comp:  {e:"💻", n:"Computadoras y seguridad digital"},
   estr:  {e:"🏗️", n:"Estructuras y espacios"},
   proc:  {e:"🏭", n:"Fábricas y química"},
@@ -660,15 +760,15 @@ const CLUSTERS = {
   mente: {e:"🧠", n:"La mente y la sociedad"}
 };
 /* Orden de las tarjetas: mezclado para que no salgan juntas las carreras parecidas */
-const ROUND1 = ["robotica","medicina","arquitectura","ciberseguridad","quimica","psicologia","electrica","odontologia","civil","ing_computadoras","farmacia","aviacion","derecho","mecanica","terapias","industrial","optometria","enfermeria"];
-const ROUND2 = ["enfermeria","civil","ing_computadoras","farmacia","mecanica","derecho","robotica","optometria","industrial","psicologia","aviacion","ciberseguridad","terapias","quimica","arquitectura","medicina","electrica","odontologia"];
-const ROUND3 = ["optometria","ciberseguridad","quimica","robotica","enfermeria","arquitectura","medicina","aviacion","ing_computadoras","terapias","civil","derecho","mecanica","farmacia","electrica","psicologia","industrial","odontologia"];
+const ROUND1 = ["mecanica", "audiologia", "robotica", "optometria", "arquitectura", "derecho", "aviacion", "farmacia", "civil", "liniero", "medicina", "ciberseguridad", "terapias", "industrial", "odontologia", "quimica", "control_aereo", "sonografia", "psicologia", "enfermeria", "electrica", "ing_computadoras"];
+const ROUND2 = ["quimica", "ciberseguridad", "enfermeria", "electrica", "terapias", "psicologia", "optometria", "derecho", "liniero", "sonografia", "control_aereo", "farmacia", "industrial", "aviacion", "civil", "audiologia", "robotica", "odontologia", "ing_computadoras", "medicina", "arquitectura", "mecanica"];
+const ROUND3 = ["arquitectura", "audiologia", "mecanica", "terapias", "control_aereo", "medicina", "ciberseguridad", "robotica", "odontologia", "quimica", "sonografia", "ing_computadoras", "aviacion", "farmacia", "psicologia", "electrica", "enfermeria", "civil", "liniero", "derecho", "industrial", "optometria"];
 const ITEMS = [];
 [ROUND1,ROUND2,ROUND3].forEach((round,r)=>round.forEach((id,i)=>{
   const k = CAREER_BY_ID[id].cards[r];
   ITEMS.push({id:id+"_"+(r+1), c:id, e:k.e, t:k.t, s:k.s});
-  if (r === 1 && i === 8) ITEMS.push({id:"x1", dup:"mecanica_1", e:"🔧", t:"El motor de un carro por dentro", s:"Cómo funciona y cómo mejorarlo."});
-  if (r === 2 && i === 8) ITEMS.push({id:"x2", dup:"medicina_1", e:"🔎", t:"Averiguar la causa de unos síntomas", s:"Como un detective de la salud."});
+  if (r === 1 && i === 10) ITEMS.push({id:"x1", dup:"mecanica_1", e:"🔧", t:"El motor de un carro por dentro", s:"Cómo funciona y cómo mejorarlo."});
+  if (r === 2 && i === 10) ITEMS.push({id:"x2", dup:"medicina_1", e:"🤒", t:"Averiguar la causa de unos síntomas", s:"Como un detective de la salud."});
 }));
 
 const SITUATION = [
@@ -705,26 +805,39 @@ const SITUATION = [
 ]}
 ];
 
-const PAGE_SIZE = 6;
 const QUESTIONS = [];
 ITEMS.forEach(it=>QUESTIONS.push({id:"q_"+it.id, sec:1, pg:"p1", card:true, likert:true, e:it.e, t:it.t, s:it.s, c:it.c||null, dup:it.dup?"q_"+it.dup:null, opts:SCALE}));
 SITUATION.forEach(q=>QUESTIONS.push(Object.assign({sec:3, pg:"p3_"+q.id}, q)));
 const BASE_QUESTIONS = QUESTIONS.slice();
 /* Duelos: una pregunta posible por cada par de carreras; solo se muestran los pares de tus 4 candidatas */
 const N_DUEL = 4;
+/* Una carrera "te gustó" si su promedio pasa de "Un poco" o si le diste "¡Me encanta!" a por lo menos una tarjeta.
+   Solo se recomiendan carreras que te gustaron. */
+const CURIOSITY_FLOOR = 1/3 + 1e-9;
+function isLiked(r){ return r.interest > CURIOSITY_FLOOR || r.maxCard === TOP; }
 const DUEL_ORDER = [[0,1],[2,3],[0,2],[1,3],[0,3],[1,2]];
 const IDS_SORTED = CAREERS.map(c=>c.id).sort();
 for (let i=0;i<IDS_SORTED.length;i++) for (let j=i+1;j<IDS_SORTED.length;j++){
   const a = IDS_SORTED[i], b = IDS_SORTED[j];
-  QUESTIONS.push({id:"d_"+a+"__"+b, sec:4, pg:"p4_"+a+"__"+b, duel:[a,b], opts:[{t:a},{t:b}],
-    show: ans => duelPairs(ans).some(p=>p[0]===a && p[1]===b)});
+  QUESTIONS.push({id:"d_"+a+"__"+b, sec:4, pg:"p4_"+a+"__"+b, duel:[a,b], opts:[{t:a},{t:b}]});
 }
 const Q_BY_ID = Object.fromEntries(QUESTIONS.map(q=>[q.id,q]));
 const DEFAULT_FLAGS = {math:2, years:6, eng:2, reloc:1, money:2, ai:"adapt", blood:"ok"};
 
 /* ---------- Motor de resultados ---------- */
 function clamp(x,a,b){ return Math.max(a, Math.min(b, x)); }
-function visibleQuestions(ans){ return QUESTIONS.filter(q => !q.show || q.show(ans||{})); }
+/* Preguntas visibles: todas las tarjetas y de situación + solo los duelos de tus 4 finalistas actuales
+   (los pares se calculan una sola vez por llamada). */
+function visibleQuestions(ans){
+  ans = ans || {};
+  let pairs = null;
+  return QUESTIONS.filter(q => {
+    if (!q.duel) return true;
+    if (!pairs) pairs = new Set(duelPairs(ans).map(p=>p.join("__")));
+    return pairs.has(q.duel.join("__"));
+  });
+}
+function duelId(p){ return "d_" + p[0] + "__" + p[1]; }
 function pagesOf(ans){
   const out = []; let cur = null;
   for (const q of visibleQuestions(ans)){
@@ -740,13 +853,18 @@ function duelCandidates(ans){
   const key = JSON.stringify(BASE_QUESTIONS.map(q=>(ans||{})[q.id]||null));
   let ids = _candCache.get(key);
   if (!ids){
-    ids = evaluate(ans, true).results.slice(0, N_DUEL).map(r=>r.c.id).sort();
+    // Finalistas: primero las carreras que te gustaron; si faltan, las de más curiosidad (nunca una que no te interesó nada)
+    const rs = evaluate(ans, true).results;
+    const liked = rs.filter(isLiked);
+    const rest = rs.filter(r=>!isLiked(r) && r.interest > 0).sort((x,y)=>(y.interest-x.interest)||(y.score-x.score));
+    // con 0–1 carreras que te gustaron no hay nada que decidir: no hay duelos
+    ids = liked.length < 2 ? [] : liked.concat(rest).slice(0, N_DUEL).map(r=>r.c.id).sort();
     if (_candCache.size > 200) _candCache.clear();
     _candCache.set(key, ids);
   }
   return ids;
 }
-function duelPairs(ans){ const c = duelCandidates(ans); return c.length < N_DUEL ? [] : DUEL_ORDER.map(([i,j])=>[c[i],c[j]]); }
+function duelPairs(ans){ const c = duelCandidates(ans); return DUEL_ORDER.filter(([i,j])=>j < c.length).map(([i,j])=>[c[i],c[j]]); }
 /* La tarjeta favorita de una carrera (la que calificaste más alto; si empatan, la primera) */
 function bestCard(ans, id){
   let best = null, bv = -1;
@@ -784,8 +902,9 @@ const INCONSISTENT_DIFF = .75;   // respuestas opuestas en una tarjeta y su repe
 function evaluate(ans, baseOnly){
   ans = ans || {};
   const f = Object.assign({}, DEFAULT_FLAGS);
-  const sum = {}, cnt = {}, diffs = [], wins = {}, played = {};
+  const sum = {}, cnt = {}, diffs = [], wins = {}, played = {}, maxCard = {};
   let contradictions = 0, answered = 0;
+  BASE_QUESTIONS.forEach(q=>{ if (!q.c) return; const v = rating(ans, q.id); if (v != null) maxCard[q.c] = Math.max(maxCard[q.c] ?? -1, v); });
   const vis = baseOnly ? BASE_QUESTIONS : visibleQuestions(ans);
   for (const q of vis){
     const sel = (ans[q.id]||[]).filter(i => q.opts[i]);
@@ -798,9 +917,8 @@ function evaluate(ans, baseOnly){
     } else if (q.duel){
       const [a,b] = q.duel, w = sel[0] === 0 ? a : b, l = w === a ? b : a;
       wins[w] = (wins[w]||0) + 1; played[a] = (played[a]||0) + 1; played[b] = (played[b]||0) + 1;
-      // ¿escogió un problema que había calificado mucho más bajo que el otro?
-      const best = id => Math.max(...BASE_QUESTIONS.filter(x=>x.c===id).map(x=>rating(ans,x.id) ?? -1));
-      if (best(l) - best(w) >= Math.ceil(.75*TOP)) contradictions++;
+      // ¿escogió la tarjeta que había calificado 2+ niveles más bajo que la otra? (p. ej., "Un poco" sobre "¡Me encanta!")
+      if ((maxCard[l] ?? 0) - (maxCard[w] ?? 0) >= 2) contradictions++;
     } else {
       const o = q.opts[sel[0]]; if (o.f) Object.assign(f, o.f);
     }
@@ -836,11 +954,13 @@ function evaluate(ans, baseOnly){
     const gate = .25 + .75*clamp(interest/.6, 0, 1);
     const parts = {interes: wI*interest/W, futuro: wA*future01*gate/W, dinero: wM*money01*gate/W, ajustes: -pen};
     const score = parts.interes + parts.futuro + parts.dinero + parts.ajustes;
-    return {c, curiosity:interest, interest, wins:wins[c.id]||0, played:played[c.id]||0, ai01, g01, future01, money01, gate, pen, parts, score, warns};
+    return {c, interest, maxCard:maxCard[c.id] ?? -1, wins:wins[c.id]||0, played:played[c.id]||0, ai01, g01, future01, money01, gate, pen, parts, score, warns};
   }).sort((a,b)=>b.score-a.score);
 
-  // Duelos: tus 4 candidatas quedan arriba, ordenadas por duelos ganados (si empatan, por puntuación)
-  const duelsDone = !baseOnly && results.some(r=>r.played > 0);
+  // Duelos: solo cuentan si contestaste los 6 duelos de tus 4 finalistas ACTUALES.
+  // Entonces las 4 quedan arriba, ordenadas por duelos ganados (si empatan, por puntuación).
+  const pairs = baseOnly ? [] : duelPairs(ans);
+  const duelsDone = pairs.length > 0 && pairs.every(p => (ans[duelId(p)]||[]).length);
   if (duelsDone){
     const cand = new Set(duelCandidates(ans));
     results.sort((a,b)=>{
@@ -850,23 +970,26 @@ function evaluate(ans, baseOnly){
       return b.score - a.score;
     });
   }
-  const top = results.slice(0,3);
-  const more = results.slice(3).filter(r => r.interest >= .35).slice(0,4);
-  const risky = [];
-  const gap = results[0].score - (results[3] ? results[3].score : 0);
-  const gap12 = top.length > 1 ? top[0].score - top[1].score : 1;
-  const cgap = top[0].curiosity - Math.max(...results.filter(r=>r!==top[0]).map(r=>r.curiosity));
-  return {f, curiosity, best, cluster, results, top, more, risky, answered, total:vis.length,
-          inconsistent, diffs, contradictions, gap, gap12, cgap, duelsDone, weights:{interes:wI/W, futuro:wA/W, dinero:wM/W}};
+  // Recomendaciones: solo carreras que te dieron curiosidad (si ninguna, se muestran las 3 primeras con un aviso)
+  const liked = results.filter(isLiked);
+  const top = (liked.length ? liked : results).slice(0,3);
+  const more = liked.filter(r => !top.includes(r)).slice(0,4);
+  const cgap = top[0].interest - Math.max(...results.filter(r=>r!==top[0]).map(r=>r.interest));
+  const cardQs = BASE_QUESTIONS.filter(q=>q.c);
+  const cardsAnswered = cardQs.filter(q=>(ans[q.id]||[]).length).length;
+  return {f, curiosity, best, cluster, results, top, more, likedCount:liked.length, answered, total:vis.length, cardsAnswered, cardsTotal:cardQs.length,
+          inconsistent, diffs, contradictions, cgap, duelsDone, weights:{interes:wI/W, futuro:wA/W, dinero:wM/W}};
 }
 
 /* Qué tan claros son tus resultados (señal para ti). Calibrado con simulaciones de estudiantes que repiten el test:
-   "Muy claros" → el #1 se repite ~81% de las veces y sigue en el top 3 ~97%;
-   "Claros" → el #1 sigue en el top 3 ~89%; "Parejos" → ~80%. */
-const CLARITY = {cgap:.08};
+   "Muy claros" → el #1 se repite ~85% de las veces y sigue en el top 3 ~92%;
+   "Claros" → el #1 sigue en el top 3 ~89%; "Parejos" → ~75%. */
+const CLARITY = {cgap:.12};
 function clarity(R){
+  if (R.likedCount === 0) return {lvl:0, t:"Ninguna te dio mucha curiosidad", d:"Ninguna carrera te dio curiosidad suficiente (casi todas tus respuestas fueron \"No\" o \"Un poco\"), así que estas opciones salen sobre todo por salario y futuro, no por tus intereses. Repite el test con calma otro día; si vuelve a pasar, habla con un consejero sobre otras áreas."};
   if (R.inconsistent) return {lvl:0, t:"Revisa tus respuestas", d:"Algunas respuestas se contradicen (preguntas casi iguales con respuestas muy distintas, o duelos que no cuadran con tus calificaciones). Repite el test con calma otro día y compara."};
-  const won = R.duelsDone && R.top[0].wins === 3;
+  if (R.likedCount === 1) return {lvl:3, t:"Muy claros", d:"Solo una carrera te dio curiosidad de verdad. Esa es una señal fuerte; aun así, mira sus detalles con calma."};
+  const won = R.duelsDone && R.top[0].played > 0 && R.top[0].wins === R.top[0].played;
   if (won && R.cgap >= CLARITY.cgap) return {lvl:3, t:"Muy claros", d:"Tu #1 ganó todos sus duelos y te dio claramente más curiosidad que las demás. Si repites el test con los mismos intereses, es muy probable que salga lo mismo."};
   if (won) return {lvl:2, t:"Claros", d:"Tu #1 ganó todos sus duelos, pero otras carreras te dieron una curiosidad parecida. Tu top 3 es sólido; el orden podría cambiar si repites el test."};
   return {lvl:1, t:"Parejos", d:"Varias carreras te dan una curiosidad parecida (es normal). Repite el test en unas semanas: las que se repitan son tu señal más fuerte."};
@@ -874,8 +997,8 @@ function clarity(R){
 
 function reasonsFor(r, R){
   const c = r.c, out = [];
-  if (r.curiosity >= .6 && R.best[c.id]) out.push("Te dio curiosidad: «" + R.best[c.id].e + " " + R.best[c.id].t + "»");
-  if (r.played) out.push("Ganó " + r.wins + " de " + r.played + " duelos contra tus otras opciones");
+  if (r.interest >= .6 && R.best[c.id]) out.push("Te dio curiosidad: «" + R.best[c.id].e + " " + R.best[c.id].t + "»");
+  if (r.played && r.wins * 2 > r.played) out.push("Ganó " + r.wins + " de " + r.played + " duelos contra tus otras opciones");
   if (c.ai >= 4) out.push("Es de las carreras más protegidas contra la IA");
   if (R.f.reloc === 0 && c.pay.pr != null && c.pay.pr >= 60000) out.push("Paga bien sin tener que irte de Puerto Rico");
   else if (R.f.reloc > 0 && c.pay.us >= 95000) out.push("Paga muy bien, sobre todo si te mudas a EE.UU.");
@@ -883,29 +1006,28 @@ function reasonsFor(r, R){
   return out.slice(0,5);
 }
 
-/* Códigos para compartir resultados por enlace */
+/* Códigos para compartir resultados por enlace (corto): una letra por tarjeta/pregunta + los 6 duelos */
 function encodeAns(ans){
-  return QUESTIONS.map(q=>{
-    const s = ans[q.id]; return (s && s.length) ? s.map(i=>i.toString(36)).join("") : "x";
-  }).join(".");
+  const base = BASE_QUESTIONS.map(q=>{ const s = ans[q.id]; return (s && s.length) ? s[0].toString(36) : "x"; }).join("");
+  const duels = duelPairs(ans).map(p=>{ const s = ans[duelId(p)]; return (s && s.length) ? String(s[0]) : "x"; }).join("");
+  return SHARE_VERSION + "." + base + "-" + duels;
 }
+const SHARE_VERSION = "v6";   // cambia si cambia la lógica de duelos: los enlaces viejos se rechazan en vez de mezclarse
 function decodeAns(code){
-  const parts = String(code||"").split("."); const ans = {};
-  if (parts.length !== QUESTIONS.length) return null;
-  QUESTIONS.forEach((q,i)=>{
-    const p = parts[i];
-    if (p && p !== "x"){
-      const idx = p.split("").map(ch=>parseInt(ch,36)).filter(n=>!isNaN(n) && q.opts[n]);
-      if (idx.length) ans[q.id] = idx.slice(0, q.multi || 1);
-    }
-  });
+  const str = String(code||"");
+  if (!str.startsWith(SHARE_VERSION + ".")) return null;
+  const [b, d = ""] = str.slice(SHARE_VERSION.length + 1).split("-");
+  if (!b || b.length !== BASE_QUESTIONS.length) return null;
+  const ans = {};
+  BASE_QUESTIONS.forEach((q,i)=>{ const n = parseInt(b[i], 36); if (!isNaN(n) && q.opts[n]) ans[q.id] = [n]; });
+  duelPairs(ans).forEach((p,i)=>{ const n = parseInt(d[i], 10); if (n === 0 || n === 1) ans[duelId(p)] = [n]; });
   return ans;
 }
 
 const UPR_DEADLINE = new Date(2027, 0, 29, 23, 59, 59);
 
 if (typeof module !== "undefined" && module.exports){
-  module.exports = {CONFIG, CAREERS, CAREER_BY_ID, SCHOOLS, QUESTIONS, BASE_QUESTIONS, Q_BY_ID, ITEMS, SITUATION, CLUSTERS, N_DUEL, duelCandidates, duelPairs, bestCard, evaluate, clarity, CLARITY, reasonsFor, visibleQuestions, pagesOf, encodeAns, decodeAns, moneyScore, growthScore, aiLabel, prPay, TOP, UPR_DEADLINE};
+  module.exports = {CONFIG, CAREERS, CAREER_BY_ID, SCHOOLS, QUESTIONS, BASE_QUESTIONS, Q_BY_ID, ITEMS, SITUATION, CLUSTERS, N_DUEL, duelCandidates, duelPairs, bestCard, duelId, evaluate, clarity, CLARITY, reasonsFor, visibleQuestions, pagesOf, encodeAns, decodeAns, moneyScore, growthScore, aiLabel, prPay, TOP, UPR_DEADLINE};
 }
 </script>
 
@@ -913,7 +1035,7 @@ if (typeof module !== "undefined" && module.exports){
 (function(){
 if (typeof document === "undefined") return;
 const app = document.getElementById("app");
-const KEY = "queEstudio.v5";   // v5: tarjetas con 4 niveles (las respuestas de versiones anteriores no se mezclan)
+const KEY = "queEstudio.v6";   // v6: tarjetas con 4 niveles + finalistas por curiosidad (no se mezcla con versiones anteriores)
 const params = new URLSearchParams(location.search);
 const PARA = (params.get("para") || CONFIG.para || "").trim().slice(0,40);
 const DE   = (params.get("de")   || CONFIG.de   || "").trim().slice(0,40);
@@ -929,20 +1051,33 @@ function toast(msg){ const t=document.getElementById("toast"); t.textContent=msg
 let state = load() || {ans:{}, idx:0, done:false};
 if (!state.ans) state = {ans:{}, idx:0, done:false};
 let view = SHARED ? {v:"shared"} : {v:"intro"};
-let depth = 0;
+let depth = 0;   // posición en el historial del navegador (0 = donde abriste la página)
 
+let navSeq = 0;   // sube con cada navegación; los temporizadores viejos se cancelan si cambió
+function firstIncomplete(pages){ return pages.findIndex(p=>!p.qs.every(q=>(state.ans[q.id]||[]).length)); }
 function go(v, push){
+  navSeq++;
   view = v;
-  if (push !== false){ try { history.pushState(view, ""); depth++; } catch(e){} }
+  if (push !== false){ try { depth++; history.pushState(Object.assign({}, view, {n:depth}), ""); } catch(e){} }
   draw(); window.scrollTo(0,0);
 }
 window.addEventListener("popstate", e=>{
-  depth = Math.max(0, depth-1);
+  navSeq++;
+  depth = (e.state && e.state.n) || 0;
   view = e.state || (SHARED ? {v:"shared"} : {v:"intro"});
-  if (view.v === "quiz"){ state.idx = view.i; save(); }
+  if (view.v === "quiz"){
+    // nunca saltar más allá de la primera página sin contestar (evita terminar con tarjetas vacías)
+    const pages = pagesOf(state.ans), fi = firstIncomplete(pages), want = clampIdx(view.i, pages.length);
+    state.idx = fi >= 0 ? Math.min(want, fi) : want;
+    view = {v:"quiz", i:state.idx}; save();
+  }
+  if (view.v === "results" && !state.done) view = {v:"intro"};
   draw(); window.scrollTo(0,0);
 });
-try { history.replaceState(view, ""); } catch(e){}
+try { history.replaceState(Object.assign({}, view, {n:0}), ""); } catch(e){}
+/* ¿Está todo contestado (incluidos los duelos de tus finalistas actuales)? */
+function isComplete(ans){ const R = evaluate(ans); return R.answered === R.total; }
+function finishTest(){ state.done = true; state.edited = false; save(); recordAttempt(); go({v:"results"}); }
 
 function draw(){
   const fn = {intro:drawIntro, quiz:drawQuiz, results:drawResults, shared:drawResults, explore:drawExplore}[view.v] || drawIntro;
@@ -952,6 +1087,7 @@ function draw(){
 
 /* ---------- Pantallas ---------- */
 function drawIntro(){
+  if (state.done && !isComplete(state.ans)){ state.done = false; save(); }
   const pages = pagesOf(state.ans);
   const started = Object.keys(state.ans).length > 0;
   const hola = "¡Hola" + (PARA ? " " + esc(PARA) : "") + "! 👋";
@@ -961,7 +1097,7 @@ function drawIntro(){
     <div style="font-size:2.6rem">🎓</div>
     <h1>¿Qué estudio?</h1>
     <p>${hola} ${quien} preparó esto para ayudarte a escoger qué estudiar.</p>
-    <p class="muted small">⏱️ ~5 minutos · deslizas tarjetas<br>🔒 Todo se queda en tu teléfono.</p>
+    <p class="muted small">⏱️ ~6 minutos · deslizas tarjetas<br>🔒 Todo se queda en tu teléfono.</p>
     ${state.done ? `<button class="btn light" data-act="results">📋 Ver mis resultados</button>
                     <button class="btn secondary" data-act="restart" style="background:rgba(255,255,255,.18);color:#fff">🔁 Hacer el test otra vez</button>`
       : started ? `<button class="btn light" data-act="continue">▶️ Continuar (paso ${Math.min(state.idx+1, pages.length)} de ${pages.length})</button>
@@ -985,7 +1121,8 @@ function drawQuiz(){
   const head = `
   <div class="topbar"><button class="link" data-act="prev">← Atrás</button><span class="small muted">Paso ${i+1} de ${pages.length}</span></div>
   <div class="progress"><div id="prog" style="width:${Math.round(doneQ/totalQ*100)}%"></div></div>
-  <div class="sec">${esc(SECTIONS[pg.sec])}</div>`;
+  <div class="sec">${esc(SECTIONS[pg.sec])}</div>
+  ${firstIncomplete(pages) < 0 ? `<button class="btn" data-act="finish">✅ Listo: ver mis resultados</button>` : ""}`;
   if (pg.qs[0].card){
     const qs = pg.qs, ci = clampIdx(state.ci||0, qs.length), q = qs[ci], sel = (state.ans[q.id]||[])[0];
     return head + `
@@ -998,14 +1135,6 @@ function drawQuiz(){
   <div class="sw-btns">
     ${[3,2,1,0].map(k=>`<button class="swb ${sel===k?"sel":""}" data-card="${k}" aria-label="${esc(SCALE[k].t)}">${SCALE[k].e}<span>${esc(SCALE[k].t)}</span></button>`).join("")}
   </div>`;
-  }
-  if (pg.qs[0].likert){
-    const complete = pg.qs.every(q=>(state.ans[q.id]||[]).length);
-    return head + `
-  <div class="q">${esc(PAGE_PROMPT[pg.sec]||"")}</div>
-  ${pg.sec===1 && pg.pg==="p1_0" ? `<p class="small muted">No tienes que saber la respuesta: lo que cuenta es si te da <b>curiosidad</b> pensar en cómo resolverlo. Algunas preguntas se parecen a propósito.</p>` : ""}
-  ${pg.qs.map(likertRow).join("")}
-  <button class="btn" data-act="next" ${complete?"":"disabled"}>${i===pages.length-1?"Ver mis resultados 🎉":"Siguiente →"}</button>`;
   }
   const q = pg.qs[0], sel = state.ans[q.id] || [];
   if (q.duel){
@@ -1020,13 +1149,6 @@ function drawQuiz(){
   <div class="q">${esc(q.t)}</div>
   <div style="margin-top:10px">
     ${q.opts.map((o,k)=>`<button class="opt ${sel.includes(k)?"sel":""}" data-opt="${k}" aria-pressed="${sel.includes(k)}"><span class="em">${o.e}</span><span>${esc(o.t)}</span><span class="chk">✓</span></button>`).join("")}
-  </div>`;
-}
-function likertRow(q){
-  const sel = (state.ans[q.id]||[])[0];
-  return `<div class="lik ${sel!=null?"done":""}" id="row-${q.id}">
-    <div class="lik-t">${q.e?`<span class="lik-e">${q.e}</span>`:""}<span>${q.confirm?`<b>${esc(q.t)}</b>`:esc(q.t)}${q.sub?`<br><span class="small muted">${esc(q.sub)}</span>`:""}</span></div>
-    <div class="scale" role="radiogroup" aria-label="${esc(q.t)}">${SCALE.map((sc,k)=>`<button class="${sel===k?"sel":""}" data-lik="${q.id}" data-v="${k}" role="radio" aria-checked="${sel===k}"><span>${sc.e}</span>${sc.t}</button>`).join("")}</div>
   </div>`;
 }
 function clampIdx(i, n){ return Math.max(0, Math.min(n-1, i|0)); }
@@ -1086,6 +1208,7 @@ function careerCard(r, R, opts){
       <p class="small">Salario mediano al año de <b>${esc(p.occ)}</b> (BLS, mayo 2025). <span class="muted">Mediana = la mitad gana más que esto y la otra mitad, menos.</span>${p.p90?` El 10% mejor pagado en PR gana más de <b>${money(p.p90)}</b>.`:""}${p.grow!=null?` Empleos en EE.UU.: <b>${p.grow>0?"+":""}${p.grow}%</b> proyectado (2025–2035).`:""}</p>
       ${c.payNote?`<p class="small">${esc(c.payNote)}</p>`:""}</div></details>
     <details><summary>🇵🇷 En Puerto Rico</summary><div><p>${esc(c.pr)}</p>${c.extra?`<p>${esc(c.extra)}</p>`:""}</div></details>
+    ${c.spec ? `<details><summary>🎯 Especialidades con más futuro</summary><div><p>${esc(c.spec)}</p><p class="small muted">Dentro de esta carrera, estas especialidades son de las más difíciles de automatizar.</p></div></details>` : ""}
     <details><summary>📜 Estudios y licencia</summary><div><p><b>Tiempo:</b> ${esc(c.yearsTxt)}</p><p><b>Requisitos:</b> ${esc(c.lic)}</p></div></details>
     <details ${o.openSchools?"open":""}><summary>🏫 Dónde estudiar</summary><div>${schoolsHTML(c)}</div></details>
     <details ${openAll?"open":""}><summary>👣 Tu primer paso</summary><div><p>${esc(c.paso)}</p></div></details>
@@ -1116,7 +1239,7 @@ function breakdownHTML(r, R){
   const pc = x => Math.round(x*100);
   const row = (lab, x, note) => `<div class="hrow small"><b>${lab}: ${pc(x)}%</b> <span class="muted">${note}</span><div class="bar"><div style="width:${pc(clamp(x,0,1))}%"></div></div></div>`;
   return `
-    ${row("🧩 Curiosidad", r.curiosity, "— tus respuestas a las 3 tarjetas de esta carrera")}
+    ${row("🧩 Curiosidad", r.interest, "— tus respuestas a las 3 tarjetas de esta carrera")}
     ${r.played ? `<p class="small">⚔️ <b>Duelos:</b> ganó ${r.wins} de ${r.played}. Los duelos deciden el orden entre tus 4 mejores.</p>` : ""}
     ${row("🔮 Futuro", r.future01, "— protección contra la IA y crecimiento de empleos (BLS)")}
     ${row("💵 Dinero", r.money01, R.f.reloc===0 ? "— salario en PR" : "— salario en PR y EE.UU.")}
@@ -1212,11 +1335,14 @@ function shareText(R){
 function answersInUse(){ return view.v === "shared" && SHARED ? SHARED : state.ans; }
 
 function drawResults(){
+  const isShared = view.v === "shared";
+  if (!isShared && !state.done) return drawIntro();
   const ans = answersInUse();
   const R = evaluate(ans);
-  if (!R.top.length) return drawIntro();
-  const isShared = view.v === "shared";
-  if (!isShared && state.done) recordAttempt();
+  if (R.answered < R.total){
+    if (!isShared){ state.done = false; save(); return drawIntro(); }
+    return `<div class="card warn">Este enlace de resultados está incompleto, es de una versión anterior o está dañado.</div>` + drawIntro();
+  }
   const text = shareText(R);
   const wa = "https://wa.me/" + (TEL || "") + "?text=" + encodeURIComponent(text);
   return `
@@ -1231,13 +1357,11 @@ function drawResults(){
   <div class="card small">
     <b>Cómo leer las tarjetas:</b><br>🧩 <b>Curiosidad</b> = cómo respondiste a las tarjetas de esa carrera · 🛡️ <b>Contra la IA</b> = qué tan difícil es que la IA reemplace este trabajo (según varios estudios, con la misma regla para todas) · 💵 <b>Salario</b> = mediana anual (BLS, mayo 2025) · 📊 <b>Cómo se calculó</b> = el desglose de la puntuación. Toca cada sección (+) para ver más.
   </div>
-  <h2>🏆 Tus 3 mejores opciones</h2>
+  <h2>🏆 ${R.top.length === 1 ? "Tu mejor opción" : `Tus ${R.top.length} mejores opciones`}</h2>
+  ${R.likedCount > 0 && R.likedCount < 3 ? `<p class="small muted">Solo ${R.likedCount === 1 ? "esta carrera te dio" : "estas carreras te dieron"} curiosidad de verdad, así que no te mostramos otras de relleno.</p>` : ""}
   ${R.top.map((r,i)=>careerCard(r, R, {rank:i+1, open:i===0, openSchools:i===0})).join("")}
   ${R.more.length ? `<h2>👀 También vale la pena mirar</h2>
   ${R.more.map(r=>careerCard(r, R, {})).join("")}` : ""}
-  ${R.risky.length ? `<h2>🚧 Te gustan, pero ojo con la IA</h2>
-    <p class="small muted">Estas carreras también van con tus gustos, pero las investigaciones indican que la IA está cambiando mucho su mercado de trabajo. Si te interesan, mira la sección 🤖 de cada una para ver cómo prepararte.</p>
-    ${R.risky.map(r=>careerCard(r, R, {warn:false})).join("")}` : ""}
   ${isShared ? "" : historyHTML(R)}
   <h2>🤖 Las 3 reglas para escoger en la era de la IA</h2>
   <div class="card">
@@ -1268,7 +1392,7 @@ function drawExplore(){
     pr:(a,b)=>prPay(b.c)-prPay(a.c),
     us:(a,b)=>b.c.pay.us-a.c.pay.us,
     anos:(a,b)=>a.c.years-b.c.years,
-    tu:(a,b)=>b.score-a.score
+    tu:(a,b)=>R.results.indexOf(a) - R.results.indexOf(b)
   };
   list.sort(sorters[sort] || sorters.ia);
   return `
@@ -1291,7 +1415,7 @@ function sourcesHTML(){
   return `
   <details class="card" style="padding:16px 18px"><summary>🧪 Cómo funciona este test</summary><div class="small">
     <ul>
-      <li><b>Tarjetas, no tareas:</b> en vez de preguntarte cómo es el trabajo día a día, calificas 54 tarjetas con problemas reales (3 por carrera) en 4 niveles, de "No me interesa" a "¡Me encanta!", según la curiosidad que te dan. Tu primera reacción es la mejor señal.</li>
+      <li><b>Tarjetas, no tareas:</b> en vez de preguntarte cómo es el trabajo día a día, calificas ${CAREERS.length*3} tarjetas con problemas reales (3 por carrera) en 4 niveles, de "No me interesa" a "¡Me encanta!", según la curiosidad que te dan. Tu primera reacción es la mejor señal.</li>
       <li><b>Solo carreras que valen la pena:</b> riesgo de IA medio o menor, buen salario (mediana en PR de $55,000+ o en EE.UU. de $90,000+) y un programa universitario en PR. La misma regla para todas.</li>
       <li><b>Duelos:</b> tus 4 mejores carreras compiten 1 contra 1 con tu tarjeta favorita de cada una. Ver solo las tarjetas (sin el nombre de la carrera) evita que escojas por el nombre o por lo que otros esperan.</li>
       <li><b>Futuro y dinero:</b> protección contra la IA, crecimiento de empleos y salarios (BLS). Solo pesan si la carrera te da curiosidad.</li>
@@ -1335,7 +1459,6 @@ function footer(){ return `<div class="foot">Hecho con cariño por tu hermano �
 function bind(){
   app.querySelectorAll("[data-act]").forEach(el=>el.addEventListener("click", onAct));
   app.querySelectorAll("[data-opt]").forEach(el=>el.addEventListener("click", onOpt));
-  app.querySelectorAll("[data-lik]").forEach(el=>el.addEventListener("click", onLik));
   app.querySelectorAll("[data-card]").forEach(el=>el.addEventListener("click", e=>answerCard(+e.currentTarget.getAttribute("data-card"))));
   const sw = document.getElementById("swipe"); if (sw) bindSwipe(sw);
   const s = document.getElementById("sort");
@@ -1345,13 +1468,14 @@ function onAct(e){
   const act = e.currentTarget.getAttribute("data-act");
   if (act === "start"){ state.idx = 0; state.aid = state.aid || Date.now(); save(); go({v:"quiz", i:0}); }
   else if (act === "continue"){
-    const pages = pagesOf(state.ans); state.idx = clampIdx(state.idx, pages.length);
-    const pg = pages[state.idx]; if (pg && pg.qs[0].card){ const u = pg.qs.findIndex(q=>!(state.ans[q.id]||[]).length); state.ci = u < 0 ? pg.qs.length-1 : u; }
-    go({v:"quiz", i:state.idx});
+    const pages = pagesOf(state.ans), fi = firstIncomplete(pages);
+    if (fi < 0) return finishTest();
+    goPage(pages, fi);
   }
+  else if (act === "finish"){ if (isComplete(state.ans)) finishTest(); }
   else if (act === "clearhist"){ try { localStorage.removeItem(HKEY); } catch(e){} draw(); }
   else if (act === "restart"){
-    state = {ans:{}, idx:0, ci:0, done:false, aid:Date.now()}; save();
+    state = {ans:{}, idx:0, ci:0, done:false, edited:false, aid:Date.now()}; save();
     if (SHARED){ location.href = location.pathname + (PARA||DE||TEL ? "?" + new URLSearchParams(Object.fromEntries([["para",PARA],["de",DE],["tel",TEL]].filter(x=>x[1]))).toString() : ""); return; }
     go({v:"quiz", i:0});
   }
@@ -1360,12 +1484,10 @@ function onAct(e){
   else if (act === "back"){ if (depth > 0) history.back(); else go({v: SHARED ? "shared" : "intro"}); }
   else if (act === "prev"){
     const {pages, i} = currentPage();
-    if (pages[i] && pages[i].qs[0].card && (state.ci||0) > 0){ state.ci--; save(); draw(); return; }
-    if (depth > 0) history.back();
-    else if (state.idx > 0){ state.idx--; save(); view = {v:"quiz", i:state.idx}; try{history.replaceState(view,"");}catch(e){} draw(); }
+    if (pages[i] && pages[i].qs[0].card && (state.ci||0) > 0){ navSeq++; state.ci--; save(); draw(); return; }
+    if (i > 0){ const pg = pages[i-1]; if (pg.qs[0].card) state.ci = pg.qs.length-1; goPage(pages, i-1, true); }
     else go({v:"intro"});
   }
-  else if (act === "next") advance();
   else if (act === "copy"){
     const R = evaluate(answersInUse()); const t = shareText(R);
     (navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(t) : Promise.reject())
@@ -1374,35 +1496,38 @@ function onAct(e){
 }
 let advancing = false;
 function currentPage(){ const pages = pagesOf(state.ans); return {pages, i:clampIdx(state.idx, pages.length)}; }
+function goPage(pages, n, keepCard){
+  state.idx = n;
+  const pg = pages[n];
+  if (pg && pg.qs[0].card && !keepCard){ const u = pg.qs.findIndex(q=>!(state.ans[q.id]||[]).length); state.ci = u < 0 ? pg.qs.length-1 : u; }
+  save(); go({v:"quiz", i:n});
+}
+/* Si cambias una respuesta después de terminar, el test se "reabre" para que completes los duelos nuevos */
+function setAnswer(qid, k){
+  const old = (state.ans[qid]||[])[0];
+  state.ans[qid] = [k];
+  if (state.done && old !== k){ state.done = false; state.edited = true; }
+  save();
+}
 function onOpt(e){
   if (advancing) return;
   const k = +e.currentTarget.getAttribute("data-opt");
   const {pages, i} = currentPage();
   const q = pages[i].qs[0];
-  state.ans[q.id] = [k];
-  save(); draw();
+  setAnswer(q.id, k); draw();
   advancing = true;
-  setTimeout(()=>{ advancing = false; advance(); }, 230);
-}
-function onLik(e){
-  const b = e.currentTarget, qid = b.getAttribute("data-lik"), k = +b.getAttribute("data-v");
-  state.ans[qid] = [k]; save();
-  const row = document.getElementById("row-"+qid);
-  if (row){ row.classList.add("done"); row.querySelectorAll("button").forEach((x,j)=>{ x.classList.toggle("sel", j===k); x.setAttribute("aria-checked", j===k); }); }
-  const {pages, i} = currentPage(), pg = pages[i];
-  const complete = pg.qs.every(q=>(state.ans[q.id]||[]).length);
-  const nb = app.querySelector('[data-act="next"]'); if (nb) nb.disabled = !complete;
-  const totalQ = pages.reduce((a,p)=>a+p.qs.length,0), doneQ = pages.reduce((a,p)=>a+p.qs.filter(q=>(state.ans[q.id]||[]).length).length,0);
-  const pr = document.getElementById("prog"); if (pr) pr.style.width = Math.round(doneQ/totalQ*100) + "%";
-  const next = pg.qs.find(q=>!(state.ans[q.id]||[]).length);
-  const el = next ? document.getElementById("row-"+next.id) : nb;
-  if (el && el.scrollIntoView) el.scrollIntoView({behavior:"smooth", block:"center"});
+  const seq = navSeq;
+  setTimeout(()=>{ advancing = false; if (seq === navSeq) advance(); }, 230);
 }
 function advance(){
   const {pages, i} = currentPage();
   if (!pages[i].qs.every(q=>(state.ans[q.id]||[]).length)) return;
-  if (i < pages.length-1){ state.idx = i+1; save(); go({v:"quiz", i:state.idx}); }
-  else { state.done = true; save(); recordAttempt(); go({v:"results"}); }
+  const fi = firstIncomplete(pages);
+  if (fi < 0 && state.ans && Object.keys(state.ans).length && state.edited) return finishTest();   // editando: si todo sigue contestado, terminar
+  if (fi >= 0 && fi <= i) return goPage(pages, fi);       // falta algo antes: ir ahí
+  if (i < pages.length-1) return goPage(pages, i+1);       // siguiente página
+  if (fi >= 0) return goPage(pages, fi);                    // falta algo (por ejemplo, duelos nuevos)
+  finishTest();                                             // todo contestado: terminar
 }
 /* ---------- Tarjetas que se deslizan ---------- */
 let cardBusy = false;
@@ -1411,12 +1536,14 @@ function answerCard(k){
   const {pages, i} = currentPage(), pg = pages[i];
   if (!pg || !pg.qs[0].card) return;
   const ci = clampIdx(state.ci||0, pg.qs.length), q = pg.qs[ci];
-  state.ans[q.id] = [k]; save();
+  setAnswer(q.id, k);
   const el = document.getElementById("swipe");
   cardBusy = true;
+  const seq = navSeq;
   if (el){ el.classList.remove("drag"); el.style.transform = ""; el.classList.add(["out-up","out-right","out-down","out-left"][k]); }
   setTimeout(()=>{
     cardBusy = false;
+    if (seq !== navSeq) return;     // navegaste (por ejemplo, Atrás) durante la animación
     if (ci < pg.qs.length-1){ state.ci = ci+1; save(); draw(); }
     else advance();
   }, 190);
@@ -1429,15 +1556,16 @@ function bindSwipe(el){
     if (!down) return;
     dx = e.clientX - x0; dy = e.clientY - y0;
     el.style.transform = `translate(${dx}px,${dy}px) rotate(${dx/18}deg)`;
-    const vert = Math.abs(dx) < 60;
-    hint("right", clamp(dx/90,0,1)); hint("left", clamp(-dx/90,0,1)); hint("up", vert ? clamp(-dy/90,0,1) : 0); hint("down", vert ? clamp(dy/90,0,1) : 0);
+    const vert = Math.abs(dy) > Math.abs(dx);
+    hint("right", vert ? 0 : clamp(dx/90,0,1)); hint("left", vert ? 0 : clamp(-dx/90,0,1)); hint("up", vert ? clamp(-dy/90,0,1) : 0); hint("down", vert ? clamp(dy/90,0,1) : 0);
   });
   const end = ()=>{
     if (!down) return; down = false; el.classList.remove("drag");
-    if (dy < -90 && Math.abs(dx) < 80) answerCard(0);
-    else if (dy > 90 && Math.abs(dx) < 80) answerCard(2);
-    else if (dx > 90) answerCard(1);
-    else if (dx < -90) answerCard(3);
+    const vert = Math.abs(dy) > Math.abs(dx);
+    if (vert && dy < -90) answerCard(0);
+    else if (vert && dy > 90) answerCard(2);
+    else if (!vert && dx > 90) answerCard(1);
+    else if (!vert && dx < -90) answerCard(3);
     else { el.style.transform = ""; ["left","right","up","down"].forEach(c=>hint(c,0)); }
   };
   el.addEventListener("pointerup", end); el.addEventListener("pointercancel", end);
@@ -1448,14 +1576,15 @@ document.addEventListener("keydown", e=>{
   else if (e.key === "ArrowUp"){ e.preventDefault(); answerCard(0); } else if (e.key === "ArrowDown"){ e.preventDefault(); answerCard(2); }
 });
 /* ---------- Historial de intentos (solo en este teléfono) ---------- */
-const HKEY = "queEstudio.hist5";
+const HKEY = "queEstudio.hist6";
 function loadHist(){ try { return JSON.parse(localStorage.getItem(HKEY)) || []; } catch(e){ return []; } }
 function recordAttempt(){
   if (!state.done) return;
   const R = evaluate(state.ans);
   const id = state.aid || (state.aid = Date.now());
-  const h = loadHist().filter(a=>a.id !== id);
-  h.push({id, t:Date.now(), top:R.top.map(r=>r.c.id)});
+  const h = loadHist(), rec = {id, t:Date.now(), top:R.top.map(r=>r.c.id)};
+  const k = h.findIndex(a=>a.id === id);
+  if (k >= 0) h[k] = rec; else h.push(rec);
   while (h.length > 12) h.shift();
   try { localStorage.setItem(HKEY, JSON.stringify(h)); save(); } catch(e){}
 }
